@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /**
- * OnePerson AI monogram, traced from the supplied logotype (320 × 266 grid):
+ * One-Person AI monogram, traced from the supplied logotype (320 × 266 grid):
  * the digit 1 with a large flag, a round head, and a quarter-circle body that
  * is wider than the head. Gaps between the three shapes are equal (23 units).
  * Do not replace it with a generic person icon.

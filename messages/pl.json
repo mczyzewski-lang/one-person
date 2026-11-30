@@ -1,18 +1,18 @@
 {
   "meta": {
-    "siteName": "OnePerson AI",
-    "homeTitle": "OnePerson AI — Jedna osoba. Cały zespół.",
+    "siteName": "One-Person AI",
+    "homeTitle": "One-Person AI — Jedna osoba. Cały zespół.",
     "homeDescription": "Zbuduj zespół oparty na AI, nikogo nie zatrudniając. Zacznij od One-Person Social Media Team.",
-    "smtTitle": "One-Person Social Media Team — OnePerson AI",
+    "smtTitle": "One-Person Social Media Team — One-Person AI",
     "smtDescription": "Research, tworzenie, nagrywanie, montaż i publikacja treści. Twój zespół AI zajmuje się wszystkim wokół kamery.",
-    "blueprintTitle": "Schemat One-Person Social Media Team — OnePerson AI",
+    "blueprintTitle": "Schemat One-Person Social Media Team — One-Person AI",
     "blueprintDescription": "Poznaj interaktywną mapę swojego zespołu AI do social mediów: osiem działów, jedna pętla, jedna osoba.",
-    "pricingTitle": "Cennik — OnePerson AI",
+    "pricingTitle": "Cennik — One-Person AI",
     "pricingDescription": "Zacznij od darmowego okresu próbnego: {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} i {credits} w kredytach AI. Bez karty kredytowej.",
-    "signupTitle": "Zacznij darmowy okres próbny — OnePerson AI",
-    "loginTitle": "Logowanie — OnePerson AI",
-    "privacyTitle": "Polityka prywatności — OnePerson AI",
-    "termsTitle": "Regulamin — OnePerson AI"
+    "signupTitle": "Zacznij darmowy okres próbny — One-Person AI",
+    "loginTitle": "Logowanie — One-Person AI",
+    "privacyTitle": "Polityka prywatności — One-Person AI",
+    "termsTitle": "Regulamin — One-Person AI"
   },
   "common": {
     "brandPromise": "Jedna osoba. Cały zespół.",
@@ -65,7 +65,7 @@
     "company": "Firma",
     "privacy": "Prywatność",
     "terms": "Regulamin",
-    "rights": "© {year} OnePerson AI. Wszelkie prawa zastrzeżone."
+    "rights": "© {year} One-Person AI. Wszelkie prawa zastrzeżone."
   },
   "home": {
     "h1": "Jedna osoba. Cały zespół.",
@@ -131,7 +131,7 @@
       "Komentarze",
       "Analityka"
     ],
-    "afterTitle": "Z OnePerson AI",
+    "afterTitle": "Z One-Person AI",
     "after1": "Wybierz.",
     "after1Body": "Wybierz scenariusze, które ci się podobają, spośród przygotowanych przez zespół.",
     "after2": "Nagraj.",
@@ -178,7 +178,7 @@
     "trialPoint2": "Bez karty kredytowej.",
     "trialPoint3": "Dostęp do dostępnych funkcji Social Media Team.",
     "trialPoint4": "Kredyty AI na stworzenie pierwszych treści.",
-    "trialFinePrint": "Kredyty AI to kredyty produktowe wykorzystywane w OnePerson AI. Każda funkcja pokazuje swój koszt w kredytach, zanim zostanie uruchomiona.",
+    "trialFinePrint": "Kredyty AI to kredyty produktowe wykorzystywane w One-Person AI. Każda funkcja pokazuje swój koszt w kredytach, zanim zostanie uruchomiona.",
     "faqH2": "Pytania i odpowiedzi.",
     "finalH2a": "Nie musisz być całym zespołem.",
     "finalH2b": "Wystarczy, że go masz.",
@@ -793,7 +793,7 @@
     "signupSubmit": "Załóż konto",
     "loginSubmit": "Zaloguj się",
     "haveAccount": "Masz już konto?",
-    "noAccount": "Pierwszy raz w OnePerson AI?",
+    "noAccount": "Pierwszy raz w One-Person AI?",
     "agree": "Zakładając konto, akceptujesz Regulamin i Politykę prywatności.",
     "errInvalidEmail": "Podaj poprawny adres e-mail.",
     "errPassword": "Hasło musi mieć co najmniej 8 znaków.",
@@ -1140,8 +1140,8 @@
     "draftNotice": "Wersja robocza. Ten tekst jest tymczasową strukturą i nie został sprawdzony przez prawnika. Trzeba go zastąpić przed publicznym uruchomieniem.",
     "privacyH1": "Polityka prywatności",
     "termsH1": "Regulamin",
-    "privacyIntro": "Na tej stronie opiszemy, jakie dane zbiera OnePerson AI, w jakim celu, gdzie są przetwarzane oraz jak możesz uzyskać do nich dostęp lub je usunąć.",
-    "termsIntro": "Na tej stronie opiszemy zasady korzystania z OnePerson AI, darmowego okresu próbnego, kredytów AI i subskrypcji.",
+    "privacyIntro": "Na tej stronie opiszemy, jakie dane zbiera One-Person AI, w jakim celu, gdzie są przetwarzane oraz jak możesz uzyskać do nich dostęp lub je usunąć.",
+    "termsIntro": "Na tej stronie opiszemy zasady korzystania z One-Person AI, darmowego okresu próbnego, kredytów AI i subskrypcji.",
     "privacyPoints": [
       "Dane konta i przestrzeni roboczej, które podajesz.",
       "Nagrania i dźwięk, w tym dźwięk wysyłany do dostawców rozpoznawania mowy, gdy Voice Follow jest włączony.",

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/social-m
   const def = industries.find((i) => i.slug === industry);
   if (!def) return {};
   const t = await getTranslations({ locale, namespace: `industries.${def.key}` });
-  return pageMetadata(locale, `/social-media-team/${industry}`, `${t("h1")} — OnePerson AI`, t("sub"));
+  return pageMetadata(locale, `/social-media-team/${industry}`, `${t("h1")} — One-Person AI`, t("sub"));
 }
 
 /**

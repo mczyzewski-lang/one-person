@@ -5,7 +5,7 @@ import { operationPricing } from "@/lib/credits/pricing";
 import { Badge, Card } from "@/components/ui/primitives";
 import { Logo } from "@/components/brand/Logo";
 
-export const metadata = { robots: { index: false, follow: false }, title: "Admin — OnePerson AI" };
+export const metadata = { robots: { index: false, follow: false }, title: "Admin — One-Person AI" };
 // Reads server environment at request time; never cached, never exposes secret values.
 export const dynamic = "force-dynamic";
 

@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-bg/90 px-4 backdrop-blur lg:hidden">
-          <Link href="/app" aria-label="OnePerson AI"><LogoMark size={28} /></Link>
+          <Link href="/app" aria-label="One-Person AI"><LogoMark size={28} /></Link>
           {credits}
         </header>
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-12 lg:pt-10">

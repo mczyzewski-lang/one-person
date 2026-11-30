@@ -1,4 +1,4 @@
-# OnePerson AI
+# One-Person AI
 
 One person. An entire team. — the platform behind `one-person.ai`. First product: **One-Person Social Media Team**.
 

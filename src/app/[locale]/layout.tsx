@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "OnePerson AI",
+  applicationName: "One-Person AI",
   icons: { icon: "/icon.svg" },
 };
 

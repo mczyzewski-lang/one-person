@@ -16,7 +16,7 @@ export const industries = [
 export type IndustryKey = (typeof industries)[number]["key"];
 export type IndustrySlug = (typeof industries)[number]["slug"];
 
-/** Products under the OnePerson AI umbrella. Only `live` products link to a landing page. */
+/** Products under the One-Person AI umbrella. Only `live` products link to a landing page. */
 export const products = [
   { key: "smt", href: "/social-media-team", status: "live", icon: "messages" },
   { key: "marketing", href: null, status: "soon", icon: "megaphone" },

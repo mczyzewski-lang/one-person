@@ -1,18 +1,18 @@
 {
   "meta": {
-    "siteName": "OnePerson AI",
-    "homeTitle": "OnePerson AI — One person. An entire team.",
+    "siteName": "One-Person AI",
+    "homeTitle": "One-Person AI — One person. An entire team.",
     "homeDescription": "Build your AI-powered team without hiring one. Start with the One-Person Social Media Team.",
-    "smtTitle": "One-Person Social Media Team — OnePerson AI",
+    "smtTitle": "One-Person Social Media Team — One-Person AI",
     "smtDescription": "Research, create, record, edit and publish content. Your AI team handles everything around the camera.",
-    "blueprintTitle": "The One-Person Social Media Team blueprint — OnePerson AI",
+    "blueprintTitle": "The One-Person Social Media Team blueprint — One-Person AI",
     "blueprintDescription": "Explore the interactive map of your AI social media team: eight departments, one loop, one person.",
-    "pricingTitle": "Pricing — OnePerson AI",
+    "pricingTitle": "Pricing — One-Person AI",
     "pricingDescription": "Start with a {days}-day free trial and {credits} in AI credits. No credit card required.",
-    "signupTitle": "Start your free trial — OnePerson AI",
-    "loginTitle": "Log in — OnePerson AI",
-    "privacyTitle": "Privacy Policy — OnePerson AI",
-    "termsTitle": "Terms of Service — OnePerson AI"
+    "signupTitle": "Start your free trial — One-Person AI",
+    "loginTitle": "Log in — One-Person AI",
+    "privacyTitle": "Privacy Policy — One-Person AI",
+    "termsTitle": "Terms of Service — One-Person AI"
   },
   "common": {
     "brandPromise": "One person. An entire team.",
@@ -65,7 +65,7 @@
     "company": "Company",
     "privacy": "Privacy",
     "terms": "Terms",
-    "rights": "© {year} OnePerson AI. All rights reserved."
+    "rights": "© {year} One-Person AI. All rights reserved."
   },
   "home": {
     "h1": "One person. An entire team.",
@@ -131,7 +131,7 @@
       "Comments",
       "Analytics"
     ],
-    "afterTitle": "With OnePerson AI",
+    "afterTitle": "With One-Person AI",
     "after1": "Choose.",
     "after1Body": "Pick the scripts you like from what your team prepared.",
     "after2": "Record.",
@@ -178,7 +178,7 @@
     "trialPoint2": "No credit card required.",
     "trialPoint3": "Access to available Social Media Team features.",
     "trialPoint4": "AI credits to create your first content.",
-    "trialFinePrint": "AI credits are product credits used inside OnePerson AI. Each feature shows its credit cost before it runs.",
+    "trialFinePrint": "AI credits are product credits used inside One-Person AI. Each feature shows its credit cost before it runs.",
     "faqH2": "Questions, answered.",
     "finalH2a": "Stop trying to be an entire team.",
     "finalH2b": "Be one person with one.",
@@ -793,7 +793,7 @@
     "signupSubmit": "Create my account",
     "loginSubmit": "Log in",
     "haveAccount": "Already have an account?",
-    "noAccount": "New to OnePerson AI?",
+    "noAccount": "New to One-Person AI?",
     "agree": "By creating an account you agree to the Terms of Service and the Privacy Policy.",
     "errInvalidEmail": "Enter a valid email address.",
     "errPassword": "Your password needs at least 8 characters.",
@@ -1140,8 +1140,8 @@
     "draftNotice": "Draft. This text is a placeholder structure and has not been reviewed by a lawyer. It must be replaced before public launch.",
     "privacyH1": "Privacy Policy",
     "termsH1": "Terms of Service",
-    "privacyIntro": "This page will describe what data OnePerson AI collects, why, where it is processed and how you can access or delete it.",
-    "termsIntro": "This page will describe the rules of using OnePerson AI, the free trial, AI credits and subscriptions.",
+    "privacyIntro": "This page will describe what data One-Person AI collects, why, where it is processed and how you can access or delete it.",
+    "termsIntro": "This page will describe the rules of using One-Person AI, the free trial, AI credits and subscriptions.",
     "privacyPoints": [
       "Account and workspace data you provide.",
       "Recordings and audio, including audio sent to speech recognition providers while Voice Follow is on.",

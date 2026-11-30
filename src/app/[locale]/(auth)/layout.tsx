@@ -9,7 +9,7 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[lo
   return (
     <>
       <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex min-h-11 items-center" aria-label="OnePerson AI"><Logo size={28} /></Link>
+        <Link href="/" className="flex min-h-11 items-center" aria-label="One-Person AI"><Logo size={28} /></Link>
         <LanguageSwitcher />
       </header>
       <main id="main" className="flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-12">{children}</main>

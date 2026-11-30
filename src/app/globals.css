@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * OnePerson AI design tokens. Source of truth: docs/DESIGN_SYSTEM.md.
+ * One-Person AI design tokens. Source of truth: docs/DESIGN_SYSTEM.md.
  * Colors are derived from the monogram (violet → indigo, deep navy, white).
  */
 :root {

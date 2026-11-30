@@ -1,8 +1,8 @@
-# OnePerson AI — Product
+# One-Person AI — Product
 
 **Promise:** One person. An entire team. · **Principle:** Delivering powerful capabilities through simplicity.
 
-OnePerson AI is an umbrella brand for AI-powered one-person teams. The customer is one person running a
+One-Person AI is an umbrella brand for AI-powered one-person teams. The customer is one person running a
 business (real estate agent, freelancer, lawyer, therapist, coach, consultant, local business owner, solo
 founder) who has expertise but no time or team for marketing. They should feel they *hired a team*, not
 bought a tool. In marketing we show the powerful system; in the product we show **Choose. Record. Approve.**

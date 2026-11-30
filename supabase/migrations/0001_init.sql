@@ -1,4 +1,4 @@
--- OnePerson AI — initial schema (PostgreSQL / Supabase).
+-- One-Person AI — initial schema (PostgreSQL / Supabase).
 -- STATUS: designed and reviewed, NOT yet applied to a live database.
 -- Principles: every tenant row carries workspace_id; RLS isolates workspaces;
 -- cost-bearing operations go through reserve_credits / settle_credits.

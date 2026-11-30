@@ -12,7 +12,7 @@ export async function SiteHeader() {
         {t("common.skipToContent")}
       </a>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-1 px-4 sm:gap-2 sm:px-6">
-        <Link href="/" className="mr-auto flex min-h-11 items-center" aria-label="OnePerson AI">
+        <Link href="/" className="mr-auto flex min-h-11 items-center" aria-label="One-Person AI">
           <Logo size={24} />
         </Link>
         <nav aria-label={t("nav.menu")} className="hidden items-center gap-1 md:flex">

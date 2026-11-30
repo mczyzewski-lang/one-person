@@ -12,7 +12,7 @@ export function pageMetadata(locale: string, path: string, title: string, descri
     title,
     description,
     alternates: { canonical: url, languages },
-    openGraph: { title, description, url, siteName: "OnePerson AI", locale, type: "website" },
+    openGraph: { title, description, url, siteName: "One-Person AI", locale, type: "website" },
     twitter: { card: "summary_large_image", title, description },
     robots: opts.index === false ? { index: false, follow: false } : undefined,
   };
