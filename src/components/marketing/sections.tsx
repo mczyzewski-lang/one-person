@@ -213,9 +213,8 @@ export async function WhoFor({ exclude }: { exclude?: string }) {
         {industries.filter((i) => i.slug !== exclude).map((i) => (
           <li key={i.slug}>
             <Link href={`/social-media-team/${i.slug}`} className="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors hover:border-brand">
-              <p className="text-sm text-muted">{t("smt.h1")}</p>
-              <h3 className="text-xl font-semibold leading-tight text-brand-ink">{t(`industries.${i.key}.for`)}</h3>
-              <p className="mt-2 flex-1 text-[15px] leading-snug text-muted">{t(`industries.${i.key}.h1`)}</p>
+              <h3 className="text-xl font-semibold leading-tight">{t(`industries.${i.key}.you`)}</h3>
+              <p className="mt-1.5 flex-1 text-[17px] font-medium leading-snug text-brand-ink">{t("smt.youTeam")}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-ink">
                 {t("industries.cardCta")}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </span>

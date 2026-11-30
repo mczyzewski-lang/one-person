@@ -243,7 +243,8 @@
     "heroPreviewNote": "Na podstawie tej strony zbudujemy twój zespół.",
     "flowH2": "Jak pracuje twój zespół",
     "flowSub": "Osiem działów, jedna pętla. Przewijaj i przejdź drogę filmu od pomysłu do wyników.",
-    "flowLoop": "Potem rusza kolejna runda, mądrzejsza od poprzedniej."
+    "flowLoop": "Potem rusza kolejna runda, mądrzejsza od poprzedniej.",
+    "youTeam": "I własnym jednoosobowym zespołem Social Media."
   },
   "faq": {
     "q1": "Czy muszę umieć montować wideo?",
@@ -510,7 +511,8 @@
         "Czy teraz jest dobry moment na sprzedaż?",
         "Ile pieniędzy trzeba mieć oprócz samej ceny?"
       ],
-      "for": "dla agentów nieruchomości"
+      "for": "dla agentów nieruchomości",
+      "you": "Jesteś agentem nieruchomości."
     },
     "freelancers": {
       "name": "Freelancerzy",
@@ -556,7 +558,8 @@
         "Co powinien zawierać dobry brief?",
         "Ile powinien trwać taki projekt?"
       ],
-      "for": "dla freelancerów"
+      "for": "dla freelancerów",
+      "you": "Jesteś freelancerem."
     },
     "lawyers": {
       "name": "Prawnicy",
@@ -602,7 +605,8 @@
         "Ile zwykle kosztuje taka sprawa?",
         "Co zabrać na pierwsze spotkanie?"
       ],
-      "for": "dla prawników"
+      "for": "dla prawników",
+      "you": "Jesteś prawnikiem."
     },
     "therapists": {
       "name": "Terapeuci i psycholodzy",
@@ -648,7 +652,8 @@
         "Ile zwykle trwa terapia?",
         "A jeśli nie wiem, o czym mówić?"
       ],
-      "for": "dla terapeutów"
+      "for": "dla terapeutów",
+      "you": "Jesteś terapeutą."
     },
     "coaches": {
       "name": "Coachowie",
@@ -694,7 +699,8 @@
         "Od czego zacząć, gdy wszystko wydaje się pilne?",
         "Po czym poznam, że coaching działa?"
       ],
-      "for": "dla coachów"
+      "for": "dla coachów",
+      "you": "Jesteś coachem."
     },
     "consultants": {
       "name": "Konsultanci",
@@ -740,7 +746,8 @@
         "Jak zmierzyć, czy projekt się udał?",
         "Co powinniśmy przygotować przed startem?"
       ],
-      "for": "dla konsultantów"
+      "for": "dla konsultantów",
+      "you": "Jesteś konsultantem."
     },
     "localBusinesses": {
       "name": "Właściciele lokalnych firm",
@@ -786,7 +793,8 @@
         "Ile to trwa?",
         "Czy trzeba się wcześniej umawiać?"
       ],
-      "for": "dla lokalnych firm"
+      "for": "dla lokalnych firm",
+      "you": "Prowadzisz lokalną firmę."
     },
     "soloFounders": {
       "name": "Solo founderzy",
@@ -832,7 +840,8 @@
         "Dla kogo jest ten produkt?",
         "Co jest najtrudniejsze w budowaniu w pojedynkę?"
       ],
-      "for": "dla solo founderów"
+      "for": "dla solo founderów",
+      "you": "Jesteś solo founderem."
     }
   },
   "pricing": {

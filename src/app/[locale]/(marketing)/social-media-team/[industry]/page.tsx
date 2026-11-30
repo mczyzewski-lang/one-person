@@ -51,7 +51,7 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
   return (
     <>
       <TrackView event="Landing Page Viewed" props={{ page: "industry", industry: def.key }} />
-      <Hero eyebrow={ti("h1")} h1={<><span className="block">{t("smt.h1")}</span><span className="block text-brand-ink">{ti("for")}</span></>} sub={ti("sub")} blueprint={blueprint} />
+      <Hero eyebrow={ti("h1")} h1={<><span className="block">{ti("you")}</span><span className="block text-brand-ink">{t("smt.youTeam")}</span></>} sub={ti("sub")} blueprint={blueprint} />
       <FlowSection blueprint={blueprint} />
       <RolesSection />
 
