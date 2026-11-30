@@ -803,7 +803,10 @@
     "verifyTitle": "Check your inbox",
     "verifyBody": "We sent a confirmation link to {email}. Your trial starts when you confirm your address.",
     "demoNotice": "Demo mode: accounts are not connected to a server yet. Your account and workspace are stored only in this browser, and no email is sent.",
-    "trialGranted": "Trial started: {credits} credits, valid for {days} days."
+    "trialGranted": "Trial started: {credits} credits, valid for {days} days.",
+    "errWrongCredentials": "Wrong email or password.",
+    "errEmailTaken": "An account with this email already exists. Log in instead.",
+    "errDatabase": "The database is not configured on this server yet."
   },
   "onboarding": {
     "stepLabel": "Step {current} of {total}",
@@ -1134,7 +1137,18 @@
     "keysHosting": "On your hosting (for example Vercel): Project → Settings → Environment Variables. Add the same names and values, then redeploy.",
     "keyElevenUse": "Voice-following teleprompter, dictation and the AI interviewer voice.",
     "keyOpenaiUse": "Thoughts dump: organizing your ideas and writing scripts.",
-    "keyOptional": "Optional"
+    "keyOptional": "Optional",
+    "users": "Users",
+    "colJoined": "Joined",
+    "colTrialEnds": "Trial ends",
+    "colCredits": "Credits left",
+    "colContent": "Scripts / recorded",
+    "colSource": "Source",
+    "waitlist": "Waitlist",
+    "colRole": "Role",
+    "noUsers": "No users yet.",
+    "openApp": "Open the app",
+    "loggedInAs": "Signed in as {email}"
   },
   "legal": {
     "draftNotice": "Draft. This text is a placeholder structure and has not been reviewed by a lawyer. It must be replaced before public launch.",

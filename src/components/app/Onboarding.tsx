@@ -8,7 +8,7 @@ import { industries, targetMarkets } from "@/lib/config/site";
 import { Button } from "@/components/ui/Button";
 import { Badge, Field, inputClass } from "@/components/ui/primitives";
 import { Logo } from "@/components/brand/Logo";
-import { useWorkspace, estSeconds, type BrandKit, type BusinessProfile, type ContentItem } from "@/lib/store/workspace";
+import { useWorkspace, flushWorkspace, estSeconds, type BrandKit, type BusinessProfile, type ContentItem } from "@/lib/store/workspace";
 import { loadSamples, samplesToItems } from "@/lib/store/samples";
 import { track } from "@/lib/analytics/events";
 
@@ -33,7 +33,7 @@ export function Onboarding() {
   const leaving = useRef(false);
   useEffect(() => {
     if (leaving.current) return;
-    if (ws === null) router.replace("/signup");
+    if (ws === null) router.replace("/login");
     else if (ws?.onboarded) router.replace("/app");
   }, [ws, router]);
 
@@ -59,6 +59,7 @@ export function Onboarding() {
     track("Business Profile Completed", { industry: biz.industry, content_language: biz.contentLanguage, target_market: biz.targetMarket });
     track("Brand Kit Created");
     track("First Script Generated", { source: "sample" });
+    void flushWorkspace();
     router.push(recordId ? `/app/record?ids=${recordId}` : "/app");
   };
 

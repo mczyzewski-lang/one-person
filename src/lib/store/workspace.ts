@@ -1,16 +1,7 @@
 "use client";
-/**
- * DEMO workspace store.
- *
- * Until Supabase (auth + Postgres + RLS) is connected, a workspace lives in
- * this browser only: metadata in localStorage, recordings in IndexedDB.
- * The shapes mirror the production tables (supabase/migrations) so the
- * components can move to server data without redesign.
- */
 import { useCallback, useSyncExternalStore } from "react";
-import { trialOffer } from "@/lib/config/offer";
-import { grant, type LedgerEntry } from "@/lib/credits/ledger";
-import { getAttribution, type Attribution } from "@/lib/analytics/events";
+import type { LedgerEntry } from "@/lib/credits/ledger";
+import type { Attribution } from "@/lib/analytics/events";
 import type { Locale } from "@/i18n/routing";
 
 export type ContentStatus =
@@ -67,68 +58,99 @@ export interface Workspace {
   prompter: { fontSize: number; width: number; opacity: number; top: number; speed: number; mode: PrompterMode };
 }
 
-const KEY = "op.workspace.v1";
-const EVT = "op:workspace";
-let cacheRaw: string | null | undefined;
-let cacheVal: Workspace | null = null;
+export interface SessionUser { id: string; email: string; name: string; role: "user" | "admin" }
 
-function read(): Workspace | null {
-  let raw: string | null = null;
-  try { raw = window.localStorage.getItem(KEY); } catch { return null; }
-  if (raw !== cacheRaw) {
-    cacheRaw = raw;
-    try { cacheVal = raw ? (JSON.parse(raw) as Workspace) : null; } catch { cacheVal = null; }
-  }
-  return cacheVal;
+/**
+ * Session store. The workspace lives on the server; this module keeps an
+ * in-memory copy for rendering, applies edits optimistically and saves the
+ * user-editable fields back (debounced). Credits and trial dates come only
+ * from server responses.
+ */
+let current: Workspace | null | undefined; // undefined = not loaded yet
+let sessionUser: SessionUser | null = null;
+let loading: Promise<void> | null = null;
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
+
+export function setSession(user: SessionUser | null, ws: Workspace | null) {
+  sessionUser = user;
+  current = ws;
+  emit();
+}
+
+export function loadSession(force = false): Promise<void> {
+  if (loading && !force) return loading;
+  loading = fetch("/api/me", { cache: "no-store" })
+    .then(async (r) => (r.ok ? ((await r.json()) as { user: SessionUser; workspace: Workspace | null }) : null))
+    .then((d) => setSession(d?.user ?? null, d?.workspace ?? null))
+    .catch(() => setSession(null, null));
+  return loading;
 }
 
 export function getWorkspace(): Workspace | null {
-  return typeof window === "undefined" ? null : read();
+  return current ?? null;
+}
+export const getSessionUser = () => sessionUser;
+
+async function push() {
+  saveTimer = null;
+  const w = current;
+  if (!w) return;
+  const { onboarded, business, profile, brandKit, items, prompter } = w;
+  await fetch("/api/workspace", { method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ onboarded, business, profile, brandKit, items, prompter }) }).catch(() => {});
 }
 
-export function saveWorkspace(ws: Workspace | null) {
-  try {
-    if (ws) window.localStorage.setItem(KEY, JSON.stringify(ws));
-    else window.localStorage.removeItem(KEY);
-  } catch {}
-  window.dispatchEvent(new Event(EVT));
+/** Saves pending edits immediately (call before leaving a flow whose result must persist). */
+export function flushWorkspace(): Promise<void> {
+  if (saveTimer) { clearTimeout(saveTimer); return push(); }
+  return Promise.resolve();
 }
 
 export function updateWorkspace(fn: (ws: Workspace) => Workspace) {
-  const ws = getWorkspace();
-  if (ws) saveWorkspace(fn(ws));
+  if (!current) return;
+  current = fn(current);
+  emit();
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => void push(), 500);
+}
+
+/** Replaces the credit ledger with the authoritative copy returned by the server. */
+export function applyServerLedger(ledger: LedgerEntry[] | undefined) {
+  if (!current || !ledger) return;
+  current = { ...current, ledger };
+  emit();
+}
+
+export async function logout() {
+  await flushWorkspace();
+  await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  loading = null;
+  setSession(null, null);
+}
+
+export async function deleteAccount() {
+  await fetch("/api/me", { method: "DELETE" }).catch(() => {});
+  loading = null;
+  setSession(null, null);
 }
 
 function subscribe(cb: () => void) {
-  window.addEventListener(EVT, cb);
-  window.addEventListener("storage", cb);
-  return () => { window.removeEventListener(EVT, cb); window.removeEventListener("storage", cb); };
+  listeners.add(cb);
+  if (current === undefined) void loadSession();
+  const onHide = () => void flushWorkspace();
+  window.addEventListener("pagehide", onHide);
+  return () => { listeners.delete(cb); window.removeEventListener("pagehide", onHide); };
 }
 
-/** `undefined` while hydrating, `null` when there is no workspace on this device. */
-export function useWorkspace(): { ws: Workspace | null | undefined; update: (fn: (ws: Workspace) => Workspace) => void } {
-  const ws = useSyncExternalStore<Workspace | null | undefined>(subscribe, read, () => undefined);
+/** `ws` is `undefined` while the session loads and `null` when nobody is signed in. */
+export function useWorkspace(): { ws: Workspace | null | undefined; user: SessionUser | null; update: (fn: (ws: Workspace) => Workspace) => void } {
+  const ws = useSyncExternalStore<Workspace | null | undefined>(subscribe, () => current, () => undefined);
   const update = useCallback((fn: (ws: Workspace) => Workspace) => updateWorkspace(fn), []);
-  return { ws, update };
+  return { ws, user: ws ? sessionUser : null, update };
 }
 
 export const uid = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
-
-export function createWorkspace(user: { name: string; email: string }): Workspace {
-  const now = Date.now();
-  const id = uid();
-  const ws: Workspace = {
-    id, user, createdAt: new Date(now).toISOString(),
-    trial: { startedAt: now, endsAt: now + trialOffer.durationDays * 86_400_000 },
-    onboarded: false, business: null, profile: null,
-    brandKit: { primary: "#5b2ee5", accent: "#f59e6b", font: "sans", captionStyle: "bold" },
-    items: [], ledger: grant([], trialOffer.creditsGranted, `trial:${id}`, now),
-    attribution: getAttribution(),
-    prompter: { fontSize: 28, width: 92, opacity: 55, top: 4, speed: 140, mode: "voice" },
-  };
-  saveWorkspace(ws);
-  return ws;
-}
 
 export function trialDaysLeft(ws: Workspace, now = Date.now()) {
   return Math.max(0, Math.ceil((ws.trial.endsAt - now) / 86_400_000));

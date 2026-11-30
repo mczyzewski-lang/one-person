@@ -803,7 +803,10 @@
     "verifyTitle": "Consultez votre boîte mail",
     "verifyBody": "Nous avons envoyé un lien de confirmation à {email}. Votre essai commence dès que vous confirmez votre adresse.",
     "demoNotice": "Mode démo : les comptes ne sont pas encore reliés à un serveur. Votre compte et votre espace de travail sont stockés uniquement dans ce navigateur, et aucun e-mail n’est envoyé.",
-    "trialGranted": "Essai démarré : {credits} crédits, valables {days} jours."
+    "trialGranted": "Essai démarré : {credits} crédits, valables {days} jours.",
+    "errWrongCredentials": "E-mail ou mot de passe incorrect.",
+    "errEmailTaken": "Un compte existe déjà avec cet e-mail. Connectez-vous.",
+    "errDatabase": "La base de données n’est pas encore configurée sur ce serveur."
   },
   "onboarding": {
     "stepLabel": "Étape {current} sur {total}",
@@ -1134,7 +1137,18 @@
     "keysHosting": "Chez votre hébergeur (par exemple Vercel) : Project → Settings → Environment Variables. Ajoutez les mêmes noms et valeurs, puis redéployez.",
     "keyElevenUse": "Prompteur qui suit votre voix, dictée et voix de l’intervieweur IA.",
     "keyOpenaiUse": "Vide-idées : trier vos idées et écrire des scripts.",
-    "keyOptional": "Facultatif"
+    "keyOptional": "Facultatif",
+    "users": "Utilisateurs",
+    "colJoined": "Inscription",
+    "colTrialEnds": "Fin de l’essai",
+    "colCredits": "Crédits restants",
+    "colContent": "Scripts / enregistrés",
+    "colSource": "Source",
+    "waitlist": "Liste d’attente",
+    "colRole": "Rôle",
+    "noUsers": "Aucun utilisateur pour le moment.",
+    "openApp": "Ouvrir l’application",
+    "loggedInAs": "Connecté en tant que {email}"
   },
   "legal": {
     "draftNotice": "Brouillon. Ce texte est une structure provisoire et n’a pas été relu par un avocat. Il doit être remplacé avant le lancement public.",

@@ -31,13 +31,37 @@ Last updated: 2026-11-30 (first iteration). This file states what is real, what 
 - Admin (`/<locale>/admin`) now shows where to add `ELEVENLABS_API_KEY` and `OPENAI_API_KEY` and whether
   each is set. It has no access control yet; it never shows key values.
 
-## Local-only mode (by the owner's decision the UI no longer labels it "demo")
-- **Accounts:** no server auth. The workspace is stored in the browser; no password, no email, no
-  verification. Trial credits and expiry are simulated locally.
-- **Business Profile and scripts:** templates per industry and content language ("Sample content"),
-  not AI analysis of the user's website.
-- **Waitlist:** email stays in the browser.
-- **Credits:** ledger runs in the browser; not a security boundary.
+## Accounts, sessions and server-side data (iteration 1c)
+- **Password accounts.** `POST /api/auth/signup|login|logout`; passwords hashed with scrypt; session is a
+  random token in an httpOnly, SameSite=Lax cookie (only its SHA-256 is stored); 30-day expiry.
+- **Roles.** `user` and `admin`. `/[locale]/admin` is rendered only for admins (others are redirected to
+  login). It lists users (trial end, credits left, scripts/recorded, acquisition source) and the waitlist count.
+- **Admin account.** Created at startup from `ADMIN_EMAIL` + `ADMIN_PASSWORD`. On a local database with
+  neither set, an admin `admin@one-person.ai` gets a random password written once to
+  `.data/admin-credentials.txt` (git-ignored). On a hosted database no admin exists until the variables are set.
+- **Workspace on the server.** Profile, brand kit, scripts, statuses, take metadata, trial dates and the
+  credit ledger are stored per user (`app_workspaces.doc`, JSONB). The browser may change only
+  profile / brand kit / items / prompter settings / onboarded; identity, trial and ledger are server-owned.
+- **Credits enforced on the server.** `/api/stt/token`, `/api/tts` and `/api/ai/thoughts` require a session
+  and reserve credits in a row-locked transaction before calling the provider; they settle or release
+  afterwards. Guests get 401.
+- **Database.** `DATABASE_URL` → PostgreSQL (`pg`). Without it → PGlite in `.data/pglite` (local use only;
+  serverless hosts must set `DATABASE_URL`). Tables are created automatically (`app_users`,
+  `app_sessions`, `app_workspaces`, `app_waitlist`).
+- **Verified in the browser** against the local database: guest redirects, validation, signup, onboarding,
+  reload from server, recording a take, login from a second browser with the same data, wrong password,
+  duplicate email (409), ledger/identity tamper attempt ignored, user blocked from admin, logout, admin
+  login and users table.
+
+**Still missing in this area:** email verification and password reset (no email provider), recordings are
+still stored on the device (IndexedDB) — video files need object storage; account deletion does not yet
+remove provider-side data; rate limits are per server instance; the richer `supabase/migrations` schema
+(normalized tables + RLS) is the target once the app outgrows the JSON document.
+**Not tested:** the `pg` driver path against a real hosted PostgreSQL.
+
+## Sample content
+- Business Profile and first scripts in onboarding are templates per industry and content language
+  (marked "Sample"), not AI analysis of the user's website.
 
 ## Implemented but not verified against the live service
 - **ElevenLabs Scribe v2 Realtime** (token route, WebSocket session, audio pipeline, reconnects). Built
@@ -57,7 +81,7 @@ blueprint video engine; PDF/graphic export; kanban view; legal texts (placeholde
 1. **Provider documentation could not be opened** from the build environment (network policy blocked
    `elevenlabs.io`, `docs.upload-post.com`). Pricing, limits and commercial terms are unverified — see
    PROVIDERS.md. Allow those hosts or review manually.
-2. **No API keys** (ElevenLabs, Upload-Post, LLM, Supabase, Stripe). Needed for the next iteration.
+2. **No API keys** (ElevenLabs, OpenAI, Upload-Post, Stripe) and no hosted database were available. Needed for the next iteration.
 3. **Voice Follow is unproven on real devices.** iOS Safari is the main technical risk (AudioContext +
    MediaRecorder + WebSocket at once, memory on long takes).
 4. **Trial economics** depend on editing cost, which is unknown until the pipeline exists.

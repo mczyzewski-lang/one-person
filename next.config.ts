@@ -4,6 +4,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Database drivers load native/WASM files at runtime; keep them out of the bundle.
+  serverExternalPackages: ["pg", "@electric-sql/pglite"],
   // cacheComponents is intentionally off: marketing pages are fully static per
   // locale (generateStaticParams + setRequestLocale), see docs/ARCHITECTURE.md.
   turbopack: {

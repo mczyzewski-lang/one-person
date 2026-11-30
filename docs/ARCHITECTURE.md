@@ -8,7 +8,9 @@
 | i18n | next-intl 4, `/[locale]/…` routes, `src/proxy.ts` | in use |
 | Icons / font | lucide-react, Geist (bundled, no external font request) | in use |
 | Realtime STT | ElevenLabs Scribe v2 Realtime via `@elevenlabs/client` | implemented, untested live |
-| Auth / DB / storage | Supabase (Auth, Postgres + RLS, Storage, pgvector) | schema written, not connected |
+| Auth | Own password auth: scrypt, httpOnly session cookie, roles user/admin | in use |
+| Database | PostgreSQL via `DATABASE_URL` (`pg`); PGlite in `.data/` for local use | in use (hosted Postgres path untested) |
+| Storage | Object storage for video (Supabase Storage / S3) | planned; takes are on-device |
 | Social | Upload-Post behind `SocialProvider` | adapter written, untested live |
 | Billing | Stripe | planned |
 | Analytics | PostHog through `setAnalyticsSink` | event layer in place, sink not connected |
@@ -23,8 +25,10 @@
   renderer is lighter and fully controllable. The data model does not depend on the renderer, so a graph
   library can be added if blueprints grow.
 - **CSS animation only** (no animation library) to keep the landing bundle small on phones.
-- **Demo workspace in the browser.** Until Supabase is connected, the workspace (profile, scripts,
-  ledger) lives in `localStorage` and recordings in IndexedDB. Types mirror the SQL schema.
+- **Workspace as one JSONB document per user** (`app_workspaces`), mutated in row-locked transactions.
+  Fast to build and enough for the current scale; the normalized schema in `supabase/migrations` is the
+  target. Recordings stay in the browser's IndexedDB until object storage is added.
+- **Own auth instead of a hosted auth service**, so the app runs anywhere with only a Postgres URL.
 - **Alignment runs locally** in the browser; no LLM call per word.
 - **Browser speech recognition** is offered as a labelled fallback when ElevenLabs is not configured,
   so the voice-follow UX can be tried without a key. It is not the product path.
@@ -68,9 +72,9 @@ supabase/migrations/                  schema, RLS, reserve/settle functions
   aggregates.
 
 ## Current interim protections
-`/api/stt/token` and `/api/tts` have no user auth yet. They are limited to same-origin requests, a per-IP
-hourly limit and a global daily cap (`src/lib/server/guard.ts`). This is acceptable for a private test
-deployment only. Before public launch they must require a session and reserve credits server-side.
+Paid endpoints require a session and reserve credits server-side. Additionally: same-origin check on
+mutations, per-IP hourly limits and global daily caps (`src/lib/server/guard.ts`, in-memory per instance).
+Before public launch: email verification, shared rate-limit store, per-user daily budgets.
 
 ## Background jobs (planned)
 Editing, rendering, research and publishing run as queued jobs with stages, retries and idempotency

@@ -803,7 +803,10 @@
     "verifyTitle": "Revisa tu bandeja de entrada",
     "verifyBody": "Hemos enviado un enlace de confirmación a {email}. Tu prueba empieza cuando confirmes tu dirección.",
     "demoNotice": "Modo demo: las cuentas todavía no están conectadas a un servidor. Tu cuenta y tu espacio de trabajo se guardan solo en este navegador, y no se envía ningún correo.",
-    "trialGranted": "Prueba iniciada: {credits} créditos, válidos durante {days} días."
+    "trialGranted": "Prueba iniciada: {credits} créditos, válidos durante {days} días.",
+    "errWrongCredentials": "Correo o contraseña incorrectos.",
+    "errEmailTaken": "Ya existe una cuenta con este correo. Inicia sesión.",
+    "errDatabase": "La base de datos aún no está configurada en este servidor."
   },
   "onboarding": {
     "stepLabel": "Paso {current} de {total}",
@@ -1134,7 +1137,18 @@
     "keysHosting": "En tu hosting (por ejemplo Vercel): Project → Settings → Environment Variables. Añade los mismos nombres y valores y vuelve a desplegar.",
     "keyElevenUse": "Teleprompter que sigue tu voz, dictado y voz del entrevistador de IA.",
     "keyOpenaiUse": "Volcado de ideas: ordenar tus ideas y escribir guiones.",
-    "keyOptional": "Opcional"
+    "keyOptional": "Opcional",
+    "users": "Usuarios",
+    "colJoined": "Alta",
+    "colTrialEnds": "Fin de la prueba",
+    "colCredits": "Créditos restantes",
+    "colContent": "Guiones / grabados",
+    "colSource": "Origen",
+    "waitlist": "Lista de espera",
+    "colRole": "Rol",
+    "noUsers": "Aún no hay usuarios.",
+    "openApp": "Abrir la aplicación",
+    "loggedInAs": "Sesión iniciada como {email}"
   },
   "legal": {
     "draftNotice": "Borrador. Este texto es una estructura provisional y no ha sido revisado por un abogado. Debe sustituirse antes del lanzamiento público.",

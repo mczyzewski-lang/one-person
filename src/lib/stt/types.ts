@@ -21,3 +21,8 @@ export interface SttSession {
 
 /** Thrown when the server has no speech-to-text credentials configured. */
 export class SttNotConfigured extends Error {}
+/** Thrown when the account has no credits left (or the trial ended). */
+export class SttNoCredits extends Error {}
+
+/** Identifies the billing reservation of one realtime session; reused on reconnect. */
+export interface SttBilling { key: string; estMinutes: number; projectId?: string }

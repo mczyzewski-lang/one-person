@@ -14,23 +14,26 @@
  * NOT yet verified with a live key and microphone. See docs/SMART_TELEPROMPTER.md.
  */
 import { createPcmTap, type PcmTap } from "./pcm";
-import { SttNotConfigured, type SttCallbacks, type SttSession } from "./types";
+import { applyServerLedger } from "@/lib/store/workspace";
+import { SttNoCredits, SttNotConfigured, type SttBilling, type SttCallbacks, type SttSession } from "./types";
 
 export const SCRIBE_MODEL_ID = "scribe_v2_realtime";
 const MAX_RECONNECTS = 3;
 
-async function fetchToken(): Promise<string> {
-  const res = await fetch("/api/stt/token", { method: "POST" });
+async function fetchToken(billing: SttBilling): Promise<string> {
+  const res = await fetch("/api/stt/token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(billing) });
   if (res.status === 503) throw new SttNotConfigured();
+  if (res.status === 402) throw new SttNoCredits();
   if (!res.ok) throw new Error(`token ${res.status}`);
-  const data = (await res.json()) as { token?: string };
+  const data = (await res.json()) as { token?: string; ledger?: never };
+  applyServerLedger(data.ledger);
   if (!data.token) throw new Error("token missing");
   return data.token;
 }
 
-export async function startScribe(stream: MediaStream, languageCode: string, cb: SttCallbacks): Promise<SttSession> {
+export async function startScribe(stream: MediaStream, languageCode: string, cb: SttCallbacks, billing: SttBilling): Promise<SttSession> {
   // Fetch the first token before anything else so "not configured" fails fast.
-  let token = await fetchToken();
+  let token = await fetchToken(billing);
   const { Scribe, RealtimeEvents, AudioFormat, CommitStrategy } = await import("@elevenlabs/client");
   type Connection = ReturnType<typeof Scribe.connect>;
 
@@ -95,7 +98,7 @@ export async function startScribe(stream: MediaStream, languageCode: string, cb:
       await new Promise((r) => setTimeout(r, 500 * 3 ** (reconnects - 1)));
       if (stopped) break;
       try {
-        token = await fetchToken();
+        token = await fetchToken(billing);
         connect();
         reconnecting = false;
         return;

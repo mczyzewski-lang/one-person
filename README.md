@@ -9,8 +9,9 @@ npm test           # alignment engine, usage ledger, translation parity
 npm run lint && npm run typecheck && npm run build
 ```
 
-No keys are needed to run it: features without credentials run in a clearly labelled demo or fallback mode.
-Copy `.env.example` to `.env.local` to enable integrations (ElevenLabs first).
+No keys are needed to run it locally: a database is created in `.data/` and an admin account is generated
+(`.data/admin-credentials.txt`). Copy `.env.example` to `.env.local` to add API keys.
+On hosting set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ELEVENLABS_API_KEY`, `OPENAI_API_KEY`.
 
 **Start with [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md)** — it states what is real,
 what is demo, and what is missing.

@@ -7,6 +7,6 @@ export async function GET() {
     tts: !!process.env.ELEVENLABS_API_KEY && !!process.env.ELEVENLABS_TTS_VOICE_ID,
     social: !!process.env.UPLOAD_POST_API_KEY,
     ai: !!process.env.OPENAI_API_KEY,
-    database: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
+    database: !!process.env.DATABASE_URL,
   });
 }

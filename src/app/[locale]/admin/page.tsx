@@ -1,4 +1,12 @@
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getSessionUser } from "@/lib/server/auth";
+import { getDb } from "@/lib/server/db";
+import { balance } from "@/lib/credits/ledger";
+import type { Workspace } from "@/lib/store/workspace";
+import { Link } from "@/i18n/navigation";
+import { buttonClass } from "@/components/ui/Button";
+import { LogoutButton } from "@/components/app/LogoutButton";
 import { localeNames, locales } from "@/i18n/routing";
 import { trialOffer, formatCreditsValue } from "@/lib/config/offer";
 import { operationPricing } from "@/lib/credits/pricing";
@@ -17,7 +25,26 @@ export const dynamic = "force-dynamic";
  */
 export default async function AdminPage({ params }: PageProps<"/[locale]/admin">) {
   const { locale } = await params;
+  // Administrators only. Everyone else is sent to the login page.
+  const me = await getSessionUser().catch(() => null);
+  if (!me || me.role !== "admin") redirect(`/${locale}/login`);
   const t = await getTranslations({ locale, namespace: "admin" });
+  const ts = await getTranslations({ locale, namespace: "app.settings" });
+  const db = await getDb();
+  const rows = await db.query<{ email: string; name: string; role: string; created_at: string | Date; doc: Workspace | string | null }>(
+    "select u.email, u.name, u.role, u.created_at, w.doc from app_users u left join app_workspaces w on w.user_id = u.id order by u.created_at desc limit 200");
+  const waitlist = Number((await db.query<{ n: number | string }>("select count(*) as n from app_waitlist"))[0]?.n ?? 0);
+  const fmtDate = (d: string | number | Date) => new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(d));
+  const users = rows.map((r) => {
+    const ws = (typeof r.doc === "string" ? JSON.parse(r.doc) : r.doc) as Workspace | null;
+    return {
+      email: r.email, name: r.name, role: r.role, joined: fmtDate(r.created_at),
+      trialEnds: ws ? fmtDate(ws.trial.endsAt) : "—",
+      credits: ws ? new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(balance(ws.ledger).available) : "—",
+      content: ws ? `${ws.items.length} / ${ws.items.filter((i) => i.takes.length).length}` : "—",
+      source: ws?.attribution?.utm_source ? `${ws.attribution.utm_source}${ws.attribution.creative_id ? ` · ${ws.attribution.creative_id}` : ""}` : "—",
+    };
+  });
   const keys = [
     { env: "ELEVENLABS_API_KEY", name: "ElevenLabs", use: t("keyElevenUse"), url: "elevenlabs.io → Developers → API Keys", ok: !!process.env.ELEVENLABS_API_KEY, optional: false },
     { env: "OPENAI_API_KEY", name: "OpenAI", use: t("keyOpenaiUse"), url: "platform.openai.com → API keys", ok: !!process.env.OPENAI_API_KEY, optional: false },
@@ -29,15 +56,46 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
     ["Upload-Post", !!process.env.UPLOAD_POST_API_KEY],
     ["Anthropic", !!process.env.ANTHROPIC_API_KEY],
     ["OpenAI", !!process.env.OPENAI_API_KEY],
-    ["Supabase", !!process.env.NEXT_PUBLIC_SUPABASE_URL],
+    ["PostgreSQL (DATABASE_URL)", !!process.env.DATABASE_URL],
     ["Stripe", !!process.env.STRIPE_SECRET_KEY],
     ["PostHog", !!process.env.NEXT_PUBLIC_POSTHOG_KEY],
   ] as const;
   const row = "flex items-center justify-between gap-4 py-2.5 text-[15px]";
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
-      <div className="mb-6"><Logo /></div>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <Logo />
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/app" className={buttonClass("secondary")}>{t("openApp")}</Link>
+          <LogoutButton label={ts("logout")} />
+        </div>
+      </div>
       <h1 className="text-4xl font-semibold">{t("title")}</h1>
+      <p className="mt-1 text-muted">{t("loggedInAs", { email: me.email })}</p>
+      <Card className="mt-6 min-w-0 p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-semibold">{t("users")} <span className="font-normal text-muted">({users.length})</span></h2>
+          <p className="text-[15px] text-muted">{t("waitlist")}: {waitlist}</p>
+        </div>
+        {users.length === 0 ? <p className="mt-3 text-muted">{t("noUsers")}</p> : (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-[15px]">
+              <thead className="text-sm text-muted">
+                <tr><th className="py-2 font-medium">{t("users")}</th><th className="font-medium">{t("colRole")}</th><th className="font-medium">{t("colJoined")}</th><th className="font-medium">{t("colTrialEnds")}</th><th className="font-medium">{t("colCredits")}</th><th className="font-medium">{t("colContent")}</th><th className="font-medium">{t("colSource")}</th></tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {users.map((u) => (
+                  <tr key={u.email}>
+                    <td className="py-2.5"><span className="font-medium">{u.name}</span><span className="block text-sm text-muted">{u.email}</span></td>
+                    <td><Badge tone={u.role === "admin" ? "brand" : "neutral"}>{u.role}</Badge></td>
+                    <td>{u.joined}</td><td>{u.trialEnds}</td><td className="font-mono">{u.credits}</td><td className="font-mono">{u.content}</td><td>{u.source}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
       <Card className="mt-6 min-w-0 p-5">
         <h2 className="text-xl font-semibold">{t("apiKeys")}</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{t("keysIntro")}</p>

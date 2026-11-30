@@ -7,10 +7,10 @@ import { useRouter } from "@/i18n/navigation";
 import { ScriptAligner } from "@/lib/teleprompter/align";
 import { useWorkspace, updateWorkspace, getWorkspace, estSeconds, uid, type ContentItem, type PrompterMode, type TakeMeta } from "@/lib/store/workspace";
 import { downloadBlob, extensionFor, saveTake } from "@/lib/store/media";
-import { reserve, release, settle } from "@/lib/credits/ledger";
+import { settleStt } from "@/lib/stt/billing";
 import { startScribe } from "@/lib/stt/scribe";
 import { startBrowserStt } from "@/lib/stt/browser";
-import { SttNotConfigured, type SttCallbacks, type SttSession, type SttState } from "@/lib/stt/types";
+import { SttNoCredits, SttNotConfigured, type SttCallbacks, type SttSession, type SttState } from "@/lib/stt/types";
 import { track } from "@/lib/analytics/events";
 import { PrompterView, type PrompterHandle } from "./PrompterView";
 
@@ -187,22 +187,19 @@ export function Recorder() {
       onState: (s) => { setSttState(s); if (s === "failed" && modeRef.current === "voice") fallback("fallbackLost"); },
     };
     setSttState("connecting");
-    // Credits are reserved before the paid session starts, settled when it ends.
-    const w = getWorkspace();
+    // The server reserves credits when it issues the token and settles on /api/stt/settle.
     const key = `stt:${uid()}`;
-    if (caps?.stt && w) {
-      const r = reserve({ entries: w.ledger, expiresAt: w.trial.endsAt }, { operation: "realtime_stt", estUnits: Math.max(2, Math.ceil((estSeconds(item.script) * 2) / 60)), idempotencyKey: key, projectId: item.id });
-      if (!r.ok) return fallback("noCredits");
-      updateWorkspace((x) => ({ ...x, ledger: r.entries }));
-      ledgerKeyRef.current = key;
-    }
+    const billing = { key, estMinutes: Math.max(2, Math.ceil((estSeconds(item.script) * 2) / 60)), projectId: item.id };
     try {
-      sttRef.current = await startScribe(stream, item.language, cb);
+      if (!caps?.stt) throw new SttNotConfigured();
+      sttRef.current = await startScribe(stream, item.language, cb, billing);
+      ledgerKeyRef.current = key;
       providerRef.current = "elevenlabs"; setProvider("elevenlabs");
       track("Voice Follow Started", { provider: "elevenlabs", language: item.language });
     } catch (e) {
-      if (ledgerKeyRef.current) { const k = ledgerKeyRef.current; ledgerKeyRef.current = null; updateWorkspace((x) => { const rr = release(x.ledger, k); return rr.ok ? { ...x, ledger: rr.entries } : x; }); }
-      const session = e instanceof SttNotConfigured || !caps?.stt ? startBrowserStt(item.language, cb) : null;
+      if (e instanceof SttNoCredits) return fallback("noCredits");
+      if (!(e instanceof SttNotConfigured)) void settleStt(key, 0);
+      const session = e instanceof SttNotConfigured ? startBrowserStt(item.language, cb) : null;
       if (session) {
         sttRef.current = session;
         providerRef.current = "browser"; setProvider("browser");
@@ -224,7 +221,7 @@ export function Recorder() {
     if (k) {
       ledgerKeyRef.current = null;
       const minutes = Math.max(0.1, Math.round((recTime() / 60000) * 10) / 10);
-      updateWorkspace((x) => { const r = settle(x.ledger, k, minutes); return r.ok ? { ...x, ledger: r.entries } : x; });
+      void settleStt(k, minutes);
     }
     return stats;
   }, []);

@@ -803,7 +803,10 @@
     "verifyTitle": "Schau in dein Postfach",
     "verifyBody": "Wir haben einen Bestätigungslink an {email} geschickt. Deine Testphase beginnt, sobald du deine Adresse bestätigst.",
     "demoNotice": "Demo-Modus: Konten sind noch nicht mit einem Server verbunden. Dein Konto und dein Workspace werden nur in diesem Browser gespeichert, und es wird keine E-Mail verschickt.",
-    "trialGranted": "Testphase gestartet: {credits} Credits, gültig für {days} Tage."
+    "trialGranted": "Testphase gestartet: {credits} Credits, gültig für {days} Tage.",
+    "errWrongCredentials": "E-Mail oder Passwort ist falsch.",
+    "errEmailTaken": "Für diese E-Mail gibt es bereits ein Konto. Bitte melde dich an.",
+    "errDatabase": "Die Datenbank ist auf diesem Server noch nicht eingerichtet."
   },
   "onboarding": {
     "stepLabel": "Schritt {current} von {total}",
@@ -1134,7 +1137,18 @@
     "keysHosting": "Bei deinem Hosting (z. B. Vercel): Project → Settings → Environment Variables. Trage dieselben Namen und Werte ein und deploye erneut.",
     "keyElevenUse": "Teleprompter, der deiner Stimme folgt, Diktat und KI-Interviewer-Stimme.",
     "keyOpenaiUse": "Gedanken-Dump: Ideen sortieren und Skripte schreiben.",
-    "keyOptional": "Optional"
+    "keyOptional": "Optional",
+    "users": "Nutzer",
+    "colJoined": "Registriert",
+    "colTrialEnds": "Testphase endet",
+    "colCredits": "Verbleibende Credits",
+    "colContent": "Skripte / aufgenommen",
+    "colSource": "Quelle",
+    "waitlist": "Warteliste",
+    "colRole": "Rolle",
+    "noUsers": "Noch keine Nutzer.",
+    "openApp": "App öffnen",
+    "loggedInAs": "Angemeldet als {email}"
   },
   "legal": {
     "draftNotice": "Entwurf. Dieser Text ist ein Platzhalter und wurde nicht anwaltlich geprüft. Er muss vor dem öffentlichen Start ersetzt werden.",

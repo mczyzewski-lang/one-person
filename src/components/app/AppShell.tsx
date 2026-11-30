@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [more, setMore] = useState(false);
 
   useEffect(() => {
-    if (ws === null) router.replace("/signup");
+    if (ws === null) router.replace("/login");
     else if (ws && !ws.onboarded) router.replace("/onboarding");
   }, [ws, router]);
 

@@ -1,14 +1,14 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Download, Inbox, Mic, Plus, Search, Trash2, Video } from "lucide-react";
+import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Plus, Search, Trash2, Video } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { targetMarkets } from "@/lib/config/site";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Badge, Card, EmptyState, Field, Notice, inputClass } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
-import { useWorkspace, estSeconds, wordCount, uid, saveWorkspace, type ContentItem, type ContentStatus } from "@/lib/store/workspace";
+import { useWorkspace, estSeconds, wordCount, uid, deleteAccount, logout, type ContentItem, type ContentStatus } from "@/lib/store/workspace";
 import { clearTakes, deleteTake, downloadBlob, extensionFor, loadTake } from "@/lib/store/media";
 import { balance } from "@/lib/credits/ledger";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -265,7 +265,7 @@ export function SettingsScreen() {
   const ta = useTranslations("admin");
   const locale = useLocale();
   const router = useRouter();
-  const { ws, update } = useWorkspace();
+  const { ws, user, update } = useWorkspace();
   const b = useMemo(() => (ws ? balance(ws.ledger) : null), [ws]);
   if (!ws || !b) return null;
   const fmt = (n: number) => formatCredits(locale, n);
@@ -318,12 +318,13 @@ export function SettingsScreen() {
         <Card className="p-5">
           <h2 className="text-lg font-semibold">{t("settings.data")}</h2>
           <p className="mt-1 text-[15px] text-muted">{ws.user.name} · {ws.user.email}</p>
+          <Button variant="secondary" className="mt-3" onClick={async () => { await logout(); router.replace("/login"); }}><LogOut size={18} aria-hidden="true" />{t("settings.logout")}</Button>
           <p className="mt-3 text-[15px] text-muted">{t("settings.deleteWorkspaceBody")}</p>
-          <Link href="/admin" className="mt-3 block text-[15px] font-semibold text-brand-ink hover:underline">{ta("title")} · {ta("apiKeys")}</Link>
+          {user?.role === "admin" && <Link href="/admin" className="mt-3 block text-[15px] font-semibold text-brand-ink hover:underline">{ta("title")} · {ta("apiKeys")}</Link>}
           <Button variant="danger" className="mt-3" onClick={async () => {
             if (!window.confirm(t("settings.deleteConfirm"))) return;
             await clearTakes();
-            saveWorkspace(null);
+            await deleteAccount();
             router.replace("/");
           }}><Trash2 size={18} aria-hidden="true" />{t("settings.deleteWorkspace")}</Button>
         </Card>

@@ -6,12 +6,12 @@ import { Link } from "@/i18n/navigation";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Badge, Card, Notice, inputClass } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
-import { useWorkspace, getWorkspace, updateWorkspace, uid, estSeconds, type ContentItem } from "@/lib/store/workspace";
-import { release, reserve, settle } from "@/lib/credits/ledger";
+import { useWorkspace, getWorkspace, updateWorkspace, applyServerLedger, uid, estSeconds, type ContentItem } from "@/lib/store/workspace";
+import { settleStt } from "@/lib/stt/billing";
 import { operationPricing } from "@/lib/credits/pricing";
 import { startScribe } from "@/lib/stt/scribe";
 import { startBrowserStt } from "@/lib/stt/browser";
-import type { SttCallbacks, SttSession } from "@/lib/stt/types";
+import { SttNoCredits, type SttCallbacks, type SttSession } from "@/lib/stt/types";
 
 interface Result { summary: string; themes: string[]; items: { title: string; format: "hook" | "qa"; question: string; script: string }[] }
 type ErrorKey = "errEmpty" | "errNotConfigured" | "errGeneric" | "errCredits" | "errMic";
@@ -46,7 +46,7 @@ export function ThoughtsDump() {
     if (l) {
       sttLedger.current = null;
       const minutes = Math.max(0.1, Math.round(((Date.now() - l.start) / 60000) * 10) / 10);
-      updateWorkspace((w) => { const r = settle(w.ledger, l.key, minutes); return r.ok ? { ...w, ledger: r.entries } : w; });
+      void settleStt(l.key, minutes);
     }
     setPartial("");
     setDictating(false);
@@ -67,23 +67,19 @@ export function ThoughtsDump() {
     try {
       const caps = (await fetch("/api/capabilities").then((r) => r.json()).catch(() => ({}))) as { stt?: boolean };
       if (caps.stt) {
-        const w = getWorkspace();
         const key = `stt:dump:${uid()}`;
-        const r = w && reserve({ entries: w.ledger, expiresAt: w.trial.endsAt }, { operation: "realtime_stt", estUnits: 5, idempotencyKey: key });
-        if (!r || !r.ok) { setDictating(false); return setError("errCredits"); }
-        updateWorkspace((x) => ({ ...x, ledger: r.entries }));
-        sttLedger.current = { key, start: Date.now() };
         streamRef.current = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-        sttRef.current = await startScribe(streamRef.current, language, cb);
+        sttLedger.current = { key, start: Date.now() };
+        sttRef.current = await startScribe(streamRef.current, language, cb, { key, estMinutes: 5 });
       } else {
         sttRef.current = startBrowserStt(language, cb);
         if (!sttRef.current) throw new Error("no stt");
       }
-    } catch {
+    } catch (e) {
       const l = sttLedger.current;
-      if (l) { sttLedger.current = null; updateWorkspace((w) => { const r = release(w.ledger, l.key); return r.ok ? { ...w, ledger: r.entries } : w; }); }
+      if (l) { sttLedger.current = null; if (!(e instanceof SttNoCredits)) void settleStt(l.key, 0); }
       stopDictation();
-      setError("errMic");
+      setError(e instanceof SttNoCredits ? "errCredits" : "errMic");
     }
   };
 
@@ -94,23 +90,18 @@ export function ThoughtsDump() {
     setError(null);
     const w = getWorkspace();
     if (!w) return;
-    const key = `thoughts:${uid()}`;
-    const r = reserve({ entries: w.ledger, expiresAt: w.trial.endsAt }, { operation: "thoughts", estUnits: 1, idempotencyKey: key });
-    if (!r.ok) return setError("errCredits");
-    updateWorkspace((x) => ({ ...x, ledger: r.entries }));
-    const undo = () => updateWorkspace((x) => { const rr = release(x.ledger, key); return rr.ok ? { ...x, ledger: rr.entries } : x; });
     setBusy(true);
     try {
       const res = await fetch("/api/ai/thoughts", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ thoughts, contentLanguage: language, businessName: w.business?.name, industry: w.business?.industry, targetMarket: w.business?.targetMarket, icp: w.profile?.icp, tone: w.profile?.tone }),
       });
-      if (!res.ok) { undo(); return setError(res.status === 503 ? "errNotConfigured" : "errGeneric"); }
-      const data = (await res.json()) as Result;
-      updateWorkspace((x) => { const s = settle(x.ledger, key, 1); return s.ok ? { ...x, ledger: s.entries } : x; });
-      setResult(data);
+      const data = (await res.json().catch(() => ({}))) as Partial<Result> & { ledger?: never };
+      applyServerLedger(data.ledger);
+      if (!res.ok || !data.items) return setError(res.status === 503 ? "errNotConfigured" : res.status === 402 ? "errCredits" : "errGeneric");
+      setResult(data as Result);
       setPicked(data.items.map((_, i) => i));
-    } catch { undo(); setError("errGeneric"); }
+    } catch { setError("errGeneric"); }
     finally { setBusy(false); }
   };
 

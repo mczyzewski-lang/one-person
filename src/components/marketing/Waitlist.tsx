@@ -1,13 +1,12 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { track } from "@/lib/analytics/events";
+import { getAttribution, track } from "@/lib/analytics/events";
 import { inputClass } from "@/components/ui/primitives";
 
 /**
  * Waitlist for products that are not available yet.
- * DEMO MODE: there is no backend yet, so the address is kept in this browser
- * only — the UI says so explicitly.
+ * Addresses are stored server-side (app_waitlist) and listed in the admin panel.
  */
 export function Waitlist({ product, productName }: { product: string; productName: string }) {
   const t = useTranslations("home");
@@ -29,10 +28,7 @@ export function Waitlist({ product, productName }: { product: string; productNam
       onSubmit={(e) => {
         e.preventDefault();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setState("invalid");
-        try {
-          const list = JSON.parse(localStorage.getItem("op.waitlist") ?? "[]");
-          localStorage.setItem("op.waitlist", JSON.stringify([...list, { product, email, at: new Date().toISOString() }]));
-        } catch {}
+        void fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, product, locale: document.documentElement.lang, attribution: getAttribution() }) }).catch(() => {});
         track("Waitlist Joined", { product });
         setState("done");
       }}

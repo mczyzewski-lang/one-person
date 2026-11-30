@@ -803,7 +803,10 @@
     "verifyTitle": "Sprawdź skrzynkę",
     "verifyBody": "Wysłaliśmy link potwierdzający na adres {email}. Okres próbny zacznie się, gdy potwierdzisz swój adres.",
     "demoNotice": "Tryb demo: konta nie są jeszcze połączone z serwerem. Twoje konto i przestrzeń robocza są przechowywane wyłącznie w tej przeglądarce i żaden e-mail nie jest wysyłany.",
-    "trialGranted": "Okres próbny rozpoczęty. Kredyty: {credits}, ważne przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}."
+    "trialGranted": "Okres próbny rozpoczęty. Kredyty: {credits}, ważne przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+    "errWrongCredentials": "Nieprawidłowy e-mail lub hasło.",
+    "errEmailTaken": "Konto z tym adresem e-mail już istnieje. Zaloguj się.",
+    "errDatabase": "Baza danych nie jest jeszcze skonfigurowana na tym serwerze."
   },
   "onboarding": {
     "stepLabel": "Krok {current} z {total}",
@@ -1134,7 +1137,18 @@
     "keysHosting": "Na hostingu (np. Vercel): Project → Settings → Environment Variables. Dodaj te same nazwy i wartości, a potem wdróż ponownie.",
     "keyElevenUse": "Prompter podążający za głosem, dyktowanie i głos AI zadający pytania.",
     "keyOpenaiUse": "Zrzut myśli: porządkowanie pomysłów i pisanie scenariuszy.",
-    "keyOptional": "Opcjonalne"
+    "keyOptional": "Opcjonalne",
+    "users": "Użytkownicy",
+    "colJoined": "Rejestracja",
+    "colTrialEnds": "Koniec okresu próbnego",
+    "colCredits": "Pozostałe kredyty",
+    "colContent": "Scenariusze / nagrane",
+    "colSource": "Źródło",
+    "waitlist": "Lista oczekujących",
+    "colRole": "Rola",
+    "noUsers": "Brak użytkowników.",
+    "openApp": "Otwórz aplikację",
+    "loggedInAs": "Zalogowano jako {email}"
   },
   "legal": {
     "draftNotice": "Wersja robocza. Ten tekst jest tymczasową strukturą i nie został sprawdzony przez prawnika. Trzeba go zastąpić przed publicznym uruchomieniem.",
