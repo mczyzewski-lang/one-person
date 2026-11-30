@@ -14,8 +14,10 @@ const LANG: Record<string, string> = { en: "English", es: "Spanish", de: "German
 const str = { type: "string" };
 const schema = {
   type: "object", additionalProperties: false,
-  required: ["summary", "icp", "services", "usp", "problems", "tone", "pillars", "scripts"],
+  required: ["businessName", "industry", "summary", "icp", "services", "usp", "problems", "tone", "pillars", "scripts"],
   properties: {
+    businessName: str,
+    industry: { type: "string", enum: ["realEstate", "freelancers", "lawyers", "therapists", "coaches", "consultants", "localBusinesses", "soloFounders", "other"] },
     summary: str, icp: str, services: str, usp: str, tone: str,
     problems: { type: "array", items: str }, pillars: { type: "array", items: str },
     scripts: {
@@ -36,7 +38,7 @@ export const POST = authed(async (req, user) => {
   const website = clip(body?.website, 300).trim();
   const site = website ? await fetchSite(website).catch(() => null) : null;
   const description = clip(body?.description, 1500).trim();
-  if (!site && description.length < 20 && !clip(body?.businessName, 120)) return json({ error: "not_enough_information" }, 400);
+  if (!site && description.length < 15) return json({ error: "not_enough_information" }, 400);
 
   const key = `profile:${randomUUID()}`;
   const held = await reserveCredits(user.id, { operation: "business_profile", estUnits: 1, idempotencyKey: key });
@@ -49,6 +51,8 @@ export const POST = authed(async (req, user) => {
     `- Write everything in ${language}, natural for the target market.\n` +
     `- Use only what the material supports. Do not invent clients, numbers, awards, prices, years of experience or results. ` +
     `If something is unknown, write a careful, general statement rather than a specific claim.\n` +
+    `- "businessName": the name of the business as it calls itself (short, no slogans). "industry": the closest category from the allowed list ` +
+    `(realEstate, freelancers, lawyers, therapists, coaches, consultants, localBusinesses, soloFounders), or "other".\n` +
     `- "summary": one or two sentences describing the business. "icp": the ideal customer. "services": what is offered. ` +
     `"usp": what makes it different. "problems": exactly 3 customer problems. "tone": tone of voice in one sentence. ` +
     `"pillars": exactly 4 short content pillars (2-4 words each).\n` +

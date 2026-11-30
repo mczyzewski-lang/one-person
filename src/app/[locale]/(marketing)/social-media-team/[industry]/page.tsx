@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 import { industries } from "@/lib/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { getResolvedBlueprint } from "@/lib/blueprint/server";
-import { BlueprintSection, FinalCta, Hero, PrompterSection, TrialSection, WhoFor } from "@/components/marketing/sections";
+import { BlueprintSection, FinalCta, Hero, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
 import { Notice, Section, SectionHeading } from "@/components/ui/primitives";
 import { StickyCta } from "@/components/marketing/StickyCta";
 import { TrackView } from "@/components/marketing/TrackView";
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/social-m
   const def = industries.find((i) => i.slug === industry);
   if (!def) return {};
   const t = await getTranslations({ locale, namespace: `industries.${def.key}` });
-  return pageMetadata(locale, `/social-media-team/${industry}`, `${t("h1")} — One-Person AI`, t("sub"));
+  const ts = await getTranslations({ locale, namespace: "smt" });
+  return pageMetadata(locale, `/social-media-team/${industry}`, `${ts("h1")} ${t("for")} — One-Person AI`, t("sub"));
 }
 
 /**
@@ -50,7 +51,8 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
   return (
     <>
       <TrackView event="Landing Page Viewed" props={{ page: "industry", industry: def.key }} />
-      <Hero eyebrow={ti("name")} h1={ti("h1")} sub={ti("sub")} blueprint={blueprint} />
+      <Hero eyebrow={ti("h1")} h1={<><span className="block">{t("smt.h1")}</span><span className="block text-brand-ink">{ti("for")}</span></>} sub={ti("sub")} blueprint={blueprint} />
+      <RolesSection />
 
       <Section className="bg-subtle">
         <div className="grid gap-10 lg:grid-cols-2">
@@ -93,8 +95,9 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
         </div>
       </Section>
 
-      <BlueprintSection blueprint={blueprint} title={t("industries.blueprintH2")} />
+      <StagesSection />
       <PrompterSection />
+      <BlueprintSection blueprint={blueprint} title={t("industries.blueprintH2")} />
 
       <Section className="bg-subtle">
         <SectionHeading title={t("industries.objectionsH2")} />

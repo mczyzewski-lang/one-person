@@ -74,6 +74,13 @@ remove provider-side data; rate limits are per server instance; the richer `supa
 (normalized tables + RLS) is the target once the app outgrows the JSON document.
 **Not tested:** the `pg` driver path against a real hosted PostgreSQL.
 
+## Conversion pass (iteration 1e)
+- **Landing:** hero with a website field (carried into signup and onboarding), three proof bullets, "Eight roles. Zero hires." pattern interrupt, the system as three modules + brain (each ending with an outcome) with an honest status line, stacked offer with risk reversal. The interactive blueprint stays on desktop and on its own page; phones get the modules view. The video placeholder and the concept-preview grid were removed from the landing.
+- **Industry pages:** headline pattern "The One-Person Social Media Team for <audience>" (localized), short addresses such as `/en/lawyer`, `/en/estate-agent`, `/en/coach` redirecting to the full pages.
+- **Onboarding step 1:** one field (website) or, without a website, name + two sentences. Language and market default from the interface language and sit behind "Change". Business name and industry are detected by the AI and editable on the confirmation screen.
+- **Profile confirmation:** readable cards with inline editing, list editing for problems and pillars.
+- **Screenshot:** the site preview is a real screenshot from a bundled headless Chromium (every request it makes is checked against the public-address guard); falls back to the share image. Not yet confirmed on the Railway host.
+
 ## Website analysis in onboarding (iteration 1d)
 - Step 2 now runs two real requests and shows their progress: `POST /api/site/preview` fetches the user's
   website (title, description, share image, theme color, text) and `POST /api/ai/business-profile` asks

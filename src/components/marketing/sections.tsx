@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, Scissors, Video } from "lucide-react";
+import { ArrowRight, BarChart3, Brain, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, PenLine, Scissors, Search, Send, Video } from "lucide-react";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -11,6 +11,7 @@ import { BlueprintExplorer } from "@/components/blueprint/BlueprintExplorer";
 import { BlueprintMini } from "@/components/blueprint/BlueprintMini";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge, Section, SectionHeading } from "@/components/ui/primitives";
+import { HeroStart } from "./HeroStart";
 import { PrompterDemo } from "./PrompterDemo";
 import { VideoExplainer } from "./VideoExplainer";
 
@@ -23,19 +24,22 @@ export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h
   const t = await getTranslations();
   const v = await offerValues();
   return (
-    <section id="hero" className="px-4 pb-12 pt-8 sm:px-6 sm:pb-20 sm:pt-16">
+    <section id="hero" className="px-4 pb-10 pt-7 sm:px-6 sm:pb-20 sm:pt-16">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{eyebrow}</p>
-          <h1 className="text-[36px] font-semibold leading-[1.03] sm:text-6xl lg:text-[68px]">{h1}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/signup" size="lg">{t("common.startTrialCredits", v)}</ButtonLink>
-            <ButtonLink href="/social-media-team/blueprint" size="lg" variant="secondary">{t("common.exploreBlueprint")}</ButtonLink>
+          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{eyebrow}</p>
+          <h1 className="text-[36px] font-semibold leading-[1.03] sm:text-6xl lg:text-[58px]">{h1}</h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>
+          <div className="mt-6">
+            <HeroStart label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} />
           </div>
-          <p className="mt-3 text-sm text-muted">{t("common.trialMicrocopy", v)}</p>
+          <ul className="mt-3 space-y-1.5 text-[15px]">
+            {[t("smt.heroBullet1"), t("smt.heroBullet2"), t("smt.heroBullet3", v)].map((b) => (
+              <li key={b} className="flex items-center gap-2"><Check size={17} className="shrink-0 text-ok" aria-hidden="true" />{b}</li>
+            ))}
+          </ul>
         </div>
-        <Link href="/social-media-team/blueprint" aria-label={t("common.exploreBlueprint")} className="block">
+        <Link href="/social-media-team/blueprint" aria-label={t("common.exploreBlueprint")} className="hidden lg:block">
           <BlueprintMini blueprint={blueprint} label={t("home.previewLabel")} />
         </Link>
       </div>
@@ -43,9 +47,67 @@ export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h
   );
 }
 
+/** Pattern interrupt: the eight jobs of a social media team, all crossed out, around one person. */
+export async function RolesSection() {
+  const t = await getTranslations("smt");
+  const roles = t.raw("roles") as string[];
+  return (
+    <Section className="bg-subtle !py-12 sm:!py-20">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="text-[32px] font-semibold leading-[1.08] sm:text-5xl">{t("rolesH2")}</h2>
+        <p className="mx-auto mt-3 max-w-xl text-lg text-muted">{t("rolesSub")}</p>
+        <ul className="mt-7 flex flex-wrap justify-center gap-2">
+          {roles.map((r) => (
+            <li key={r} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-[15px] text-muted line-through decoration-danger decoration-2">{r}</li>
+          ))}
+        </ul>
+        <div className="mx-auto mt-6 flex w-fit items-center gap-3 rounded-full bg-grad-brand py-2 pl-2 pr-5 text-white">
+          <span className="grid size-11 place-items-center rounded-full bg-white/20 text-sm font-bold">{t("rolesYou")}</span>
+          <span className="text-[17px] font-semibold">{t("rolesCounter")}</span>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+const stageIcons = [Search, PenLine, Send, Brain];
+
+/** The system in three modules plus the brain. Each one ends with an outcome, not a feature list. */
+export async function StagesSection({ withBlueprintLink = true }: { withBlueprintLink?: boolean }) {
+  const t = await getTranslations();
+  return (
+    <Section id="modules" className="!py-12 sm:!py-20">
+      <SectionHeading title={t("smt.stagesH2")} sub={t("smt.stagesApprove")} />
+      <ol className="grid gap-3 lg:grid-cols-4">
+        {[1, 2, 3, 4].map((i) => {
+          const Icon = stageIcons[i - 1];
+          return (
+            <li key={i} className={`rounded-card border p-5 ${i === 4 ? "border-transparent bg-brand-soft" : "border-line bg-surface"}`}>
+              <div className="flex items-center gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand text-on-brand"><Icon size={21} aria-hidden="true" /></span>
+                <div>
+                  {i < 4 && <p className="font-mono text-xs text-muted">{String(i).padStart(2, "0")}</p>}
+                  <h3 className="text-lg font-semibold leading-tight">{t(`smt.stage${i}`)}</h3>
+                </div>
+              </div>
+              <p className="mt-3 text-[17px] font-semibold leading-snug">{t(`smt.stage${i}Effect`)}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{t(`smt.stage${i}Body`)}</p>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{t("smt.stagesStatus")}</p>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href="/signup" size="lg">{t("smt.midCta")}</ButtonLink>
+        {withBlueprintLink && <ButtonLink href="/social-media-team/blueprint" size="lg" variant="secondary">{t("smt.stagesFull")}</ButtonLink>}
+      </div>
+    </Section>
+  );
+}
+
 export async function BlueprintSection({ blueprint, title, sub }: { blueprint: ResolvedBlueprint; title: string; sub?: string }) {
   return (
-    <Section id="blueprint" className="bg-bg">
+    <Section id="blueprint" className="hidden bg-bg lg:block">
       <SectionHeading title={title} sub={sub} />
       <BlueprintExplorer blueprint={blueprint} />
     </Section>
@@ -144,7 +206,8 @@ export async function WhoFor({ exclude }: { exclude?: string }) {
         {industries.filter((i) => i.slug !== exclude).map((i) => (
           <li key={i.slug}>
             <Link href={`/social-media-team/${i.slug}`} className="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors hover:border-brand">
-              <h3 className="text-lg font-semibold leading-tight">{t(`industries.${i.key}.name`)}</h3>
+              <p className="text-sm text-muted">{t("smt.h1")}</p>
+              <h3 className="text-xl font-semibold leading-tight text-brand-ink">{t(`industries.${i.key}.for`)}</h3>
               <p className="mt-2 flex-1 text-[15px] leading-snug text-muted">{t(`industries.${i.key}.h1`)}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-ink">
                 {t("industries.cardCta")}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
@@ -183,21 +246,25 @@ export async function ProductPreviews() {
   );
 }
 
+/** The offer, stacked: what the visitor gets for free, then risk reversal, then one action. */
 export async function TrialSection() {
   const t = await getTranslations();
   const v = await offerValues();
+  const items = [...(t.raw("smt.offer") as string[]), t("smt.offerCredits", v)];
   return (
-    <Section id="trial" className="bg-subtle">
-      <div className="mx-auto max-w-2xl rounded-card border border-line-strong bg-surface p-6 text-center shadow-card sm:p-12">
-        <h2 className="text-[32px] font-semibold leading-[1.1] sm:text-5xl">{t("smt.trialH2")}</h2>
-        <p className="mt-4 text-xl font-medium text-brand-ink sm:text-2xl">{t("smt.trialOffer", v)}</p>
-        <ul className="mx-auto mt-6 max-w-sm space-y-2.5 text-left">
-          {[1, 2, 3, 4].map((i) => (
-            <li key={i} className="flex gap-3 text-[17px]"><Check size={22} className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />{t(`smt.trialPoint${i}`, v)}</li>
+    <Section id="trial" className="bg-subtle !py-12 sm:!py-20">
+      <div className="mx-auto max-w-2xl rounded-card border border-line-strong bg-surface p-6 shadow-card sm:p-10">
+        <h2 className="text-center text-[32px] font-semibold leading-[1.1] sm:text-5xl">{t("smt.offerH2")}</h2>
+        <ul className="mt-6 divide-y divide-line">
+          {items.map((x) => (
+            <li key={x} className="flex gap-3 py-3 text-[17px] leading-snug"><Check size={22} className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />{x}</li>
           ))}
         </ul>
-        <ButtonLink href="/signup" size="lg" className="mt-8 w-full sm:w-auto">{t("common.startMyTrial")}</ButtonLink>
-        <p className="mt-4 text-sm text-muted">{t("smt.trialFinePrint")}</p>
+        <div className="mt-6 flex justify-center">
+          <HeroStart id="offer" label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} />
+        </div>
+        <p className="mt-2 text-center text-[15px] font-medium">{t("smt.offerRisk")}</p>
+        <p className="mt-2 text-center text-sm text-muted">{t("smt.trialFinePrint")}</p>
       </div>
     </Section>
   );

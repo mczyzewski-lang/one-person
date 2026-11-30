@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Short, shareable addresses for bio links: /en/lawyer → /en/social-media-team/lawyers
+  async redirects() {
+    const map: Record<string, string> = {
+      "estate-agent": "real-estate", "real-estate-agent": "real-estate", freelancer: "freelancers", lawyer: "lawyers", therapist: "therapists",
+      coach: "coaches", consultant: "consultants", "local-business": "local-businesses", "solo-founder": "solo-founders",
+    };
+    return Object.entries(map).map(([short, slug]) => ({ source: `/:locale(en|es|de|pl|fr)/${short}`, destination: `/:locale/social-media-team/${slug}`, permanent: false }));
+  },
   async headers() {
     return [
       {

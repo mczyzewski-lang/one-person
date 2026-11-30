@@ -71,13 +71,13 @@
     "h1": "Una persona. Un equipo entero.",
     "sub": "Crea tu equipo impulsado por IA sin contratar a nadie.",
     "choose": "Elige tu equipo de IA",
-    "smtName": "One-Person Social Media Team",
+    "smtName": "El equipo de redes sociales de una sola persona",
     "smtDesc": "Investiga, crea, graba, edita, publica y crece.",
-    "marketingName": "One-Person Marketing Team",
+    "marketingName": "El equipo de marketing de una sola persona",
     "marketingDesc": "Estrategia, campañas y captación.",
-    "videoName": "One-Person Video Editing Team",
+    "videoName": "El equipo de edición de video de una sola persona",
     "videoDesc": "Convierte material en bruto en videos profesionales.",
-    "salesName": "One-Person Sales Team",
+    "salesName": "El equipo de ventas de una sola persona",
     "salesDesc": "Genera, cultiva y convierte clientes potenciales.",
     "previewLabel": "Vista previa del plano",
     "waitlistCta": "Unirme a la lista de espera",
@@ -86,12 +86,13 @@
     "waitlistSubmit": "Avísame",
     "waitlistDone": "Ya estás en la lista. Te escribiremos una sola vez, cuando se lance.",
     "waitlistDemoNote": "Modo demo: tu correo se queda en este navegador y todavía no se envía a ningún sitio.",
-    "waitlistInvalid": "Introduce un correo electrónico válido."
+    "waitlistInvalid": "Introduce un correo electrónico válido.",
+    "builtFor": "Pensado para"
   },
   "smt": {
     "eyebrow": "Tu equipo de redes sociales con IA",
     "h1": "El equipo de redes sociales de una sola persona",
-    "sub": "Investiga, crea, graba, edita y publica contenido. Tu equipo de IA se ocupa de todo lo que rodea a la cámara.",
+    "sub": "Investigación, guiones, grabación, edición y publicación, construido a tu alrededor. Nada se publica hasta que tú lo apruebas.",
     "blueprintH2": "Conoce a tu nuevo equipo de redes sociales.",
     "blueprintSub": "Ocho departamentos que trabajan en un mismo ciclo. Toca cualquiera para ver qué hace por ti.",
     "videoH2": "Mira a tu equipo de IA en acción.",
@@ -184,7 +185,53 @@
     "finalH2b": "Sé una sola persona que tiene uno.",
     "stickyCta": "Empezar prueba gratis",
     "h1a": "El equipo de redes sociales",
-    "h1b": "de una sola persona"
+    "h1b": "de una sola persona",
+    "heroInputLabel": "Tu sitio web",
+    "heroInputCta": "Crear mi equipo gratis",
+    "heroNoSite": "¿Sin sitio web? Empieza aquí",
+    "heroBullet1": "Primeros guiones en un minuto",
+    "heroBullet2": "Grabas con el móvil, sin memorizar nada",
+    "heroBullet3": "{days} días gratis, sin tarjeta",
+    "rolesH2": "Ocho roles. Cero contrataciones.",
+    "rolesSub": "Un equipo de redes sociales son ocho trabajos. Tú te quedas con uno: ser tú delante de la cámara.",
+    "roles": [
+      "Estratega",
+      "Investigador",
+      "Guionista",
+      "Editor de video",
+      "Diseñador",
+      "Publicación",
+      "Community manager",
+      "Analista"
+    ],
+    "rolesYou": "Tú",
+    "rolesCounter": "Personas a contratar: 0",
+    "stagesH2": "Tres módulos. Un ciclo.",
+    "stage1": "Investigación",
+    "stage1Effect": "Sabes qué quiere ver tu audiencia esta semana.",
+    "stage1Body": "Estudia tu nicho, tu competencia y las preguntas que la gente repite, y desmonta los ganchos que funcionaron.",
+    "stage2": "Contenido",
+    "stage2Effect": "Una semana de guiones con tu voz, listos para grabar.",
+    "stage2Body": "Escribe los guiones. Tú los lees en un teleprompter que sigue tu voz. Los cortes y subtítulos se hacen solos.",
+    "stage3": "Publicación y comunidad",
+    "stage3Effect": "Las publicaciones salen y los comentarios se convierten en clientes potenciales y nuevos videos.",
+    "stage3Body": "Prepara cada publicación para cada plataforma, la programa, redacta respuestas y marca a quien pregunta por el precio.",
+    "stage4": "Un cerebro que lo dirige todo",
+    "stage4Effect": "Cada ronda mejora la siguiente.",
+    "stage4Body": "Aprende de tus resultados y te dice qué grabar después.",
+    "stagesApprove": "Nada se publica hasta que tú lo apruebas.",
+    "stagesFull": "Ver el plano completo",
+    "stagesStatus": "Ya funciona: perfil del negocio, guiones, grabación con teleprompter y conexión de cuentas. La investigación, la edición automática y la publicación se activan paso a paso.",
+    "offerH2": "Lo que recibes, gratis",
+    "offer": [
+      "El perfil de tu negocio, creado a partir de tu sitio web",
+      "Tus primeros guiones listos para grabar",
+      "Un teleprompter en tu móvil que sigue tu voz",
+      "Volcado de ideas: dices tus ideas y recibes guiones"
+    ],
+    "offerCredits": "{credits} en créditos de IA durante {days} días",
+    "offerRisk": "Sin tarjeta. Sin cobros automáticos. Si no haces nada, no pasa nada.",
+    "midCta": "Crear mi equipo de una sola persona"
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",
@@ -450,7 +497,8 @@
         "¿Cuál es el mayor error de quienes compran su primera vivienda?",
         "¿Es buen momento para vender?",
         "¿Cuánto debo presupuestar además del precio?"
-      ]
+      ],
+      "for": "para agentes inmobiliarios"
     },
     "freelancers": {
       "name": "Freelancers",
@@ -495,7 +543,8 @@
         "¿Cómo sé cuál es un precio justo?",
         "¿Qué debe incluir un buen briefing?",
         "¿Cuánto debería tardar un proyecto así?"
-      ]
+      ],
+      "for": "para freelancers"
     },
     "lawyers": {
       "name": "Abogados",
@@ -540,7 +589,8 @@
         "¿Necesito un abogado para esto o puedo resolverlo por mi cuenta?",
         "¿Cuánto suele costar un caso así?",
         "¿Qué debo llevar a la primera reunión?"
-      ]
+      ],
+      "for": "para abogados"
     },
     "therapists": {
       "name": "Terapeutas y psicólogos",
@@ -585,7 +635,8 @@
         "¿Cómo sé si la terapia es para mí?",
         "¿Cuánto suele durar una terapia?",
         "¿Y si no sé de qué hablar?"
-      ]
+      ],
+      "for": "para terapeutas"
     },
     "coaches": {
       "name": "Coaches",
@@ -630,7 +681,8 @@
         "¿Cómo mantengo la constancia cuando pierdo la motivación?",
         "¿Por dónde empiezo si todo parece urgente?",
         "¿Cómo sé si el coaching está funcionando?"
-      ]
+      ],
+      "for": "para coaches"
     },
     "consultants": {
       "name": "Consultores",
@@ -675,7 +727,8 @@
         "¿Cuándo tiene sentido recurrir a un consultor?",
         "¿Cómo medimos si el proyecto ha funcionado?",
         "¿Qué debemos preparar antes de empezar?"
-      ]
+      ],
+      "for": "para consultores"
     },
     "localBusinesses": {
       "name": "Dueños de negocios locales",
@@ -720,7 +773,8 @@
         "¿En qué debo fijarme al elegir?",
         "¿Cuánto se tarda?",
         "¿Tengo que reservar con antelación?"
-      ]
+      ],
+      "for": "para negocios locales"
     },
     "soloFounders": {
       "name": "Fundadores en solitario",
@@ -765,7 +819,8 @@
         "¿Por qué creaste esta empresa?",
         "¿Para quién es este producto?",
         "¿Qué es lo más difícil de emprender en solitario?"
-      ]
+      ],
+      "for": "para fundadores en solitario"
     }
   },
   "pricing": {
@@ -812,8 +867,8 @@
   },
   "onboarding": {
     "stepLabel": "Paso {current} de {total}",
-    "s1Title": "Cuéntanos sobre tu negocio",
-    "s1Sub": "Es todo lo que tu equipo de IA necesita para empezar.",
+    "s1Title": "Pega tu sitio web. Nosotros hacemos el resto.",
+    "s1Sub": "Tu equipo de IA lo lee y prepara tu perfil y tus primeros guiones.",
     "businessName": "Nombre del negocio",
     "website": "Sitio web (opcional)",
     "websiteHint": "Si tienes uno, tu equipo de IA lo lee para entender tu oferta.",
@@ -871,7 +926,29 @@
     "basedOnDescription": "Basado en tu descripción",
     "basedOnTemplate": "Plantilla inicial para tu sector. Edítala para que encaje con tu negocio.",
     "summary": "En resumen",
-    "confirmProfile": "Confirmar perfil"
+    "confirmProfile": "Confirmar perfil",
+    "websiteLabel": "Tu sitio web",
+    "websitePlaceholder": "tuempresa.com",
+    "noWebsite": "No tengo sitio web",
+    "haveWebsite": "Tengo sitio web",
+    "whatYouDo": "¿A qué te dedicas?",
+    "whatYouDoHint": "Dos o tres frases: a quién ayudas y con qué.",
+    "errWebsite": "Escribe la dirección de tu sitio web o elige «No tengo sitio web».",
+    "errDescription": "Cuéntanos en una o dos frases a qué te dedicas.",
+    "startAnalysis": "Crear mi equipo",
+    "contentIn": "Contenido en {language} · mercado: {market}",
+    "change": "Cambiar",
+    "icpHelp": "A quién le hablan tus videos.",
+    "servicesHelp": "Lo que vendes.",
+    "uspHelp": "Por qué te eligen a ti.",
+    "problemsHelp": "Con qué batallan tus clientes. Cada problema es un tema para un video.",
+    "toneHelp": "Cómo deben sonar tus guiones.",
+    "pillarsHelp": "Los temas a los que tu contenido vuelve una y otra vez.",
+    "editField": "Editar",
+    "doneEditing": "Listo",
+    "addItem": "Añadir",
+    "removeItem": "Quitar",
+    "basics": "Lo básico"
   },
   "markets": {
     "US": "Estados Unidos",

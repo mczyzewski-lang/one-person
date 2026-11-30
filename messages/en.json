@@ -71,13 +71,13 @@
     "h1": "One person. An entire team.",
     "sub": "Build your AI-powered team without hiring one.",
     "choose": "Choose your AI team",
-    "smtName": "One-Person Social Media Team",
+    "smtName": "The One-Person Social Media Team",
     "smtDesc": "Research, create, record, edit, publish and grow.",
-    "marketingName": "One-Person Marketing Team",
+    "marketingName": "The One-Person Marketing Team",
     "marketingDesc": "Strategy, campaigns and acquisition.",
-    "videoName": "One-Person Video Editing Team",
+    "videoName": "The One-Person Video Editing Team",
     "videoDesc": "Turn raw footage into professional videos.",
-    "salesName": "One-Person Sales Team",
+    "salesName": "The One-Person Sales Team",
     "salesDesc": "Generate, nurture and convert leads.",
     "previewLabel": "Blueprint preview",
     "waitlistCta": "Join the waitlist",
@@ -86,12 +86,13 @@
     "waitlistSubmit": "Notify me",
     "waitlistDone": "You are on the list. We will email you once, when it launches.",
     "waitlistDemoNote": "Demo mode: your email stays in this browser and is not sent anywhere yet.",
-    "waitlistInvalid": "Enter a valid email address."
+    "waitlistInvalid": "Enter a valid email address.",
+    "builtFor": "Built for"
   },
   "smt": {
     "eyebrow": "Your AI-powered social media team",
     "h1": "The One-Person Social Media Team",
-    "sub": "Research, create, record, edit and publish content. Your AI team handles everything around the camera.",
+    "sub": "Research, scripts, recording, editing and publishing, built around you. Nothing goes live until you approve it.",
     "blueprintH2": "Meet your new social media team.",
     "blueprintSub": "Eight departments working in one loop. Tap any of them to see what it does for you.",
     "videoH2": "See your AI team in action.",
@@ -184,7 +185,53 @@
     "finalH2b": "Be one person with one.",
     "stickyCta": "Start free trial",
     "h1a": "The One-Person",
-    "h1b": "Social Media Team"
+    "h1b": "Social Media Team",
+    "heroInputLabel": "Your website",
+    "heroInputCta": "Build my team for free",
+    "heroNoSite": "No website? Start here",
+    "heroBullet1": "First scripts in about a minute",
+    "heroBullet2": "Record on your phone, nothing to memorize",
+    "heroBullet3": "{days} days free, no card",
+    "rolesH2": "Eight roles. Zero hires.",
+    "rolesSub": "A social media team is eight jobs. You keep one: being you on camera.",
+    "roles": [
+      "Strategist",
+      "Researcher",
+      "Scriptwriter",
+      "Video editor",
+      "Designer",
+      "Publisher",
+      "Community manager",
+      "Analyst"
+    ],
+    "rolesYou": "You",
+    "rolesCounter": "People to hire: 0",
+    "stagesH2": "Three modules. One loop.",
+    "stage1": "Research",
+    "stage1Effect": "You know what your audience wants to watch this week.",
+    "stage1Body": "It studies your niche, your competitors and the questions people keep asking, and breaks down the hooks that worked.",
+    "stage2": "Content",
+    "stage2Effect": "A week of scripts in your voice, ready to record.",
+    "stage2Body": "It writes the scripts. You read them from a teleprompter that follows your voice. Cuts and captions are done for you.",
+    "stage3": "Publishing and community",
+    "stage3Effect": "Posts go out, and comments turn into leads and new videos.",
+    "stage3Body": "It prepares each post for each platform, schedules it, drafts replies and flags people who ask about price.",
+    "stage4": "One brain running it all",
+    "stage4Effect": "Every round makes the next one smarter.",
+    "stage4Body": "It learns from your results and tells you what to record next.",
+    "stagesApprove": "Nothing goes live until you approve it.",
+    "stagesFull": "See the full blueprint",
+    "stagesStatus": "Working today: business profile, scripts, recording with the teleprompter, account connection. Research, automatic editing and publishing are being switched on step by step.",
+    "offerH2": "What you get, free",
+    "offer": [
+      "Your business profile, built from your website",
+      "Your first ready-to-record scripts",
+      "A teleprompter on your phone that follows your voice",
+      "Thoughts dump: say your ideas, get scripts"
+    ],
+    "offerCredits": "{credits} in AI credits for {days} days",
+    "offerRisk": "No card. No automatic charges. If you do nothing, nothing happens.",
+    "midCta": "Build my one-person team"
   },
   "faq": {
     "q1": "Do I need video editing experience?",
@@ -450,7 +497,8 @@
         "What is the biggest mistake first-time homebuyers make?",
         "Is now a good time to sell?",
         "How much should I budget beyond the price?"
-      ]
+      ],
+      "for": "for Real Estate Agents"
     },
     "freelancers": {
       "name": "Freelancers",
@@ -495,7 +543,8 @@
         "How do I know what a fair price is?",
         "What should a good brief include?",
         "How long should this kind of project take?"
-      ]
+      ],
+      "for": "for Freelancers"
     },
     "lawyers": {
       "name": "Lawyers",
@@ -540,7 +589,8 @@
         "Do I need a lawyer for this, or can I handle it myself?",
         "How much does a case like this usually cost?",
         "What should I bring to the first meeting?"
-      ]
+      ],
+      "for": "for Lawyers"
     },
     "therapists": {
       "name": "Therapists & Psychologists",
@@ -585,7 +635,8 @@
         "How do I know if therapy is right for me?",
         "How long does therapy usually take?",
         "What if I do not know what to talk about?"
-      ]
+      ],
+      "for": "for Therapists"
     },
     "coaches": {
       "name": "Coaches",
@@ -630,7 +681,8 @@
         "How do I stay consistent when I lose motivation?",
         "Where should I start if everything feels urgent?",
         "How do I know coaching is working?"
-      ]
+      ],
+      "for": "for Coaches"
     },
     "consultants": {
       "name": "Consultants",
@@ -675,7 +727,8 @@
         "When does it make sense to bring in a consultant?",
         "How do we measure whether the project worked?",
         "What should we prepare before we start?"
-      ]
+      ],
+      "for": "for Consultants"
     },
     "localBusinesses": {
       "name": "Local Business Owners",
@@ -720,7 +773,8 @@
         "What should I look for when choosing?",
         "How long does it take?",
         "Do I need to book in advance?"
-      ]
+      ],
+      "for": "for Local Businesses"
     },
     "soloFounders": {
       "name": "Solo Founders",
@@ -765,7 +819,8 @@
         "Why did you start this company?",
         "Who is this product for?",
         "What is the hardest part of building alone?"
-      ]
+      ],
+      "for": "for Solo Founders"
     }
   },
   "pricing": {
@@ -812,8 +867,8 @@
   },
   "onboarding": {
     "stepLabel": "Step {current} of {total}",
-    "s1Title": "Tell us about your business",
-    "s1Sub": "This is all your AI team needs to get started.",
+    "s1Title": "Paste your website. We do the rest.",
+    "s1Sub": "Your AI team reads it and prepares your profile and your first scripts.",
     "businessName": "Business name",
     "website": "Website (optional)",
     "websiteHint": "If you have one, your AI team reads it to understand your offer.",
@@ -871,7 +926,29 @@
     "basedOnDescription": "Based on your description",
     "basedOnTemplate": "Starter template for your industry. Edit it to match your business.",
     "summary": "In short",
-    "confirmProfile": "Confirm profile"
+    "confirmProfile": "Confirm profile",
+    "websiteLabel": "Your website",
+    "websitePlaceholder": "yourcompany.com",
+    "noWebsite": "I don't have a website",
+    "haveWebsite": "I have a website",
+    "whatYouDo": "What do you do?",
+    "whatYouDoHint": "Two or three sentences: who you help and with what.",
+    "errWebsite": "Enter your website address, or choose “I don't have a website”.",
+    "errDescription": "Tell us in a sentence or two what you do.",
+    "startAnalysis": "Build my team",
+    "contentIn": "Content in {language} · market: {market}",
+    "change": "Change",
+    "icpHelp": "Who your videos speak to.",
+    "servicesHelp": "What you sell.",
+    "uspHelp": "Why people choose you.",
+    "problemsHelp": "What your customers struggle with. Each one is a topic for a video.",
+    "toneHelp": "How your scripts should sound.",
+    "pillarsHelp": "The themes your content keeps coming back to.",
+    "editField": "Edit",
+    "doneEditing": "Done",
+    "addItem": "Add",
+    "removeItem": "Remove",
+    "basics": "Basics"
   },
   "markets": {
     "US": "United States",

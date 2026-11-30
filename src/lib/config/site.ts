@@ -3,14 +3,14 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://one-person.
 
 /** URL slug ↔ message key for industry landing pages. Add an industry here + its copy in messages/*.json. */
 export const industries = [
-  { slug: "real-estate", key: "realEstate", regulated: false },
-  { slug: "freelancers", key: "freelancers", regulated: false },
-  { slug: "lawyers", key: "lawyers", regulated: true },
-  { slug: "therapists", key: "therapists", regulated: true },
-  { slug: "coaches", key: "coaches", regulated: false },
-  { slug: "consultants", key: "consultants", regulated: false },
-  { slug: "local-businesses", key: "localBusinesses", regulated: false },
-  { slug: "solo-founders", key: "soloFounders", regulated: false },
+  { slug: "real-estate", short: "estate-agent", key: "realEstate", regulated: false },
+  { slug: "freelancers", short: "freelancer", key: "freelancers", regulated: false },
+  { slug: "lawyers", short: "lawyer", key: "lawyers", regulated: true },
+  { slug: "therapists", short: "therapist", key: "therapists", regulated: true },
+  { slug: "coaches", short: "coach", key: "coaches", regulated: false },
+  { slug: "consultants", short: "consultant", key: "consultants", regulated: false },
+  { slug: "local-businesses", short: "local-business", key: "localBusinesses", regulated: false },
+  { slug: "solo-founders", short: "solo-founder", key: "soloFounders", regulated: false },
 ] as const;
 
 export type IndustryKey = (typeof industries)[number]["key"];

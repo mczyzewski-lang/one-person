@@ -71,13 +71,13 @@
     "h1": "Jedna osoba. Cały zespół.",
     "sub": "Zbuduj zespół oparty na AI, nikogo nie zatrudniając.",
     "choose": "Wybierz swój zespół AI",
-    "smtName": "One-Person Social Media Team",
+    "smtName": "Jednoosobowy zespół Social Media",
     "smtDesc": "Research, tworzenie, nagrywanie, montaż, publikacja i rozwój.",
-    "marketingName": "One-Person Marketing Team",
+    "marketingName": "Jednoosobowy zespół marketingu",
     "marketingDesc": "Strategia, kampanie i pozyskiwanie klientów.",
-    "videoName": "One-Person Video Editing Team",
+    "videoName": "Jednoosobowy zespół montażu wideo",
     "videoDesc": "Zamień surowe nagrania w profesjonalne filmy.",
-    "salesName": "One-Person Sales Team",
+    "salesName": "Jednoosobowy zespół sprzedaży",
     "salesDesc": "Pozyskuj leady, buduj relacje i zamykaj sprzedaż.",
     "previewLabel": "Podgląd schematu",
     "waitlistCta": "Dołącz do listy oczekujących",
@@ -86,12 +86,13 @@
     "waitlistSubmit": "Powiadom mnie",
     "waitlistDone": "Jesteś na liście. Napiszemy do ciebie raz — w dniu startu.",
     "waitlistDemoNote": "Tryb demo: twój e-mail zostaje w tej przeglądarce i na razie nie jest nigdzie wysyłany.",
-    "waitlistInvalid": "Podaj poprawny adres e-mail."
+    "waitlistInvalid": "Podaj poprawny adres e-mail.",
+    "builtFor": "Dla kogo"
   },
   "smt": {
     "eyebrow": "Twój zespół AI do social mediów",
     "h1": "Jednoosobowy zespół Social Media",
-    "sub": "Research, tworzenie, nagrywanie, montaż i publikacja treści. Twój zespół AI zajmuje się wszystkim wokół kamery.",
+    "sub": "Research, scenariusze, nagrywanie, montaż i publikacja, ułożone wokół ciebie. Nic nie wychodzi do sieci, dopóki tego nie zatwierdzisz.",
     "blueprintH2": "Poznaj swój nowy zespół social media.",
     "blueprintSub": "Osiem działów pracujących w jednej pętli. Dotknij dowolnego, żeby zobaczyć, co dla ciebie robi.",
     "videoH2": "Zobacz swój zespół AI w akcji.",
@@ -184,7 +185,53 @@
     "finalH2b": "Wystarczy, że go masz.",
     "stickyCta": "Wypróbuj za darmo",
     "h1a": "Jednoosobowy",
-    "h1b": "zespół Social Media"
+    "h1b": "zespół Social Media",
+    "heroInputLabel": "Twoja strona www",
+    "heroInputCta": "Zbuduj mój zespół za darmo",
+    "heroNoSite": "Nie masz strony? Zacznij tutaj",
+    "heroBullet1": "Pierwsze scenariusze w około minutę",
+    "heroBullet2": "Nagrywasz telefonem, niczego nie uczysz się na pamięć",
+    "heroBullet3": "{days} dni za darmo, bez karty",
+    "rolesH2": "Osiem ról. Zero etatów.",
+    "rolesSub": "Zespół social media to osiem zawodów. Tobie zostaje jeden: być sobą przed kamerą.",
+    "roles": [
+      "Strateg",
+      "Researcher",
+      "Scenarzysta",
+      "Montażysta",
+      "Grafik",
+      "Publikacja",
+      "Opiekun społeczności",
+      "Analityk"
+    ],
+    "rolesYou": "Ty",
+    "rolesCounter": "Osób do zatrudnienia: 0",
+    "stagesH2": "Trzy moduły. Jedna pętla.",
+    "stage1": "Research",
+    "stage1Effect": "Wiesz, co twoi odbiorcy chcą oglądać w tym tygodniu.",
+    "stage1Body": "Bada twoją niszę, konkurencję i pytania, które ludzie zadają w kółko, i rozbiera na części hooki, które zadziałały.",
+    "stage2": "Treści",
+    "stage2Effect": "Tydzień scenariuszy twoim głosem, gotowych do nagrania.",
+    "stage2Body": "Pisze scenariusze. Czytasz je z promptera, który podąża za twoim głosem. Cięcia i napisy robią się same.",
+    "stage3": "Publikacja i społeczność",
+    "stage3Effect": "Posty wychodzą, a komentarze zamieniają się w leady i nowe filmy.",
+    "stage3Body": "Przygotowuje każdy post pod każdą platformę, planuje go, szkicuje odpowiedzi i oznacza osoby pytające o cenę.",
+    "stage4": "Jeden mózg nad całością",
+    "stage4Effect": "Każda runda poprawia następną.",
+    "stage4Body": "Uczy się na twoich wynikach i mówi ci, co nagrać dalej.",
+    "stagesApprove": "Nic nie wychodzi do sieci, dopóki tego nie zatwierdzisz.",
+    "stagesFull": "Zobacz pełny schemat",
+    "stagesStatus": "Działa już dziś: profil firmy, scenariusze, nagrywanie z prompterem, łączenie kont. Research, automatyczny montaż i publikacja są włączane krok po kroku.",
+    "offerH2": "Co dostajesz za darmo",
+    "offer": [
+      "Profil twojej firmy zbudowany z twojej strony",
+      "Pierwsze scenariusze gotowe do nagrania",
+      "Prompter w telefonie, który podąża za twoim głosem",
+      "Zrzut myśli: mówisz pomysły, dostajesz scenariusze"
+    ],
+    "offerCredits": "{credits} w kredytach AI na {days} dni",
+    "offerRisk": "Bez karty. Bez automatycznych opłat. Jeśli nic nie zrobisz, nic się nie stanie.",
+    "midCta": "Zbuduj mój jednoosobowy zespół"
   },
   "faq": {
     "q1": "Czy muszę umieć montować wideo?",
@@ -450,7 +497,8 @@
         "Jaki jest największy błąd osób kupujących pierwsze mieszkanie?",
         "Czy teraz jest dobry moment na sprzedaż?",
         "Ile pieniędzy trzeba mieć oprócz samej ceny?"
-      ]
+      ],
+      "for": "dla agentów nieruchomości"
     },
     "freelancers": {
       "name": "Freelancerzy",
@@ -495,7 +543,8 @@
         "Skąd mam wiedzieć, jaka cena jest uczciwa?",
         "Co powinien zawierać dobry brief?",
         "Ile powinien trwać taki projekt?"
-      ]
+      ],
+      "for": "dla freelancerów"
     },
     "lawyers": {
       "name": "Prawnicy",
@@ -540,7 +589,8 @@
         "Czy potrzebuję do tego prawnika, czy poradzę sobie bez niego?",
         "Ile zwykle kosztuje taka sprawa?",
         "Co zabrać na pierwsze spotkanie?"
-      ]
+      ],
+      "for": "dla prawników"
     },
     "therapists": {
       "name": "Terapeuci i psycholodzy",
@@ -585,7 +635,8 @@
         "Skąd mam wiedzieć, czy terapia jest dla mnie?",
         "Ile zwykle trwa terapia?",
         "A jeśli nie wiem, o czym mówić?"
-      ]
+      ],
+      "for": "dla terapeutów"
     },
     "coaches": {
       "name": "Coachowie",
@@ -630,7 +681,8 @@
         "Jak zachować regularność, gdy tracę motywację?",
         "Od czego zacząć, gdy wszystko wydaje się pilne?",
         "Po czym poznam, że coaching działa?"
-      ]
+      ],
+      "for": "dla coachów"
     },
     "consultants": {
       "name": "Konsultanci",
@@ -675,7 +727,8 @@
         "Kiedy warto sięgnąć po konsultanta?",
         "Jak zmierzyć, czy projekt się udał?",
         "Co powinniśmy przygotować przed startem?"
-      ]
+      ],
+      "for": "dla konsultantów"
     },
     "localBusinesses": {
       "name": "Właściciele lokalnych firm",
@@ -720,7 +773,8 @@
         "Na co zwrócić uwagę przy wyborze?",
         "Ile to trwa?",
         "Czy trzeba się wcześniej umawiać?"
-      ]
+      ],
+      "for": "dla lokalnych firm"
     },
     "soloFounders": {
       "name": "Solo founderzy",
@@ -765,7 +819,8 @@
         "Skąd pomysł na tę firmę?",
         "Dla kogo jest ten produkt?",
         "Co jest najtrudniejsze w budowaniu w pojedynkę?"
-      ]
+      ],
+      "for": "dla solo founderów"
     }
   },
   "pricing": {
@@ -812,8 +867,8 @@
   },
   "onboarding": {
     "stepLabel": "Krok {current} z {total}",
-    "s1Title": "Opowiedz nam o swojej firmie",
-    "s1Sub": "To wszystko, czego twój zespół AI potrzebuje na start.",
+    "s1Title": "Wklej adres swojej strony. Resztę zrobimy my.",
+    "s1Sub": "Twój zespół AI przeczyta ją i przygotuje profil firmy oraz pierwsze scenariusze.",
     "businessName": "Nazwa firmy",
     "website": "Strona internetowa (opcjonalnie)",
     "websiteHint": "Jeśli ją masz, twój zespół AI przeczyta ją, żeby zrozumieć twoją ofertę.",
@@ -871,7 +926,29 @@
     "basedOnDescription": "Na podstawie twojego opisu",
     "basedOnTemplate": "Szablon startowy dla twojej branży. Dopasuj go do swojej firmy.",
     "summary": "W skrócie",
-    "confirmProfile": "Potwierdzam profil"
+    "confirmProfile": "Potwierdzam profil",
+    "websiteLabel": "Twoja strona www",
+    "websitePlaceholder": "twojafirma.pl",
+    "noWebsite": "Nie mam strony",
+    "haveWebsite": "Mam stronę",
+    "whatYouDo": "Czym się zajmujesz?",
+    "whatYouDoHint": "Dwa–trzy zdania: komu pomagasz i w czym.",
+    "errWebsite": "Wpisz adres strony albo wybierz „Nie mam strony”.",
+    "errDescription": "Napisz w jednym–dwóch zdaniach, czym się zajmujesz.",
+    "startAnalysis": "Zbuduj mój zespół",
+    "contentIn": "Treści: {language} · rynek: {market}",
+    "change": "Zmień",
+    "icpHelp": "Do kogo mówią twoje filmy.",
+    "servicesHelp": "Co sprzedajesz.",
+    "uspHelp": "Dlaczego klienci wybierają ciebie.",
+    "problemsHelp": "Z czym zmagają się twoi klienci. Każdy problem to temat na film.",
+    "toneHelp": "Jak mają brzmieć twoje scenariusze.",
+    "pillarsHelp": "Tematy, do których twoje treści będą wracać.",
+    "editField": "Edytuj",
+    "doneEditing": "Gotowe",
+    "addItem": "Dodaj",
+    "removeItem": "Usuń",
+    "basics": "Podstawy"
   },
   "markets": {
     "US": "Stany Zjednoczone",

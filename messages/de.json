@@ -71,13 +71,13 @@
     "h1": "Eine Person. Ein ganzes Team.",
     "sub": "Bau dir dein KI-Team auf, ohne jemanden einzustellen.",
     "choose": "Wähle dein KI-Team",
-    "smtName": "One-Person Social Media Team",
+    "smtName": "Das Ein-Personen-Social-Media-Team",
     "smtDesc": "Recherchieren, erstellen, aufnehmen, schneiden, veröffentlichen und wachsen.",
-    "marketingName": "One-Person Marketing Team",
+    "marketingName": "Das Ein-Personen-Marketing-Team",
     "marketingDesc": "Strategie, Kampagnen und Kundengewinnung.",
-    "videoName": "One-Person Video Editing Team",
+    "videoName": "Das Ein-Personen-Videoschnitt-Team",
     "videoDesc": "Mach aus Rohmaterial professionelle Videos.",
-    "salesName": "One-Person Sales Team",
+    "salesName": "Das Ein-Personen-Vertriebsteam",
     "salesDesc": "Leads gewinnen, pflegen und zu Kunden machen.",
     "previewLabel": "Blueprint-Vorschau",
     "waitlistCta": "Auf die Warteliste",
@@ -86,12 +86,13 @@
     "waitlistSubmit": "Benachrichtige mich",
     "waitlistDone": "Du stehst auf der Liste. Wir schreiben dir genau einmal: zum Start.",
     "waitlistDemoNote": "Demo-Modus: Deine E-Mail-Adresse bleibt in diesem Browser und wird noch nirgendwohin gesendet.",
-    "waitlistInvalid": "Gib eine gültige E-Mail-Adresse ein."
+    "waitlistInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+    "builtFor": "Gemacht für"
   },
   "smt": {
     "eyebrow": "Dein Social-Media-Team mit KI",
     "h1": "Das Ein-Personen-Social-Media-Team",
-    "sub": "Recherchieren, erstellen, aufnehmen, schneiden und veröffentlichen. Dein KI-Team übernimmt alles rund um die Kamera.",
+    "sub": "Recherche, Skripte, Aufnahme, Schnitt und Veröffentlichung, rund um dich gebaut. Nichts geht online, bevor du es freigibst.",
     "blueprintH2": "Lern dein neues Social-Media-Team kennen.",
     "blueprintSub": "Acht Abteilungen, ein Kreislauf. Tippe eine an und sieh, was sie für dich erledigt.",
     "videoH2": "Dein KI-Team in Aktion.",
@@ -184,7 +185,53 @@
     "finalH2b": "Sei eine Person, die eins hat.",
     "stickyCta": "Kostenlos testen",
     "h1a": "Das Ein-Personen-",
-    "h1b": "Social-Media-Team"
+    "h1b": "Social-Media-Team",
+    "heroInputLabel": "Deine Website",
+    "heroInputCta": "Mein Team kostenlos aufbauen",
+    "heroNoSite": "Keine Website? Hier starten",
+    "heroBullet1": "Erste Skripte in etwa einer Minute",
+    "heroBullet2": "Aufnahme mit dem Handy, nichts auswendig lernen",
+    "heroBullet3": "{days} Tage kostenlos, ohne Karte",
+    "rolesH2": "Acht Rollen. Null Einstellungen.",
+    "rolesSub": "Ein Social-Media-Team sind acht Jobs. Dir bleibt einer: du selbst vor der Kamera.",
+    "roles": [
+      "Stratege",
+      "Researcher",
+      "Texter",
+      "Cutter",
+      "Designer",
+      "Publishing",
+      "Community-Manager",
+      "Analyst"
+    ],
+    "rolesYou": "Du",
+    "rolesCounter": "Einzustellende Personen: 0",
+    "stagesH2": "Drei Module. Ein Kreislauf.",
+    "stage1": "Recherche",
+    "stage1Effect": "Du weißt, was dein Publikum diese Woche sehen will.",
+    "stage1Body": "Es analysiert deine Nische, deine Konkurrenz und die Fragen, die immer wieder kommen, und zerlegt die Hooks, die funktioniert haben.",
+    "stage2": "Content",
+    "stage2Effect": "Eine Woche Skripte in deinem Ton, bereit zur Aufnahme.",
+    "stage2Body": "Es schreibt die Skripte. Du liest sie von einem Teleprompter ab, der deiner Stimme folgt. Schnitt und Untertitel entstehen automatisch.",
+    "stage3": "Veröffentlichung und Community",
+    "stage3Effect": "Beiträge gehen raus, aus Kommentaren werden Leads und neue Videos.",
+    "stage3Body": "Es bereitet jeden Beitrag für jede Plattform vor, plant ihn ein, entwirft Antworten und markiert alle, die nach dem Preis fragen.",
+    "stage4": "Ein Kopf, der alles steuert",
+    "stage4Effect": "Jede Runde macht die nächste besser.",
+    "stage4Body": "Es lernt aus deinen Ergebnissen und sagt dir, was du als Nächstes aufnehmen sollst.",
+    "stagesApprove": "Nichts geht online, bevor du es freigibst.",
+    "stagesFull": "Kompletten Blueprint ansehen",
+    "stagesStatus": "Funktioniert schon heute: Unternehmensprofil, Skripte, Aufnahme mit Teleprompter, Konten verbinden. Recherche, automatischer Schnitt und Veröffentlichung werden Schritt für Schritt freigeschaltet.",
+    "offerH2": "Das bekommst du kostenlos",
+    "offer": [
+      "Dein Unternehmensprofil, aus deiner Website erstellt",
+      "Deine ersten aufnahmefertigen Skripte",
+      "Ein Teleprompter auf dem Handy, der deiner Stimme folgt",
+      "Gedanken-Dump: Ideen einsprechen, Skripte bekommen"
+    ],
+    "offerCredits": "{credits} an KI-Credits für {days} Tage",
+    "offerRisk": "Keine Karte. Keine automatischen Abbuchungen. Wenn du nichts tust, passiert nichts.",
+    "midCta": "Mein Ein-Personen-Team aufbauen"
   },
   "faq": {
     "q1": "Brauche ich Erfahrung im Videoschnitt?",
@@ -450,7 +497,8 @@
         "Was ist der größte Fehler beim ersten Immobilienkauf?",
         "Ist jetzt ein guter Zeitpunkt zum Verkaufen?",
         "Wie viel Geld sollte ich zusätzlich zum Kaufpreis einplanen?"
-      ]
+      ],
+      "for": "für Immobilienmakler"
     },
     "freelancers": {
       "name": "Freelancer",
@@ -495,7 +543,8 @@
         "Woran erkenne ich einen fairen Preis?",
         "Was gehört in ein gutes Briefing?",
         "Wie lange sollte so ein Projekt dauern?"
-      ]
+      ],
+      "for": "für Freelancer"
     },
     "lawyers": {
       "name": "Anwälte",
@@ -540,7 +589,8 @@
         "Brauche ich dafür einen Anwalt, oder kann ich das selbst regeln?",
         "Was kostet so ein Fall in der Regel?",
         "Was sollte ich zum ersten Termin mitbringen?"
-      ]
+      ],
+      "for": "für Anwälte"
     },
     "therapists": {
       "name": "Therapeuten & Psychologen",
@@ -585,7 +635,8 @@
         "Woher weiß ich, ob Therapie das Richtige für mich ist?",
         "Wie lange dauert eine Therapie in der Regel?",
         "Was, wenn ich nicht weiß, worüber ich reden soll?"
-      ]
+      ],
+      "for": "für Therapeuten"
     },
     "coaches": {
       "name": "Coaches",
@@ -630,7 +681,8 @@
         "Wie bleibe ich dran, wenn die Motivation weg ist?",
         "Wo fange ich an, wenn sich alles dringend anfühlt?",
         "Woran merke ich, dass das Coaching wirkt?"
-      ]
+      ],
+      "for": "für Coaches"
     },
     "consultants": {
       "name": "Berater",
@@ -675,7 +727,8 @@
         "Wann lohnt es sich, einen Berater zu holen?",
         "Wie messen wir, ob das Projekt erfolgreich war?",
         "Was sollten wir vor dem Start vorbereiten?"
-      ]
+      ],
+      "for": "für Berater"
     },
     "localBusinesses": {
       "name": "Lokale Unternehmen",
@@ -720,7 +773,8 @@
         "Worauf sollte ich bei der Auswahl achten?",
         "Wie lange dauert das?",
         "Muss ich vorher einen Termin machen?"
-      ]
+      ],
+      "for": "für lokale Unternehmen"
     },
     "soloFounders": {
       "name": "Solo-Gründer",
@@ -765,7 +819,8 @@
         "Warum hast du dieses Unternehmen gegründet?",
         "Für wen ist dieses Produkt?",
         "Was ist das Schwierigste daran, allein zu gründen?"
-      ]
+      ],
+      "for": "für Solo-Gründer"
     }
   },
   "pricing": {
@@ -812,8 +867,8 @@
   },
   "onboarding": {
     "stepLabel": "Schritt {current} von {total}",
-    "s1Title": "Erzähl uns von deinem Business",
-    "s1Sub": "Mehr braucht dein KI-Team nicht, um loszulegen.",
+    "s1Title": "Füge deine Website ein. Den Rest machen wir.",
+    "s1Sub": "Dein KI-Team liest sie und bereitet dein Profil und deine ersten Skripte vor.",
     "businessName": "Name deines Unternehmens",
     "website": "Website (optional)",
     "websiteHint": "Wenn du eine hast, liest dein KI-Team sie, um dein Angebot zu verstehen.",
@@ -871,7 +926,29 @@
     "basedOnDescription": "Auf Basis deiner Beschreibung",
     "basedOnTemplate": "Startvorlage für deine Branche. Passe sie an dein Unternehmen an.",
     "summary": "Kurz gesagt",
-    "confirmProfile": "Profil bestätigen"
+    "confirmProfile": "Profil bestätigen",
+    "websiteLabel": "Deine Website",
+    "websitePlaceholder": "deinefirma.de",
+    "noWebsite": "Ich habe keine Website",
+    "haveWebsite": "Ich habe eine Website",
+    "whatYouDo": "Was machst du?",
+    "whatYouDoHint": "Zwei, drei Sätze: wem du hilfst und womit.",
+    "errWebsite": "Gib deine Website-Adresse ein oder wähle „Ich habe keine Website“.",
+    "errDescription": "Beschreibe in ein, zwei Sätzen, was du machst.",
+    "startAnalysis": "Mein Team aufbauen",
+    "contentIn": "Inhalte auf {language} · Markt: {market}",
+    "change": "Ändern",
+    "icpHelp": "Zu wem deine Videos sprechen.",
+    "servicesHelp": "Was du verkaufst.",
+    "uspHelp": "Warum Kunden sich für dich entscheiden.",
+    "problemsHelp": "Womit deine Kunden kämpfen. Jedes Problem ist ein Videothema.",
+    "toneHelp": "Wie deine Skripte klingen sollen.",
+    "pillarsHelp": "Die Themen, zu denen dein Content immer wieder zurückkehrt.",
+    "editField": "Bearbeiten",
+    "doneEditing": "Fertig",
+    "addItem": "Hinzufügen",
+    "removeItem": "Entfernen",
+    "basics": "Grundlagen"
   },
   "markets": {
     "US": "USA",

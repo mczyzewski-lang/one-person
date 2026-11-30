@@ -2,6 +2,7 @@ import { ArrowRight, Clapperboard, Megaphone, TrendingUp } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { industries } from "@/lib/config/site";
 import { getResolvedBlueprint } from "@/lib/blueprint/server";
 import { BlueprintMini } from "@/components/blueprint/BlueprintMini";
 import { Badge } from "@/components/ui/primitives";
@@ -48,7 +49,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </span>
       </Link>
 
-      <ul className="mt-3 space-y-3">
+      <div className="mt-4">
+        <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">{t("home.builtFor")}</p>
+        <ul className="flex flex-wrap gap-2">
+          {industries.map((i) => (
+            <li key={i.slug}>
+              <Link href={`/social-media-team/${i.slug}`} className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-3.5 text-[15px] font-medium hover:border-brand hover:text-brand-ink">{t(`industries.${i.key}.name`)}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <h2 className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">{t("common.comingSoon")}</h2>
+      <ul className="space-y-3">
         {soon.map(({ key, icon: Icon, name, desc }) => (
           <li key={key} className="rounded-card border border-line bg-surface p-4 sm:p-5">
             <div className="flex items-start gap-3">
