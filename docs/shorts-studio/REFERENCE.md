@@ -91,7 +91,7 @@ Ten sam szkielet, własne zdania i tylko to, co produkt faktycznie robi. Nie obi
 7. Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Then you add captions, titles and zooms in the editor.
 8. Module three: Publishing and community. You pick the platforms and the time. Paste a comment, and it drafts your reply, and turns a good question into your next video.
 9. And running the whole thing?
-10. One brain. It remembers your business, your notes and your results, so every round starts smarter than the last.
+10. One brain. It remembers your business, your notes and your results, so every post makes the next one better.
 11. One person, zero employees,
 12. a full social media team. Comment TEAM and I'll send you the link.
 

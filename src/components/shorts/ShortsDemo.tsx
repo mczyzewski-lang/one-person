@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Brain, Check, Mic, Pause, Play } from "lucide-react";
+import { ArrowRight, Brain, Check, Mic, Pause, Play } from "lucide-react";
 import type { BlueprintIcon } from "@/lib/blueprint/types";
 import { blueprintIcons } from "@/components/blueprint/icons";
 import film from "@/lib/shorts/film.json";
@@ -48,6 +48,14 @@ const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; cli
   outro: {},
 };
 export const SLOTS = BEATS.flatMap((b, i) => { const p = PLAN[b.scene]; return p.clip === undefined ? [] : [{ from: b.start - 0.1, to: p.clipFor ? b.start - 0.1 + p.clipFor : sceneEnd(i) - 0.1, clip: p.clip }]; });
+
+/** The jobs a social media team is made of; crossed out in the hook. */
+const ROLES = ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"];
+const SCOPE = ["Research", "Scripts", "Recording", "Editing", "Publishing"];
+/** Each module ends on what the owner gets, not on a feature. */
+const OUTCOME: Record<string, string> = { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" };
+/** Words the captions put in the accent colour. */
+const KEY = new Set(["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM"]);
 
 const ease = (p: number) => { const x = Math.min(1, Math.max(0, p)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
@@ -121,7 +129,7 @@ function UiCard({ id, local }: { id: CardId; local: number }) {
       <div className="flex w-[84%] items-end justify-center gap-2">
         {/* What you see: yourself behind the script, right under the lens */}
         <div className="relative aspect-[9/17] w-[45%] overflow-hidden rounded-[20px] border-[4px] border-[#1b1b2a] bg-[#0d0d16] shadow-[0_18px_40px_-12px_rgba(18,18,43,0.6)]">
-          <video data-card-video src="/media/prompter-front.mp4" poster="/media/prompter-front.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
+          <video data-card-video src="/media/shorts/phone-front.mp4" poster="/media/shorts/phone-front.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
           <span className="absolute left-1/2 top-1.5 size-1.5 -translate-x-1/2 rounded-full bg-black" />
           <p className="absolute inset-x-1.5 top-4 rounded-lg bg-black/75 p-1.5 text-[9.5px] font-semibold leading-[1.35] text-white">{words.map((w, i) => <span key={i} className={i < on ? "text-white/40" : i === on ? "underline decoration-[#a990ff] decoration-2 underline-offset-2" : ""}>{w} </span>)}</p>
           <p className="absolute inset-x-0 bottom-9 flex items-center justify-center gap-1 text-[8.5px] text-white"><span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5"><Mic size={9} className="text-[#a990ff]" />Listening</span></p>
@@ -129,7 +137,7 @@ function UiCard({ id, local }: { id: CardId; local: number }) {
         </div>
         {/* The same moment from the side: phone in hand, eyes on the lens */}
         <div className="relative mb-2 aspect-[4/3] w-[34%] overflow-hidden rounded-[10px] border-2 border-white bg-[#0d0d16] shadow-[0_12px_28px_-10px_rgba(18,18,43,0.55)]">
-          <video data-card-video src="/media/prompter-side.mp4" poster="/media/prompter-side.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
+          <video data-card-video src="/media/shorts/phone-side.mp4" poster="/media/shorts/phone-side.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
         </div>
       </div>
     );
@@ -239,7 +247,7 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
             <rect x={-1400} y={-1400} width={W + 2800} height={H + 2800} fill="url(#dots)" />
             <g opacity={restOpacity}>
               <text x={W / 2} y={170} textAnchor="middle" fontSize={112} fontWeight={800} fill={C.ink} letterSpacing={-3}>ONE-PERSON</text>
-              <text x={W / 2} y={278} textAnchor="middle" fontSize={88} fontWeight={800} fill={C.brand} letterSpacing={-2}>SOCIAL MEDIA TEAM</text>
+              <text x={W / 2} y={278} textAnchor="middle" fontSize={88} fontWeight={800} fill={C.ink} letterSpacing={-2}>SOCIAL MEDIA TEAM</text>
               {INPUTS.map((label, k) => {
                 const x = 60 + k * 325;
                 return (
@@ -289,6 +297,12 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
               );
             })}
             {active.map((n, k) => pulse(n, (t * 0.8 + k * 0.33) % 1))}
+            {/* the operator's cursor travels to the department being described */}
+            {active.length > 0 && (() => {
+              const seg = (sceneEnd(i) - beat.start) / active.length, k = Math.min(active.length - 1, Math.floor(local / seg)), a = ease((local - k * seg) / 0.35);
+              const from = k > 0 ? pos(active[k - 1]) : { x: pos(active[0]).x - 140, y: pos(active[0]).y + 150 }, to = pos(active[k]);
+              return <path transform={`translate(${lerp(from.x, to.x, a) + 46} ${lerp(from.y, to.y, a) + 8})`} d="M0 0 L0 34 L9 26 L15 40 L21 37 L15 24 L27 24 Z" fill="#12122b" stroke="#fff" strokeWidth={3} strokeLinejoin="round" />;
+            })()}
             {brainOn && nodes.map((_, n) => pulse(n, (t * 0.7 + n * 0.125) % 1))}
             {/* human handoff and a status terminal */}
             <g opacity={beat.scene === "approve" ? 1 : restOpacity}>
@@ -314,11 +328,49 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
         {beat.scene === "outro" && local > 1.3 && (
           <p className="absolute inset-x-0 top-[84%] flex justify-center" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">Comment “TEAM”</span></p>
         )}
+        {/* hook: the eight jobs of a team, crossed out as "zero employees" lands */}
+        {beat.scene === "title" && local > 3.2 && (
+          <div className="absolute inset-0 flex flex-col items-center bg-white/95 pt-[22%]" style={{ opacity: Math.min(ease((local - 3.2) / 0.2), ease((sceneEnd(i) - beat.start - local) / 0.2)) }}>
+            <p className="mb-4 rounded-full bg-[#12122b] px-4 py-1.5 text-[15px] font-extrabold text-white">employees: {Math.max(0, ROLES.length - Math.max(0, Math.floor((local - 3.45) / 0.17) + 1))}</p>
+            <ul className="space-y-1.5 text-center">
+              {ROLES.map((r, k) => { const done = local > 3.45 + k * 0.17; return <li key={r} className="relative px-2 text-[19px] font-bold text-[#12122b]" style={{ opacity: done ? 0.5 : 1 }}>{r}{done && <span className="absolute inset-x-0 top-1/2 h-[3px] rounded-full bg-[#e5484d]" />}</li>; })}
+            </ul>
+          </div>
+        )}
+        {/* scope: one tick per thing the system handles */}
+        {beat.scene === "overview" && slot < 0 && (
+          <ul className="absolute inset-x-0 top-[10%] flex flex-wrap justify-center gap-1.5 px-5">
+            {SCOPE.map((x, k) => { const at = 1.5 + k * 0.62, a = ease((local - at) / 0.2); return <li key={x} className="inline-flex items-center gap-1 rounded-full bg-[#12122b] px-2.5 py-1 text-[12px] font-bold text-white" style={{ opacity: a, transform: `scale(${0.7 + 0.3 * a})` }}><Check size={12} className="text-[#7ee2a0]" />{x}</li>; })}
+          </ul>
+        )}
+        {/* objection: a stamp on the handoff */}
+        {beat.scene === "approve" && slot < 0 && (
+          <p className="absolute inset-x-0 top-[30%] flex justify-center" style={{ opacity: ease((local - 1.55) / 0.15), transform: `scale(${1.6 - 0.6 * ease((local - 1.55) / 0.18)}) rotate(-7deg)` }}>
+            <span className="rounded-lg border-[3px] border-[#1f9d55] bg-white/90 px-3 py-1 text-[17px] font-extrabold uppercase tracking-wider text-[#1f9d55]">Approved by you</span>
+          </p>
+        )}
+        {/* where we are: module counter and progress */}
+        {plan.group && (() => {
+          const order = ["research", "content", "publishing"], n = order.indexOf(plan.group), a = ease(local / 0.3);
+          return (
+            <div className="absolute inset-x-0 top-[4.5%] flex flex-col items-center gap-1.5" style={{ opacity: a }}>
+              <p className="rounded-full bg-[#12122b] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">Module {n + 1} / 3</p>
+              <p className="flex w-[46%] gap-1">{order.map((o, k) => <span key={o} className="h-1 flex-1 overflow-hidden rounded-full bg-[#dcdcea]"><span className="block h-full rounded-full bg-[#5b2ee5]" style={{ width: `${k < n ? 100 : k === n ? Math.min(100, (local / (sceneEnd(i) - beat.start)) * 100) : 0}%` }} /></span>)}</p>
+            </div>
+          );
+        })()}
+        {plan.group && sceneEnd(i) - beat.start - local < 1.9 && (
+          <p className="absolute inset-x-0 top-[61%] flex justify-center" style={{ opacity: ease((1.9 - (sceneEnd(i) - beat.start - local)) / 0.2) }}>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1f9d55] px-3.5 py-1.5 text-[14px] font-extrabold text-white shadow-[0_10px_24px_-8px_rgba(31,157,85,0.8)]"><ArrowRight size={15} />{OUTCOME[plan.group]}</span>
+          </p>
+        )}
         {clips.map((c, k) => (
           <video key={c.id} data-clip={k} ref={(el) => { videos.current[k] = el; }} src={c.src} poster={c.poster} muted playsInline preload="auto" className={`absolute inset-0 size-full object-cover ${SLOTS[slot]?.clip === k ? "opacity-100" : "pointer-events-none opacity-0"}`} />
         ))}
         {/* burned-in caption, in the safe zone above the platform UI */}
-        <p className="pointer-events-none absolute inset-x-3 top-[71%] text-center text-[24px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "5px #000", paintOrder: "stroke fill" }}>{caption}</p>
+        <p className="pointer-events-none absolute inset-x-3 top-[71%] text-center text-[24px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "5px #000", paintOrder: "stroke fill" }}>
+          {caption.split(" ").map((w, k) => { const bare = w.replace(/[^A-Za-z]/g, ""); return <span key={k} style={KEY.has(bare) || KEY.has(bare.toLowerCase()) && bare !== "team" ? { color: "#ffd84d" } : undefined}>{w} </span>; })}
+        </p>
       </div>
       <audio ref={audio} src="/media/shorts/voice.mp3" preload="auto" />
       <div className="mx-auto mt-3 flex w-full max-w-[360px] items-center gap-3">

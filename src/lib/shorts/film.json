@@ -1,5 +1,5 @@
 {
- "end": 66.04,
+ "end": 66.16,
  "beats": [
   {
    "scene": "title",
@@ -57,20 +57,20 @@
   },
   {
    "scene": "brain",
-   "text": "One brain. It remembers your business, your notes and your results, so every round starts smarter than the last.",
+   "text": "One brain. It remembers your business, your notes and your results, so every post makes the next one better.",
    "start": 52.77,
-   "dur": 6.21
+   "dur": 6.34
   },
   {
    "scene": "cut-typing",
    "text": "One person, zero employees,",
-   "start": 59.2,
+   "start": 59.33,
    "dur": 2.08
   },
   {
    "scene": "outro",
    "text": "a full social media team. Comment TEAM and I'll send you the link.",
-   "start": 61.5,
+   "start": 61.62,
    "dur": 3.52
   }
  ]
