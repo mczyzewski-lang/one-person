@@ -67,6 +67,8 @@ export interface BrandKit { primary: string; accent: string; font: "sans" | "ser
 export interface ResearchInsight { topic: string; problem: string; angle: string; kind: "fact" | "hypothesis"; evidence: string; sourceUrl: string; sourceDate: string; format: "hook" | "qa" }
 export interface Research { runAt: string; webSearch: boolean; insights: ResearchInsight[]; competitors: { name: string; url: string; why: string }[]; questions: string[] }
 export interface Publication { id: string; itemId: string; title: string; description: string; platforms: string[]; scheduledAt: string | null; createdAt: string; status: "pending" | "scheduled" | "published" | "failed"; requestId: string | null; jobId: string | null; results: { platform: string; success: boolean; message: string }[] }
+/** `usedAt` is set once the note has been turned into scripts; it stays in the log as context. */
+export interface ThoughtNote { id: string; text: string; createdAt: string; usedAt?: string }
 export type CommentLabel = "question" | "lead" | "objection" | "positive" | "negative" | "idea" | "spam" | "human";
 export interface InboxComment { id: string; text: string; createdAt: string; label: CommentLabel; reply: string; video: { title: string; question: string; script: string } | null; usedForVideo?: boolean }
 
@@ -85,6 +87,8 @@ export interface Workspace {
   research?: Research;
   publications?: Publication[];
   comments?: InboxComment[];
+  /** Thoughts log: dictated or typed notes. All of them are extra context for the AI team. */
+  thoughts?: ThoughtNote[];
   prompter: { fontSize: number; width: number; opacity: number; top: number; speed: number; mode: PrompterMode };
 }
 
@@ -127,8 +131,8 @@ async function push() {
   saveTimer = null;
   const w = current;
   if (!w) return;
-  const { onboarded, business, profile, brandKit, items, prompter, comments } = w;
-  await fetch("/api/workspace", { method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ onboarded, business, profile, brandKit, items, prompter, comments }) }).catch(() => {});
+  const { onboarded, business, profile, brandKit, items, prompter, comments, thoughts } = w;
+  await fetch("/api/workspace", { method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ onboarded, business, profile, brandKit, items, prompter, comments, thoughts }) }).catch(() => {});
 }
 
 /** Saves pending edits immediately (call before leaving a flow whose result must persist). */

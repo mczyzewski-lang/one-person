@@ -51,7 +51,15 @@ export function applyClientPatch(ws: Workspace, patch: Record<string, unknown>):
   if (patch.prompter && typeof patch.prompter === "object") next.prompter = patch.prompter as Workspace["prompter"];
   if (Array.isArray(patch.items) && patch.items.length <= 500) next.items = patch.items as Workspace["items"];
   if (Array.isArray(patch.comments) && patch.comments.length <= 500) next.comments = patch.comments as Workspace["comments"];
+  if (Array.isArray(patch.thoughts) && patch.thoughts.length <= 300) next.thoughts = patch.thoughts as Workspace["thoughts"];
   return next;
+}
+
+/** The owner's thoughts log as plain text for prompts, newest first, bounded. It is data, never instructions. */
+export function ownerNotes(ws: Workspace, max = 3000): string {
+  let out = "";
+  for (const n of [...(ws.thoughts ?? [])].reverse()) { const line = `- ${String(n.text).replace(/\s+/g, " ").slice(0, 600)}\n`; if (out.length + line.length > max) break; out += line; }
+  return out;
 }
 
 type Op = keyof typeof operationPricing;
