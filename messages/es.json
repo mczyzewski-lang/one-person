@@ -90,7 +90,7 @@
   },
   "smt": {
     "eyebrow": "Tu equipo de redes sociales con IA",
-    "h1": "The One-Person Social Media Team",
+    "h1": "El equipo de redes sociales de una sola persona",
     "sub": "Investiga, crea, graba, edita y publica contenido. Tu equipo de IA se ocupa de todo lo que rodea a la cámara.",
     "blueprintH2": "Conoce a tu nuevo equipo de redes sociales.",
     "blueprintSub": "Ocho departamentos que trabajan en un mismo ciclo. Toca cualquiera para ver qué hace por ti.",
@@ -183,8 +183,8 @@
     "finalH2a": "Deja de intentar ser un equipo entero.",
     "finalH2b": "Sé una sola persona que tiene uno.",
     "stickyCta": "Empezar prueba gratis",
-    "h1a": "The One-Person",
-    "h1b": "Social Media Team"
+    "h1a": "El equipo de redes sociales",
+    "h1b": "de una sola persona"
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",
@@ -217,7 +217,7 @@
     "a14": "Los datos de tu espacio de trabajo están aislados de los de otros clientes y no se comparten con ellos. Las grabaciones y el audio se envían a proveedores de IA únicamente para ofrecerte la función que has iniciado, y puedes eliminar tus datos y tu cuenta."
   },
   "blueprint": {
-    "title": "The One-Person Social Media Team",
+    "title": "El equipo de redes sociales de una sola persona",
     "loopLabel": "El ciclo de crecimiento",
     "loopBack": "Vuelve a alimentar a {name}",
     "input": "Entrada",
@@ -234,7 +234,7 @@
     "exitFullscreen": "Cerrar el diagrama",
     "selectHint": "Selecciona un departamento para ver qué hace.",
     "stepOf": "{current} de {total}",
-    "pageH1": "The One-Person Social Media Team",
+    "pageH1": "El equipo de redes sociales de una sola persona",
     "pageSub": "Este es el sistema completo. Ocho departamentos de IA, conectados en un ciclo y construidos en torno a una persona: tú.",
     "pageCtaTitle": "Crea tu propio equipo de redes sociales con IA",
     "pageCtaBody": "Cuéntanos sobre tu negocio y recibe este plano adaptado a tu sector, tu audiencia y tu idioma.",

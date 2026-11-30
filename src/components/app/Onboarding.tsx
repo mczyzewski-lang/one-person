@@ -16,15 +16,16 @@ import { SocialConnect } from "./SocialConnect";
 const TOTAL = 5;
 const fonts: Record<BrandKit["font"], string> = { sans: "var(--font-sans)", serif: "Georgia, 'Times New Roman', serif", mono: "var(--font-mono)" };
 
-interface SiteInfo { url: string; host: string; title: string | null; description: string | null; image: string | null; themeColor: string | null }
+interface SiteInfo { url: string; host: string; title: string | null; description: string | null; image: string | null; screenshot: string | null; themeColor: string | null }
 
 /**
- * Preview of the user's website in a small browser frame. It shows the page's
- * own share image (og:image) with its title and description; when the site has
- * no share image, a neutral placeholder is shown instead.
+ * Preview of the user's website in a small browser frame: a real screenshot
+ * taken on the server; if that is unavailable, the page's share image
+ * (og:image); otherwise a neutral placeholder.
  */
 function SiteCard({ site, url, loading, compact, alt }: { site: SiteInfo | null; url: string; loading: boolean; compact?: boolean; alt: string }) {
   const [broken, setBroken] = useState(false);
+  const picture = site?.screenshot ?? (broken ? null : site?.image ?? null);
   const host = site?.host ?? url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
   return (
     <div className={`overflow-hidden rounded-card border border-line-strong bg-surface ${compact ? "flex items-stretch" : ""}`}>
@@ -34,10 +35,10 @@ function SiteCard({ site, url, loading, compact, alt }: { site: SiteInfo | null;
           <span className="min-w-0 flex-1 truncate rounded-full bg-surface px-3 py-1 text-[13px] text-muted">{host}</span>
         </div>
       )}
-      <div className={compact ? "relative w-28 shrink-0 bg-subtle" : "relative aspect-[1200/630] bg-subtle"}>
-        {site?.image && !broken ? (
+      <div className={compact ? "relative w-28 shrink-0 bg-subtle" : `relative bg-subtle ${site?.screenshot ? "aspect-[1280/800]" : "aspect-[1200/630]"}`}>
+        {picture ? (
           // eslint-disable-next-line @next/next/no-img-element -- remote image from the customer's own site
-          <img src={site.image} alt={alt} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="absolute inset-0 size-full object-cover" />
+          <img src={picture} alt={alt} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="absolute inset-0 size-full object-cover object-top" />
         ) : (
           <div className="absolute inset-0 grid place-items-center text-muted">
             {loading ? <Loader2 size={28} className="animate-spin" aria-hidden="true" /> : <Globe size={compact ? 24 : 36} aria-hidden="true" />}
@@ -115,7 +116,7 @@ export function Onboarding() {
     let siteOk = false;
     if (website) {
       try {
-        const r = await fetch("/api/site/preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: website }) });
+        const r = await fetch("/api/site/preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: website, language: biz.contentLanguage }) });
         if (r.ok) {
           const data = (await r.json()) as SiteInfo;
           setSite(data);

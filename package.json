@@ -13,11 +13,13 @@
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
     "@elevenlabs/client": "^1.38.0",
+    "@sparticuz/chromium": "^158.0.0",
     "geist": "^1.9.2",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "pg": "^8.23.1",
+    "puppeteer-core": "^25.19.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1"

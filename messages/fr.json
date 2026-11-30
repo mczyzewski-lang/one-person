@@ -90,7 +90,7 @@
   },
   "smt": {
     "eyebrow": "Votre équipe social media propulsée par l’IA",
-    "h1": "The One-Person Social Media Team",
+    "h1": "L’équipe social media d’une seule personne",
     "sub": "Recherche, création, enregistrement, montage et publication. Votre équipe IA s’occupe de tout ce qui entoure la caméra.",
     "blueprintH2": "Voici votre nouvelle équipe social media.",
     "blueprintSub": "Huit pôles qui travaillent en boucle. Touchez-en un pour voir ce qu’il fait pour vous.",
@@ -183,8 +183,8 @@
     "finalH2a": "Arrêtez d’essayer d’être toute une équipe.",
     "finalH2b": "Soyez une personne qui en a une.",
     "stickyCta": "Essayer gratuitement",
-    "h1a": "The One-Person",
-    "h1b": "Social Media Team"
+    "h1a": "L’équipe social media",
+    "h1b": "d’une seule personne"
   },
   "faq": {
     "q1": "Faut-il savoir faire du montage vidéo ?",
@@ -217,7 +217,7 @@
     "a14": "Les données de votre espace de travail sont isolées de celles des autres clients et ne sont pas partagées avec eux. Les enregistrements et l’audio ne sont transmis aux fournisseurs d’IA que pour exécuter la fonctionnalité que vous avez lancée, et vous pouvez supprimer vos données et votre compte."
   },
   "blueprint": {
-    "title": "The One-Person Social Media Team",
+    "title": "L’équipe social media d’une seule personne",
     "loopLabel": "La boucle de croissance",
     "loopBack": "Alimente à son tour {name}",
     "input": "Entrée",
@@ -234,7 +234,7 @@
     "exitFullscreen": "Fermer le schéma",
     "selectHint": "Sélectionnez un pôle pour voir ce qu’il fait.",
     "stepOf": "{current} sur {total}",
-    "pageH1": "The One-Person Social Media Team",
+    "pageH1": "L’équipe social media d’une seule personne",
     "pageSub": "Voici le système au complet. Huit pôles IA, reliés en une boucle, construits autour d’une seule personne : vous.",
     "pageCtaTitle": "Créez votre propre équipe social media IA",
     "pageCtaBody": "Parlez-nous de votre activité et recevez ce schéma adapté à votre secteur, à votre audience et à votre langue.",

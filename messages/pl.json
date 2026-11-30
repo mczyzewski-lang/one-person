@@ -90,7 +90,7 @@
   },
   "smt": {
     "eyebrow": "Twój zespół AI do social mediów",
-    "h1": "The One-Person Social Media Team",
+    "h1": "Jednoosobowy zespół Social Media",
     "sub": "Research, tworzenie, nagrywanie, montaż i publikacja treści. Twój zespół AI zajmuje się wszystkim wokół kamery.",
     "blueprintH2": "Poznaj swój nowy zespół social media.",
     "blueprintSub": "Osiem działów pracujących w jednej pętli. Dotknij dowolnego, żeby zobaczyć, co dla ciebie robi.",
@@ -183,8 +183,8 @@
     "finalH2a": "Nie musisz być całym zespołem.",
     "finalH2b": "Wystarczy, że go masz.",
     "stickyCta": "Wypróbuj za darmo",
-    "h1a": "The One-Person",
-    "h1b": "Social Media Team"
+    "h1a": "Jednoosobowy",
+    "h1b": "zespół Social Media"
   },
   "faq": {
     "q1": "Czy muszę umieć montować wideo?",
@@ -217,7 +217,7 @@
     "a14": "Dane twojej przestrzeni roboczej są odizolowane od innych klientów i nie są im udostępniane. Nagrania i dźwięk trafiają do dostawców AI wyłącznie po to, żeby zrealizować uruchomioną przez ciebie funkcję, a swoje dane i konto możesz usunąć."
   },
   "blueprint": {
-    "title": "The One-Person Social Media Team",
+    "title": "Jednoosobowy zespół Social Media",
     "loopLabel": "Pętla wzrostu",
     "loopBack": "Wraca do: {name}",
     "input": "Wejście",
@@ -234,7 +234,7 @@
     "exitFullscreen": "Zamknij diagram",
     "selectHint": "Wybierz dział, żeby zobaczyć, czym się zajmuje.",
     "stepOf": "{current} z {total}",
-    "pageH1": "The One-Person Social Media Team",
+    "pageH1": "Jednoosobowy zespół Social Media",
     "pageSub": "Oto cały system. Osiem działów AI połączonych w jedną pętlę i zbudowanych wokół jednej osoby: ciebie.",
     "pageCtaTitle": "Zbuduj własny zespół AI do social mediów",
     "pageCtaBody": "Opowiedz nam o swojej firmie i odbierz ten schemat dopasowany do twojej branży, odbiorców i języka.",
