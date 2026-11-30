@@ -65,8 +65,12 @@ export function FlowScroller({ title, sub, steps, outputLabel, brain, loopBack, 
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", measure); cancelAnimationFrame(raf); };
+    // Phones fire "resize" when the keyboard opens or the address bar hides. Re-measuring then would
+    // change the page height under the visitor, so only a change of width counts.
+    let width = window.innerWidth;
+    const onResize = () => { if (window.innerWidth !== width) { width = window.innerWidth; measure(); } };
+    window.addEventListener("resize", onResize);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); cancelAnimationFrame(raf); };
   }, [steps.length]);
 
   const pinned = height !== null;

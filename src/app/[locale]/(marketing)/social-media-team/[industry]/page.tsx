@@ -6,7 +6,7 @@ import { industries } from "@/lib/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { getResolvedBlueprint } from "@/lib/blueprint/server";
 import { BlueprintSection, FinalCta, FlowSection, Hero, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
-import { Notice, Section, SectionHeading } from "@/components/ui/primitives";
+import { Section, SectionHeading } from "@/components/ui/primitives";
 import { StickyCta } from "@/components/marketing/StickyCta";
 import { TrackView } from "@/components/marketing/TrackView";
 import { formatCreditsValue, trialOffer } from "@/lib/config/offer";
@@ -110,7 +110,6 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
             </div>
           ))}
         </dl>
-        {def.regulated && <div className="mt-6 max-w-3xl"><Notice tone="warn">{t("industries.regulatedNote")}</Notice></div>}
       </Section>
 
       <TrialSection />

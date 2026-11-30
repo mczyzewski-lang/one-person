@@ -198,7 +198,7 @@ export async function PrompterSection() {
             ))}
           </ul>
         </div>
-        <PrompterDemo script={t("prompterDemoScript")} label={t("prompterDemoLabel")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} />
+        <PrompterDemo script={t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} />
       </div>
     </Section>
   );

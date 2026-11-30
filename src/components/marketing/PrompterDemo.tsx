@@ -7,7 +7,7 @@ import { Mic } from "lucide-react";
  * The script overlay is a scripted animation; the two clips (front-camera view
  * and side view) show an AI-generated person and are labelled as an illustration.
  */
-export function PrompterDemo({ script, label, listening, frontCaption, sideCaption }: { script: string; label: string; listening: string; frontCaption: string; sideCaption: string }) {
+export function PrompterDemo({ script, listening, frontCaption, sideCaption }: { script: string; listening: string; frontCaption: string; sideCaption: string }) {
   const words = script.split(/\s+/);
   const [pos, setPos] = useState(0);
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -32,9 +32,23 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
     const b = box.current;
     if (el && b) b.scrollTo({ top: Math.max(0, el.offsetTop), behavior: "smooth" });
   }, [pos]);
+  // Some phones stop a muted autoplaying clip after the first pass or when it leaves the screen;
+  // restart both clips whenever the demo is visible and whenever one of them ends.
+  const stage = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const vids = Array.from(el.querySelectorAll("video"));
+    const play = (v: HTMLVideoElement) => { v.muted = true; void v.play().catch(() => {}); };
+    const onEnded = (e: Event) => { const v = e.currentTarget as HTMLVideoElement; v.currentTime = 0; play(v); };
+    vids.forEach((v) => v.addEventListener("ended", onEnded));
+    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) vids.forEach((v) => { if (v.paused) play(v); }); }, { threshold: 0.2 });
+    io.observe(el);
+    return () => { io.disconnect(); vids.forEach((v) => v.removeEventListener("ended", onEnded)); };
+  }, []);
   const video = "absolute inset-0 size-full object-cover";
   return (
-    <figure className="mx-auto w-full max-w-[560px]">
+    <figure ref={stage} className="mx-auto w-full max-w-[560px]">
       <div className="grid grid-cols-[1.2fr_1fr] items-center sm:grid-cols-[1fr_1.25fr] gap-3 sm:gap-5">
         {/* What the user sees: the script sits right under the camera */}
         <div>
@@ -69,7 +83,6 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
           <p className="mt-2 text-center text-sm font-medium">{sideCaption}</p>
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-muted">{label}</figcaption>
     </figure>
   );
 }
