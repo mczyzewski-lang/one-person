@@ -53,6 +53,13 @@ Last updated: 2026-11-30 (first iteration). This file states what is real, what 
   duplicate email (409), ledger/identity tamper attempt ignored, user blocked from admin, logout, admin
   login and users table.
 
+- **API keys in the admin panel.** An admin can paste `ELEVENLABS_API_KEY`, `OPENAI_API_KEY`, `OPENAI_MODEL`
+  and `ELEVENLABS_TTS_VOICE_ID`. Values are stored AES-256-GCM encrypted in `app_settings` (key derived from
+  `APP_SECRET`, else `DATABASE_URL`, else a local file), never returned to the browser (only the last four
+  characters), and take effect without a redeploy. An environment variable with the same name wins.
+  Verified in the browser: save, mask, remove, non-admin gets 403, no plaintext in the database files.
+- The admin panel shows a red warning when `DATABASE_URL` is missing (data on a temporary disk).
+
 **Still missing in this area:** email verification and password reset (no email provider), recordings are
 still stored on the device (IndexedDB) — video files need object storage; account deletion does not yet
 remove provider-side data; rate limits are per server instance; the richer `supabase/migrations` schema

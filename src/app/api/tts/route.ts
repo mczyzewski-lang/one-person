@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { rateLimit } from "@/lib/server/guard";
 import { authed, json } from "@/lib/server/http";
+import { getSetting } from "@/lib/server/settings";
 import { reserveCredits, settleCredits } from "@/lib/server/workspace";
 
 /**
@@ -10,8 +11,8 @@ import { reserveCredits, settleCredits } from "@/lib/server/workspace";
  * NOT verified against the live API (no key in the build environment).
  */
 export const POST = authed(async (req, user) => {
-  const apiKey = process.env.ELEVENLABS_API_KEY;
-  const voiceId = process.env.ELEVENLABS_TTS_VOICE_ID;
+  const apiKey = await getSetting("ELEVENLABS_API_KEY");
+  const voiceId = await getSetting("ELEVENLABS_TTS_VOICE_ID");
   if (!apiKey || !voiceId) return json({ error: "not_configured" }, 503);
   const limit = rateLimit(req, "tts", { perHour: 30, dailyCap: 300 });
   if (!limit.ok) return json({ error: limit.reason }, 429);

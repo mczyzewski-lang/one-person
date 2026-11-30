@@ -1132,7 +1132,7 @@
     "notConfigured": "Non configuré",
     "languages": "Langues",
     "apiKeys": "Clés API",
-    "keysIntro": "Les clés sont stockées comme variables d’environnement sur le serveur, jamais dans le navigateur ni dans ce panneau. Ajoutez-les à l’un de ces deux endroits, puis redémarrez ou redéployez.",
+    "keysIntro": "Collez une clé et enregistrez-la. Elle est stockée chiffrée sur le serveur et n’est plus jamais affichée, seuls ses quatre derniers caractères le sont. Les changements s’appliquent tout de suite, sans redéploiement.",
     "keysLocal": "Sur votre ordinateur : créez le fichier .env.local dans le dossier du projet et ajoutez les lignes ci-dessous.",
     "keysHosting": "Chez votre hébergeur (par exemple Vercel) : Project → Settings → Environment Variables. Ajoutez les mêmes noms et valeurs, puis redéployez.",
     "keyElevenUse": "Prompteur qui suit votre voix, dictée et voix de l’intervieweur IA.",
@@ -1148,7 +1148,14 @@
     "colRole": "Rôle",
     "noUsers": "Aucun utilisateur pour le moment.",
     "openApp": "Ouvrir l’application",
-    "loggedInAs": "Connecté en tant que {email}"
+    "loggedInAs": "Connecté en tant que {email}",
+    "keyPlaceholder": "Collez ici",
+    "keyInEnv": "Définie dans les variables du serveur",
+    "keyInPanel": "Enregistrée",
+    "keyModelUse": "Modèle utilisé par le Vide-idées. Par défaut : gpt-4o-mini.",
+    "keyVoiceUse": "Voix de l’intervieweur IA dans les vidéos Question + Réponse.",
+    "dbWarningTitle": "La base de données n’est pas permanente.",
+    "dbWarning": "DATABASE_URL n’est pas définie : les comptes et les clés enregistrées se trouvent sur le disque temporaire du serveur et seront perdus au prochain déploiement. Dans Railway, ouvrez le service de votre application → Variables et ajoutez DATABASE_URL avec la valeur $'{{'Postgres.DATABASE_URL'}}'."
   },
   "legal": {
     "draftNotice": "Brouillon. Ce texte est une structure provisoire et n’a pas été relu par un avocat. Il doit être remplacé avant le lancement public.",

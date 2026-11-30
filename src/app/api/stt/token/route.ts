@@ -1,5 +1,6 @@
 import { rateLimit } from "@/lib/server/guard";
 import { authed, json } from "@/lib/server/http";
+import { getSetting } from "@/lib/server/settings";
 import { reserveCredits, settleCredits } from "@/lib/server/workspace";
 
 /**
@@ -9,7 +10,7 @@ import { reserveCredits, settleCredits } from "@/lib/server/workspace";
  * A reconnect sends the same key: the reservation is reused, not doubled.
  */
 export const POST = authed(async (req, user) => {
-  const apiKey = process.env.ELEVENLABS_API_KEY;
+  const apiKey = await getSetting("ELEVENLABS_API_KEY");
   if (!apiKey) return json({ error: "not_configured" }, 503);
   const limit = rateLimit(req, "stt-token", { perHour: Number(process.env.STT_TOKENS_PER_HOUR ?? 40), dailyCap: Number(process.env.STT_TOKENS_DAILY_CAP ?? 300) });
   if (!limit.ok) return json({ error: limit.reason }, 429);

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { rateLimit } from "@/lib/server/guard";
 import { authed, json } from "@/lib/server/http";
+import { getSetting } from "@/lib/server/settings";
 import { reserveCredits, settleCredits } from "@/lib/server/workspace";
 
 /**
@@ -34,7 +35,7 @@ const schema = {
 const clip = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 
 export const POST = authed(async (req, user) => {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = await getSetting("OPENAI_API_KEY");
   if (!apiKey) return json({ error: "not_configured" }, 503);
   const limit = rateLimit(req, "thoughts", { perHour: 20, dailyCap: 200 });
   if (!limit.ok) return json({ error: limit.reason }, 429);
@@ -66,7 +67,7 @@ export const POST = authed(async (req, user) => {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+        model: (await getSetting("OPENAI_MODEL")) ?? "gpt-4o-mini",
         messages: [
           { role: "system", content: system },
           { role: "user", content: `<business_context>\n${JSON.stringify(context)}\n</business_context>\n<brain_dump>\n${thoughts}\n</brain_dump>` },

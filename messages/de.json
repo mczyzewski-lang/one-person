@@ -1132,7 +1132,7 @@
     "notConfigured": "Nicht eingerichtet",
     "languages": "Sprachen",
     "apiKeys": "API-Schlüssel",
-    "keysIntro": "Schlüssel werden als Umgebungsvariablen auf dem Server gespeichert, nie im Browser oder in diesem Panel. Trage sie an einem dieser beiden Orte ein und starte danach neu bzw. deploye erneut.",
+    "keysIntro": "Füge einen Schlüssel ein und speichere ihn. Er wird verschlüsselt auf dem Server abgelegt und nie wieder angezeigt, nur die letzten vier Zeichen. Änderungen wirken sofort, ohne neues Deployment.",
     "keysLocal": "Auf deinem Computer: Lege im Projektordner die Datei .env.local an und füge die Zeilen unten ein.",
     "keysHosting": "Bei deinem Hosting (z. B. Vercel): Project → Settings → Environment Variables. Trage dieselben Namen und Werte ein und deploye erneut.",
     "keyElevenUse": "Teleprompter, der deiner Stimme folgt, Diktat und KI-Interviewer-Stimme.",
@@ -1148,7 +1148,14 @@
     "colRole": "Rolle",
     "noUsers": "Noch keine Nutzer.",
     "openApp": "App öffnen",
-    "loggedInAs": "Angemeldet als {email}"
+    "loggedInAs": "Angemeldet als {email}",
+    "keyPlaceholder": "Hier einfügen",
+    "keyInEnv": "In Server-Variablen gesetzt",
+    "keyInPanel": "Gespeichert",
+    "keyModelUse": "Modell für den Gedanken-Dump. Standard: gpt-4o-mini.",
+    "keyVoiceUse": "Stimme des KI-Interviewers in Frage-Antwort-Videos.",
+    "dbWarningTitle": "Die Datenbank ist nicht dauerhaft.",
+    "dbWarning": "DATABASE_URL ist nicht gesetzt. Konten und gespeicherte Schlüssel liegen deshalb auf dem temporären Datenträger des Servers und gehen beim nächsten Deployment verloren. Öffne in Railway deinen App-Service → Variables und füge DATABASE_URL mit dem Wert $'{{'Postgres.DATABASE_URL'}}' hinzu."
   },
   "legal": {
     "draftNotice": "Entwurf. Dieser Text ist ein Platzhalter und wurde nicht anwaltlich geprüft. Er muss vor dem öffentlichen Start ersetzt werden.",

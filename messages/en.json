@@ -1132,7 +1132,7 @@
     "notConfigured": "Not configured",
     "languages": "Languages",
     "apiKeys": "API keys",
-    "keysIntro": "Keys are stored as environment variables on the server, never in the browser or in this panel. Add them in one of these two places, then restart or redeploy.",
+    "keysIntro": "Paste a key and save it. It is stored encrypted on the server and is never shown again, only its last four characters. Changes work right away, no redeploy needed.",
     "keysLocal": "On your computer: create the file .env.local in the project folder and add the lines below.",
     "keysHosting": "On your hosting (for example Vercel): Project → Settings → Environment Variables. Add the same names and values, then redeploy.",
     "keyElevenUse": "Voice-following teleprompter, dictation and the AI interviewer voice.",
@@ -1148,7 +1148,14 @@
     "colRole": "Role",
     "noUsers": "No users yet.",
     "openApp": "Open the app",
-    "loggedInAs": "Signed in as {email}"
+    "loggedInAs": "Signed in as {email}",
+    "keyPlaceholder": "Paste here",
+    "keyInEnv": "Set in server variables",
+    "keyInPanel": "Saved",
+    "keyModelUse": "Model used by Thoughts dump. Default: gpt-4o-mini.",
+    "keyVoiceUse": "Voice of the AI interviewer in Question + Answer videos.",
+    "dbWarningTitle": "The database is not permanent.",
+    "dbWarning": "DATABASE_URL is not set, so accounts and saved keys live on the server's temporary disk and will be lost at the next deployment. In Railway open your app service → Variables and add DATABASE_URL with the value $'{{'Postgres.DATABASE_URL'}}'."
   },
   "legal": {
     "draftNotice": "Draft. This text is a placeholder structure and has not been reviewed by a lawyer. It must be replaced before public launch.",

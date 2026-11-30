@@ -1132,7 +1132,7 @@
     "notConfigured": "Sin configurar",
     "languages": "Idiomas",
     "apiKeys": "Claves de API",
-    "keysIntro": "Las claves se guardan como variables de entorno en el servidor, nunca en el navegador ni en este panel. Añádelas en uno de estos dos lugares y luego reinicia o vuelve a desplegar.",
+    "keysIntro": "Pega una clave y guárdala. Se almacena cifrada en el servidor y no vuelve a mostrarse, solo sus cuatro últimos caracteres. Los cambios funcionan al instante, sin volver a desplegar.",
     "keysLocal": "En tu ordenador: crea el archivo .env.local en la carpeta del proyecto y añade las líneas de abajo.",
     "keysHosting": "En tu hosting (por ejemplo Vercel): Project → Settings → Environment Variables. Añade los mismos nombres y valores y vuelve a desplegar.",
     "keyElevenUse": "Teleprompter que sigue tu voz, dictado y voz del entrevistador de IA.",
@@ -1148,7 +1148,14 @@
     "colRole": "Rol",
     "noUsers": "Aún no hay usuarios.",
     "openApp": "Abrir la aplicación",
-    "loggedInAs": "Sesión iniciada como {email}"
+    "loggedInAs": "Sesión iniciada como {email}",
+    "keyPlaceholder": "Pega aquí",
+    "keyInEnv": "Definida en variables del servidor",
+    "keyInPanel": "Guardada",
+    "keyModelUse": "Modelo usado por el Volcado de ideas. Por defecto: gpt-4o-mini.",
+    "keyVoiceUse": "Voz del entrevistador de IA en los videos de Pregunta + Respuesta.",
+    "dbWarningTitle": "La base de datos no es permanente.",
+    "dbWarning": "DATABASE_URL no está definida, así que las cuentas y las claves guardadas están en el disco temporal del servidor y se perderán en el próximo despliegue. En Railway abre el servicio de tu aplicación → Variables y añade DATABASE_URL con el valor $'{{'Postgres.DATABASE_URL'}}'."
   },
   "legal": {
     "draftNotice": "Borrador. Este texto es una estructura provisional y no ha sido revisado por un abogado. Debe sustituirse antes del lanzamiento público.",

@@ -10,7 +10,9 @@ import { LogoutButton } from "@/components/app/LogoutButton";
 import { localeNames, locales } from "@/i18n/routing";
 import { trialOffer, formatCreditsValue } from "@/lib/config/offer";
 import { operationPricing } from "@/lib/credits/pricing";
-import { Badge, Card } from "@/components/ui/primitives";
+import { Badge, Card, Notice } from "@/components/ui/primitives";
+import { AdminKeys, type KeyRow } from "@/components/app/AdminKeys";
+import { settingStatuses } from "@/lib/server/settings";
 import { Logo } from "@/components/brand/Logo";
 
 export const metadata = { robots: { index: false, follow: false }, title: "Admin — One-Person AI" };
@@ -30,6 +32,7 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
   if (!me || me.role !== "admin") redirect(`/${locale}/login`);
   const t = await getTranslations({ locale, namespace: "admin" });
   const ts = await getTranslations({ locale, namespace: "app.settings" });
+  const tc = await getTranslations({ locale, namespace: "common" });
   const db = await getDb();
   const rows = await db.query<{ email: string; name: string; role: string; created_at: string | Date; doc: Workspace | string | null }>(
     "select u.email, u.name, u.role, u.created_at, w.doc from app_users u left join app_workspaces w on w.user_id = u.id order by u.created_at desc limit 200");
@@ -45,17 +48,20 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
       source: ws?.attribution?.utm_source ? `${ws.attribution.utm_source}${ws.attribution.creative_id ? ` · ${ws.attribution.creative_id}` : ""}` : "—",
     };
   });
-  const keys = [
-    { env: "ELEVENLABS_API_KEY", name: "ElevenLabs", use: t("keyElevenUse"), url: "elevenlabs.io → Developers → API Keys", ok: !!process.env.ELEVENLABS_API_KEY, optional: false },
-    { env: "OPENAI_API_KEY", name: "OpenAI", use: t("keyOpenaiUse"), url: "platform.openai.com → API keys", ok: !!process.env.OPENAI_API_KEY, optional: false },
-    { env: "OPENAI_MODEL", name: "OpenAI model", use: process.env.OPENAI_MODEL ?? "gpt-4o-mini", url: "", ok: !!process.env.OPENAI_MODEL, optional: true },
-    { env: "ELEVENLABS_TTS_VOICE_ID", name: "ElevenLabs voice", use: t("keyElevenUse"), url: "", ok: !!process.env.ELEVENLABS_TTS_VOICE_ID, optional: true },
-  ];
+  const statuses = await settingStatuses();
+  const meta: Record<string, { title: string; use: string; where: string; optional: boolean }> = {
+    ELEVENLABS_API_KEY: { title: "ElevenLabs", use: t("keyElevenUse"), where: "elevenlabs.io → Developers → API Keys", optional: false },
+    OPENAI_API_KEY: { title: "OpenAI", use: t("keyOpenaiUse"), where: "platform.openai.com → API keys", optional: false },
+    OPENAI_MODEL: { title: "OpenAI model", use: t("keyModelUse"), where: "", optional: true },
+    ELEVENLABS_TTS_VOICE_ID: { title: "ElevenLabs voice ID", use: t("keyVoiceUse"), where: "", optional: true },
+  };
+  const keys: KeyRow[] = statuses.map((st) => ({ ...st, ...meta[st.name] }));
+  const persistent = !!process.env.DATABASE_URL;
   const providers = [
-    ["ElevenLabs (Scribe v2 Realtime, TTS)", !!process.env.ELEVENLABS_API_KEY],
+    ["ElevenLabs (Scribe v2 Realtime, TTS)", statuses[0].source !== "none"],
     ["Upload-Post", !!process.env.UPLOAD_POST_API_KEY],
     ["Anthropic", !!process.env.ANTHROPIC_API_KEY],
-    ["OpenAI", !!process.env.OPENAI_API_KEY],
+    ["OpenAI", statuses[1].source !== "none"],
     ["PostgreSQL (DATABASE_URL)", !!process.env.DATABASE_URL],
     ["Stripe", !!process.env.STRIPE_SECRET_KEY],
     ["PostHog", !!process.env.NEXT_PUBLIC_POSTHOG_KEY],
@@ -96,27 +102,11 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
           </div>
         )}
       </Card>
+      {!persistent && <div className="mt-6"><Notice tone="danger"><strong>{t("dbWarningTitle")}</strong> {t("dbWarning")}</Notice></div>}
       <Card className="mt-6 min-w-0 p-5">
         <h2 className="text-xl font-semibold">{t("apiKeys")}</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{t("keysIntro")}</p>
-        <ul className="mt-4 divide-y divide-line">
-          {keys.map((k) => (
-            <li key={k.env} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
-              <div className="min-w-0">
-                <p className="font-semibold">{k.name} <code className="ml-1 rounded bg-subtle px-1.5 py-0.5 font-mono text-[13px] font-normal">{k.env}</code></p>
-                <p className="text-sm text-muted">{k.use}{k.url ? ` · ${k.url}` : ""}</p>
-              </div>
-              <Badge tone={k.ok ? "ok" : k.optional ? "neutral" : "warn"}>{k.ok ? t("configured") : k.optional ? t("keyOptional") : t("notConfigured")}</Badge>
-            </li>
-          ))}
-        </ul>
-        <ol className="mt-4 list-decimal space-y-3 pl-5 text-[15px] leading-relaxed">
-          <li>
-            {t("keysLocal")}
-            <pre className="mt-2 overflow-x-auto rounded-control bg-subtle p-3 font-mono text-[13px] leading-relaxed">{"ELEVENLABS_API_KEY=...\nOPENAI_API_KEY=...\nOPENAI_MODEL=gpt-4o-mini"}</pre>
-          </li>
-          <li>{t("keysHosting")}</li>
-        </ol>
+        <AdminKeys initial={keys} labels={{ save: tc("save"), remove: tc("delete"), saved: ts("saved"), placeholder: t("keyPlaceholder"), inEnv: t("keyInEnv"), inPanel: t("keyInPanel"), notSet: t("notConfigured"), optional: t("keyOptional"), error: tc("errorTitle") }} />
       </Card>
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="min-w-0 p-5">

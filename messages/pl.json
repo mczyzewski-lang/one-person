@@ -1132,7 +1132,7 @@
     "notConfigured": "Nie skonfigurowano",
     "languages": "Języki",
     "apiKeys": "Klucze API",
-    "keysIntro": "Klucze są przechowywane jako zmienne środowiskowe na serwerze, nigdy w przeglądarce ani w tym panelu. Dodaj je w jednym z dwóch miejsc poniżej, a potem uruchom aplikację ponownie lub wdróż ją jeszcze raz.",
+    "keysIntro": "Wklej klucz i zapisz. Jest przechowywany na serwerze w postaci zaszyfrowanej i nie jest już nigdy pokazywany, widać tylko cztery ostatnie znaki. Zmiany działają od razu, bez ponownego wdrażania.",
     "keysLocal": "Na swoim komputerze: utwórz plik .env.local w folderze projektu i dodaj poniższe linie.",
     "keysHosting": "Na hostingu (np. Vercel): Project → Settings → Environment Variables. Dodaj te same nazwy i wartości, a potem wdróż ponownie.",
     "keyElevenUse": "Prompter podążający za głosem, dyktowanie i głos AI zadający pytania.",
@@ -1148,7 +1148,14 @@
     "colRole": "Rola",
     "noUsers": "Brak użytkowników.",
     "openApp": "Otwórz aplikację",
-    "loggedInAs": "Zalogowano jako {email}"
+    "loggedInAs": "Zalogowano jako {email}",
+    "keyPlaceholder": "Wklej tutaj",
+    "keyInEnv": "Ustawiony w zmiennych serwera",
+    "keyInPanel": "Zapisany",
+    "keyModelUse": "Model używany przez Zrzut myśli. Domyślnie: gpt-4o-mini.",
+    "keyVoiceUse": "Głos AI zadający pytania w filmach Pytanie + odpowiedź.",
+    "dbWarningTitle": "Baza danych nie jest trwała.",
+    "dbWarning": "Zmienna DATABASE_URL nie jest ustawiona, więc konta i zapisane klucze leżą na tymczasowym dysku serwera i znikną przy następnym wdrożeniu. W Railway otwórz usługę aplikacji → Variables i dodaj DATABASE_URL o wartości $'{{'Postgres.DATABASE_URL'}}'."
   },
   "legal": {
     "draftNotice": "Wersja robocza. Ten tekst jest tymczasową strukturą i nie został sprawdzony przez prawnika. Trzeba go zastąpić przed publicznym uruchomieniem.",
