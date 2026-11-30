@@ -58,6 +58,12 @@ export interface BusinessProfile {
 
 export interface BrandKit { primary: string; accent: string; font: "sans" | "serif" | "mono"; captionStyle: "clean" | "bold" | "highlight" }
 
+export interface ResearchInsight { topic: string; problem: string; angle: string; kind: "fact" | "hypothesis"; evidence: string; sourceUrl: string; sourceDate: string; format: "hook" | "qa" }
+export interface Research { runAt: string; webSearch: boolean; insights: ResearchInsight[]; competitors: { name: string; url: string; why: string }[]; questions: string[] }
+export interface Publication { id: string; itemId: string; title: string; description: string; platforms: string[]; scheduledAt: string | null; createdAt: string; status: "pending" | "scheduled" | "published" | "failed"; requestId: string | null; jobId: string | null; results: { platform: string; success: boolean; message: string }[] }
+export type CommentLabel = "question" | "lead" | "objection" | "positive" | "negative" | "idea" | "spam" | "human";
+export interface InboxComment { id: string; text: string; createdAt: string; label: CommentLabel; reply: string; video: { title: string; question: string; script: string } | null; usedForVideo?: boolean }
+
 export interface Workspace {
   id: string;
   user: { name: string; email: string };
@@ -70,6 +76,9 @@ export interface Workspace {
   items: ContentItem[];
   ledger: LedgerEntry[];
   attribution: Attribution | null;
+  research?: Research;
+  publications?: Publication[];
+  comments?: InboxComment[];
   prompter: { fontSize: number; width: number; opacity: number; top: number; speed: number; mode: PrompterMode };
 }
 
@@ -112,8 +121,8 @@ async function push() {
   saveTimer = null;
   const w = current;
   if (!w) return;
-  const { onboarded, business, profile, brandKit, items, prompter } = w;
-  await fetch("/api/workspace", { method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ onboarded, business, profile, brandKit, items, prompter }) }).catch(() => {});
+  const { onboarded, business, profile, brandKit, items, prompter, comments } = w;
+  await fetch("/api/workspace", { method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ onboarded, business, profile, brandKit, items, prompter, comments }) }).catch(() => {});
 }
 
 /** Saves pending edits immediately (call before leaving a flow whose result must persist). */
@@ -128,6 +137,14 @@ export function updateWorkspace(fn: (ws: Workspace) => Workspace) {
   emit();
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(() => void push(), 500);
+}
+
+/** Merges fields the server owns (research, publications, ledger) into the local copy without saving them back. */
+export function applyServerFields(fields: Partial<Pick<Workspace, "research" | "publications" | "ledger">>) {
+  if (!current) return;
+  const clean = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
+  current = { ...current, ...clean };
+  emit();
 }
 
 /** Replaces the credit ledger with the authoritative copy returned by the server. */

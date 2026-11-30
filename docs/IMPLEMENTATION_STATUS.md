@@ -74,6 +74,13 @@ remove provider-side data; rate limits are per server instance; the richer `supa
 (normalized tables + RLS) is the target once the app outgrows the JSON document.
 **Not tested:** the `pg` driver path against a real hosted PostgreSQL.
 
+## Research, Calendar, Community, Analytics v1 (iteration 1g)
+- **Research** (`POST /api/ai/research`, 3 credits): one run asks OpenAI to search the web (Responses API `web_search` tool) for audience questions and niche topics and returns topics, questions and who to watch. Each topic is a *fact* (with a source URL the model opened) or an *AI suggestion*. If web search is unavailable the run falls back to a plain answer and the UI says every item is a suggestion without a source. A topic or question opens Thoughts dump prefilled, where it becomes scripts. Not yet: recurring runs, outlier detection, platform data, embeddings.
+- **Calendar** (`POST /api/social/publish`): uploads a rendered video from the device to Upload-Post, now or scheduled, for selected connected platforms, with an idempotency key. Posts are `pending`/`scheduled` until `POST /api/social/publications` reads `completed` from the provider. List view only; no week/month grid, no per-platform copy yet.
+- **Community** (`POST /api/ai/comment`, 0.3 credit): paste a comment → label, reply draft in the comment's language, and a Question + Answer script when the comment is worth a video. Nothing is posted. Automatic import of comments from connected accounts is not built.
+- **Analytics**: production counts and credit use from the user's own data, plus platform numbers exactly as Upload-Post returns them.
+- **Verified** in the browser with mocked AI responses and the real no-key paths. **Not yet run** against live OpenAI web search or a live Upload-Post upload; the request shapes for both are the main risk.
+
 ## Editor v1, brand from site, studio fixes (iteration 1f)
 - **Video editor** (`/app/edit?id=…`, phone and desktop): trim, hook title, captions in the brand style with editable text, real export to 720×1280. Preview and export share one canvas renderer (`src/lib/studio/render.ts`); export plays the video once and records the canvas with the original audio. The original take is kept. Captions are timed from the Voice Follow timeline when the take has one, otherwise spread evenly. **Not automatic editing**: no pause removal, B-roll or AI cuts yet; no multi-track timeline. Verified in Chromium at phone and desktop sizes; not yet on iOS Safari.
 - **Brand Kit from the website**: colours actually used on buttons, links and headings plus the body font are read from the rendered page during the screenshot.

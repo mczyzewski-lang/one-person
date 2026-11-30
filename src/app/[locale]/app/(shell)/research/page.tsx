@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from "@/components/app/screens";
+import { ResearchScreen } from "@/components/app/tabs";
 
 export default function Page() {
-  return <PlaceholderScreen module="research" />;
+  return <ResearchScreen />;
 }

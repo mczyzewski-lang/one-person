@@ -37,13 +37,13 @@ export class UploadPostProvider implements SocialProvider {
   readonly name = "upload-post";
   constructor(private readonly apiKey: string) {}
 
-  private async call<T>(path: string, init: RequestInit & { query?: Record<string, string> } = {}): Promise<T> {
+  private async call<T>(path: string, init: RequestInit & { query?: Record<string, string>; timeoutMs?: number } = {}): Promise<T> {
     const url = new URL(BASE + path);
     for (const [k, v] of Object.entries(init.query ?? {})) url.searchParams.set(k, v);
     const res = await fetch(url, {
       ...init,
       headers: { Authorization: `Apikey ${this.apiKey}`, ...(init.body && !(init.body instanceof FormData) ? { "Content-Type": "application/json" } : {}), ...init.headers },
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(init.timeoutMs ?? 60_000),
     });
     const text = await res.text();
     if (!res.ok) throw new UploadPostError(res.status, text.slice(0, 300));
@@ -119,15 +119,42 @@ export class UploadPostProvider implements SocialProvider {
     };
   }
 
-  async getStatus(ref: { requestId?: string; jobId?: string }): Promise<PublishResult> {
+  /** Uploads a video file for the user's profile. `scheduledAt` (ISO) schedules it; otherwise it is published in the background. */
+  async publishFile(workspaceId: string, file: Blob, filename: string, opts: { platforms: SocialPlatform[]; title: string; description?: string; scheduledAt?: string; timezone?: string; idempotencyKey: string }): Promise<{ requestId: string | null; jobId: string | null }> {
+    const form = new FormData();
+    form.set("user", profileOf(workspaceId));
+    form.set("video", file, filename);
+    form.set("title", opts.title);
+    if (opts.description) form.set("description", opts.description);
+    for (const p of opts.platforms) form.append("platform[]", p);
+    if (opts.scheduledAt) { form.set("scheduled_date", opts.scheduledAt); if (opts.timezone) form.set("timezone", opts.timezone); }
+    form.set("async_upload", "true");
+    form.set("external_id", opts.idempotencyKey);
+    const r = await this.call<{ request_id?: string; job_id?: string }>("/upload", { method: "POST", body: form, headers: { "Idempotency-Key": opts.idempotencyKey }, timeoutMs: 600_000 });
+    return { requestId: r.request_id ?? null, jobId: r.job_id ?? null };
+  }
+
+  /**
+   * Status of an upload or a scheduled job. Verified shape:
+   * `{ status: "in_progress" | "completed" | "failed", results: [{ platform, success, message }] }`.
+   * A platform counts as published only when the whole job is completed and that platform succeeded.
+   */
+  async getStatus(ref: { requestId?: string; jobId?: string }): Promise<PublishResult & { state: "pending" | "published" | "failed"; raw: { platform: string; success: boolean; message: string }[] }> {
     const query: Record<string, string> = ref.requestId ? { request_id: ref.requestId } : { job_id: ref.jobId ?? "" };
-    // unverified shape: { results: [{ platform, success, url, error_message }] }
-    const r = await this.call<{ results?: { platform: SocialPlatform; success?: boolean; url?: string; error_message?: string }[] }>("/uploadposts/status", { query });
+    const r = await this.call<{ status?: string; results?: { platform: SocialPlatform; success?: boolean; message?: string; error_message?: string }[] }>("/uploadposts/status", { query });
+    const done = r.status === "completed";
     const perPlatform: PublishResult["perPlatform"] = {};
+    const raw = (r.results ?? []).map((x) => ({ platform: x.platform, success: !!x.success, message: x.message ?? x.error_message ?? "" }));
     for (const x of r.results ?? []) {
-      perPlatform[x.platform] = x.success === true ? { state: "published", url: x.url } : x.success === false ? { state: "failed", error: x.error_message } : { state: "pending" };
+      perPlatform[x.platform] = x.success === false ? { state: "failed", error: x.message ?? x.error_message } : done ? { state: "published" } : { state: "pending" };
     }
-    return { providerRequestId: ref.requestId ?? null, providerJobId: ref.jobId ?? null, perPlatform };
+    const state = r.status === "failed" || (done && raw.length > 0 && raw.every((x) => !x.success)) ? "failed" : done ? "published" : "pending";
+    return { providerRequestId: ref.requestId ?? null, providerJobId: ref.jobId ?? null, perPlatform, state, raw };
+  }
+
+  /** Raw analytics per platform, exactly as the provider returns them (metric names differ per platform). */
+  async analytics(workspaceId: string, platforms: SocialPlatform[]): Promise<Record<string, unknown>> {
+    return this.call<Record<string, unknown>>(`/analytics/${encodeURIComponent(profileOf(workspaceId))}`, { query: { platforms: platforms.join(",") } });
   }
 
   async cancelScheduled(jobId: string) {
@@ -151,7 +178,7 @@ export class UploadPostProvider implements SocialProvider {
 }
 
 /** Key comes from the environment or from the admin panel (encrypted in the database). */
-export async function getSocialProvider(): Promise<SocialProvider | null> {
+export async function getSocialProvider(): Promise<UploadPostProvider | null> {
   const key = await getSetting("UPLOAD_POST_API_KEY");
   return key ? new UploadPostProvider(key) : null;
 }

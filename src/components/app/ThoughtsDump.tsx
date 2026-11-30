@@ -52,6 +52,14 @@ export function ThoughtsDump() {
     setDictating(false);
   };
   useEffect(() => () => { sttRef.current?.stop(); streamRef.current?.getTracks().forEach((tr) => tr.stop()); }, []);
+  // A topic sent from Research arrives here as the starting text.
+  useEffect(() => {
+    try {
+      const carried = sessionStorage.getItem("op.thoughts");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time prefill
+      if (carried) { setText(carried); sessionStorage.removeItem("op.thoughts"); }
+    } catch {}
+  }, []);
 
   if (!ws) return null;
   const language = ws.business?.contentLanguage ?? "en";

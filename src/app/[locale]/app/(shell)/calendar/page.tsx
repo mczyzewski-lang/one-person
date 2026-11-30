@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from "@/components/app/screens";
+import { CalendarScreen } from "@/components/app/tabs";
 
 export default function Page() {
-  return <PlaceholderScreen module="calendar" />;
+  return <CalendarScreen />;
 }

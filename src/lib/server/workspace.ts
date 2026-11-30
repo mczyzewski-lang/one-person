@@ -50,6 +50,7 @@ export function applyClientPatch(ws: Workspace, patch: Record<string, unknown>):
   if (patch.brandKit && typeof patch.brandKit === "object") next.brandKit = patch.brandKit as Workspace["brandKit"];
   if (patch.prompter && typeof patch.prompter === "object") next.prompter = patch.prompter as Workspace["prompter"];
   if (Array.isArray(patch.items) && patch.items.length <= 500) next.items = patch.items as Workspace["items"];
+  if (Array.isArray(patch.comments) && patch.comments.length <= 500) next.comments = patch.comments as Workspace["comments"];
   return next;
 }
 
