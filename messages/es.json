@@ -884,7 +884,8 @@
       "community": "Comunidad",
       "analytics": "Analítica",
       "settings": "Ajustes",
-      "more": "Más"
+      "more": "Más",
+      "thoughts": "Volcado de ideas"
     },
     "credits": "{count} créditos",
     "creditsLeft": "Créditos restantes",
@@ -1074,7 +1075,35 @@
       "tts_question": "Voz del entrevistador de IA",
       "script_generation": "Generación de guiones",
       "research": "Investigación",
-      "refund": "Reembolso"
+      "refund": "Reembolso",
+      "thoughts": "Volcado de ideas"
+    },
+    "thoughts": {
+      "navLabel": "Volcado de ideas",
+      "title": "Volcado de ideas",
+      "sub": "Di o escribe lo que tengas en la cabeza sobre tus redes sociales, como se lo contarías a tu mánager. Tu equipo de IA lo ordena y lo convierte en contenido.",
+      "placeholder": "Por ejemplo: los clientes me preguntan siempre lo mismo sobre… Se me ocurrió un video sobre… El mes que viene quiero promocionar…",
+      "dictate": "Dictar",
+      "stopDictation": "Dejar de dictar",
+      "listening": "Escuchando…",
+      "organize": "Ordenar y crear contenido",
+      "organizing": "Tu equipo de IA está ordenando tus ideas…",
+      "cost": "Usa unos {credits} créditos.",
+      "errEmpty": "Primero di o escribe unas frases.",
+      "errNotConfigured": "OpenAI aún no está conectado. Añade la clave de API como se indica en el panel de administración.",
+      "errGeneric": "No pudimos procesar tus ideas. Inténtalo de nuevo.",
+      "errCredits": "No tienes suficientes créditos de IA para esto.",
+      "errMic": "No pudimos acceder al micrófono. Puedes escribir.",
+      "summary": "Lo que entendimos",
+      "themes": "Temas",
+      "proposed": "Contenido propuesto",
+      "addSelected": "Añadir la selección al contenido ({count})",
+      "added": "Añadido a tu contenido.",
+      "goToContent": "Ir al contenido",
+      "startOver": "Nuevo volcado de ideas",
+      "homeTitle": "¿Tienes ideas en la cabeza?",
+      "homeBody": "Díctalas. Tu equipo de IA las convierte en guiones.",
+      "sourceThoughts": "De tus ideas"
     }
   },
   "admin": {
@@ -1098,7 +1127,14 @@
     "providers": "Proveedores",
     "configured": "Configurado",
     "notConfigured": "Sin configurar",
-    "languages": "Idiomas"
+    "languages": "Idiomas",
+    "apiKeys": "Claves de API",
+    "keysIntro": "Las claves se guardan como variables de entorno en el servidor, nunca en el navegador ni en este panel. Añádelas en uno de estos dos lugares y luego reinicia o vuelve a desplegar.",
+    "keysLocal": "En tu ordenador: crea el archivo .env.local en la carpeta del proyecto y añade las líneas de abajo.",
+    "keysHosting": "En tu hosting (por ejemplo Vercel): Project → Settings → Environment Variables. Añade los mismos nombres y valores y vuelve a desplegar.",
+    "keyElevenUse": "Teleprompter que sigue tu voz, dictado y voz del entrevistador de IA.",
+    "keyOpenaiUse": "Volcado de ideas: ordenar tus ideas y escribir guiones.",
+    "keyOptional": "Opcional"
   },
   "legal": {
     "draftNotice": "Borrador. Este texto es una estructura provisional y no ha sido revisado por un abogado. Debe sustituirse antes del lanzamiento público.",

@@ -884,7 +884,8 @@
       "community": "Community",
       "analytics": "Analytics",
       "settings": "Settings",
-      "more": "More"
+      "more": "More",
+      "thoughts": "Thoughts dump"
     },
     "credits": "{count} credits",
     "creditsLeft": "Credits left",
@@ -1074,7 +1075,35 @@
       "tts_question": "AI interviewer voice",
       "script_generation": "Script generation",
       "research": "Research",
-      "refund": "Refund"
+      "refund": "Refund",
+      "thoughts": "Thoughts dump"
+    },
+    "thoughts": {
+      "navLabel": "Thoughts dump",
+      "title": "Thoughts dump",
+      "sub": "Say or type whatever is on your mind about your social media, the way you would brief your manager. Your AI team sorts it out and turns it into content.",
+      "placeholder": "For example: clients keep asking me the same question about… I had an idea for a video on… Next month I want to promote…",
+      "dictate": "Dictate",
+      "stopDictation": "Stop dictating",
+      "listening": "Listening…",
+      "organize": "Organize and create content",
+      "organizing": "Your AI team is organizing your thoughts…",
+      "cost": "Uses about {credits} credits.",
+      "errEmpty": "Say or write a few sentences first.",
+      "errNotConfigured": "OpenAI is not connected yet. Add the API key as described in the Admin panel.",
+      "errGeneric": "We could not process your thoughts. Please try again.",
+      "errCredits": "You do not have enough AI credits for this.",
+      "errMic": "We could not access your microphone. You can type instead.",
+      "summary": "What we understood",
+      "themes": "Themes",
+      "proposed": "Proposed content",
+      "addSelected": "Add selected to content ({count})",
+      "added": "Added to your content.",
+      "goToContent": "Go to content",
+      "startOver": "New thoughts dump",
+      "homeTitle": "Got ideas in your head?",
+      "homeBody": "Dictate them. Your AI team turns them into scripts.",
+      "sourceThoughts": "From your thoughts"
     }
   },
   "admin": {
@@ -1098,7 +1127,14 @@
     "providers": "Providers",
     "configured": "Configured",
     "notConfigured": "Not configured",
-    "languages": "Languages"
+    "languages": "Languages",
+    "apiKeys": "API keys",
+    "keysIntro": "Keys are stored as environment variables on the server, never in the browser or in this panel. Add them in one of these two places, then restart or redeploy.",
+    "keysLocal": "On your computer: create the file .env.local in the project folder and add the lines below.",
+    "keysHosting": "On your hosting (for example Vercel): Project → Settings → Environment Variables. Add the same names and values, then redeploy.",
+    "keyElevenUse": "Voice-following teleprompter, dictation and the AI interviewer voice.",
+    "keyOpenaiUse": "Thoughts dump: organizing your ideas and writing scripts.",
+    "keyOptional": "Optional"
   },
   "legal": {
     "draftNotice": "Draft. This text is a placeholder structure and has not been reviewed by a lawyer. It must be replaced before public launch.",

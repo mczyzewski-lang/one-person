@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Coins, Home, Inbox, LayoutList, MoreHorizontal, Search, Settings, Video, X } from "lucide-react";
+import { BarChart3, CalendarDays, Coins, Home, Inbox, LayoutList, Lightbulb, MoreHorizontal, Search, Settings, Video, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LogoMark } from "@/components/brand/Logo";
 import { useWorkspace, trialDaysLeft, trialExpired, type Workspace } from "@/lib/store/workspace";
@@ -11,6 +11,7 @@ import { Notice } from "@/components/ui/primitives";
 const NAV = [
   { href: "/app", key: "home", icon: Home },
   { href: "/app/research", key: "research", icon: Search },
+  { href: "/app/thoughts", key: "thoughts", icon: Lightbulb },
   { href: "/app/content", key: "content", icon: LayoutList },
   { href: "/app/studio", key: "studio", icon: Video },
   { href: "/app/calendar", key: "calendar", icon: CalendarDays },
@@ -66,7 +67,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/app" aria-label="OnePerson AI"><LogoMark size={28} /></Link>
           {credits}
         </header>
-        <div className="border-b border-line bg-warn-soft px-4 py-2 text-center text-[13px] leading-snug text-ink">{t("demoBanner")}</div>
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:pb-12 lg:pt-10">
           {trialExpired(ws) && (
             <div className="mb-6"><Notice tone="warn"><strong>{t("trialExpired")}.</strong> {t("trialExpiredBody")}</Notice></div>

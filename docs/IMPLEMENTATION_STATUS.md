@@ -20,7 +20,18 @@ Last updated: 2026-11-30 (first iteration). This file states what is real, what 
 - Teleprompter: Constant speed and Manual modes; Script Alignment Engine.
 - Usage Ledger logic; SocialProvider interface; funnel event layer; SQL schema with RLS.
 
-## Demo mode (clearly labelled in the UI)
+## Thoughts dump (added in iteration 1b)
+- `/app/thoughts`: type or dictate ideas; `POST /api/ai/thoughts` sends them to OpenAI (Chat Completions,
+  JSON-schema response) and returns a summary, themes and 3–5 scripts in the content language; selected
+  scripts are added to Content as ready to record. Costs 1 credit per run (reserved, then settled or released).
+- Dictation uses ElevenLabs Scribe v2 Realtime when configured, otherwise browser speech recognition.
+- **Not yet run against the live OpenAI API** (no key). UI flow verified in the browser with a mocked
+  response; the no-key path shows a clear message and releases the reserved credit. The default model
+  (`OPENAI_MODEL`, `gpt-4o-mini`) should be set to the model you want to use.
+- Admin (`/<locale>/admin`) now shows where to add `ELEVENLABS_API_KEY` and `OPENAI_API_KEY` and whether
+  each is set. It has no access control yet; it never shows key values.
+
+## Local-only mode (by the owner's decision the UI no longer labels it "demo")
 - **Accounts:** no server auth. The workspace is stored in the browser; no password, no email, no
   verification. Trial credits and expiry are simulated locally.
 - **Business Profile and scripts:** templates per industry and content language ("Sample content"),

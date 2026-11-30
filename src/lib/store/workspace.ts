@@ -41,7 +41,7 @@ export interface ContentItem {
   script: string;
   language: Locale;
   status: ContentStatus;
-  source: "sample" | "own" | "comment";
+  source: "sample" | "own" | "comment" | "thoughts";
   createdAt: string;
   takes: TakeMeta[];
 }

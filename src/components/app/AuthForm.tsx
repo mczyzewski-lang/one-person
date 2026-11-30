@@ -45,7 +45,6 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
     <div className="mx-auto w-full max-w-md">
       <h1 className="text-4xl font-semibold leading-tight">{t(mode === "signup" ? "auth.signupH1" : "auth.loginH1")}</h1>
       <p className="mt-3 text-lg text-muted">{mode === "signup" ? t("auth.signupSub", v) : t("auth.loginSub")}</p>
-      <div className="mt-6"><Notice tone="warn"><strong>{t("common.demoBadge")}.</strong> {t("auth.demoNotice")}</Notice></div>
       <form onSubmit={submit} noValidate className="mt-6 space-y-5">
         {mode === "signup" && (
           <Field label={t("auth.name")} htmlFor="name" error={errors.name}>

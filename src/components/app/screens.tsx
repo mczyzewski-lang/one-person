@@ -43,6 +43,10 @@ export function HomeScreen() {
           </Link>
         )}
       </div>
+      <Link href="/app/thoughts" className="mt-4 flex items-center gap-4 rounded-card border border-line bg-surface p-5 transition-colors hover:border-brand">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-ink"><Mic size={22} aria-hidden="true" /></span>
+        <span><span className="block text-lg font-semibold leading-tight">{t("thoughts.homeTitle")}</span><span className="block text-[15px] text-muted">{t("thoughts.homeBody")}</span></span>
+      </Link>
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={t("home.readyToRecord")} value={ready.length} href="/app/studio" />
         <Stat label={t("home.recorded")} value={recorded.length} href="/app/content" />
@@ -117,6 +121,7 @@ export function ContentScreen() {
                         <Badge tone={it.status === "recorded" ? "ok" : "brand"}>{t(`status.${it.status}`)}</Badge>
                         <Badge>{it.format === "qa" ? t("content.formatQa") : t("content.formatHook")}</Badge>
                         {it.source === "sample" && <Badge tone="warn">{t("content.sourceSample")}</Badge>}
+                        {it.source === "thoughts" && <Badge>{t("thoughts.sourceThoughts")}</Badge>}
                         <span className="text-sm text-muted">{t("content.words", { count: wordCount(it.script) })} · {t("content.duration", { seconds: estSeconds(it.script) })} · {t("content.takes", { count: it.takes.length })}</span>
                       </div>
                       <h2 className="mt-2 text-lg font-semibold leading-tight">{it.title}</h2>
@@ -257,6 +262,7 @@ export function SettingsScreen() {
   const t = useTranslations("app");
   const tm = useTranslations("markets");
   const to = useTranslations("onboarding");
+  const ta = useTranslations("admin");
   const locale = useLocale();
   const router = useRouter();
   const { ws, update } = useWorkspace();
@@ -313,6 +319,7 @@ export function SettingsScreen() {
           <h2 className="text-lg font-semibold">{t("settings.data")}</h2>
           <p className="mt-1 text-[15px] text-muted">{ws.user.name} · {ws.user.email}</p>
           <p className="mt-3 text-[15px] text-muted">{t("settings.deleteWorkspaceBody")}</p>
+          <Link href="/admin" className="mt-3 block text-[15px] font-semibold text-brand-ink hover:underline">{ta("title")} · {ta("apiKeys")}</Link>
           <Button variant="danger" className="mt-3" onClick={async () => {
             if (!window.confirm(t("settings.deleteConfirm"))) return;
             await clearTakes();

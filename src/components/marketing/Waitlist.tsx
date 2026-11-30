@@ -21,7 +21,7 @@ export function Waitlist({ product, productName }: { product: string; productNam
       </button>
     );
   }
-  if (state === "done") return <p className="text-[15px] text-muted" role="status">{t("waitlistDone")} {t("waitlistDemoNote")}</p>;
+  if (state === "done") return <p className="text-[15px] text-muted" role="status">{t("waitlistDone")}</p>;
   return (
     <form
       noValidate

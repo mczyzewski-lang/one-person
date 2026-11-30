@@ -6,7 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { industries, targetMarkets } from "@/lib/config/site";
 import { Button } from "@/components/ui/Button";
-import { Badge, Field, Notice, inputClass } from "@/components/ui/primitives";
+import { Badge, Field, inputClass } from "@/components/ui/primitives";
 import { Logo } from "@/components/brand/Logo";
 import { useWorkspace, estSeconds, type BrandKit, type BusinessProfile, type ContentItem } from "@/lib/store/workspace";
 import { loadSamples, samplesToItems } from "@/lib/store/samples";
@@ -125,7 +125,6 @@ export function Onboarding() {
         <div className="animate-rise">
           <h1 className="text-3xl font-semibold sm:text-4xl">{t("onboarding.s2Title")}</h1>
           <p className="mt-2 text-lg text-muted">{t("onboarding.s2Sub")}</p>
-          <div className="mt-5"><Notice tone="warn"><strong>{t("common.sampleBadge")}.</strong> {t("onboarding.s2DemoNote")}</Notice></div>
           <div className="mt-6 space-y-5">
             {profileField("icp", t("onboarding.icp"))}
             {profileField("services", t("onboarding.services"))}
@@ -210,7 +209,6 @@ export function Onboarding() {
         <div className="animate-rise">
           <h1 className="text-3xl font-semibold sm:text-4xl">{t("onboarding.s5Title")}</h1>
           <p className="mt-2 text-lg text-muted">{t("onboarding.s5Sub")}</p>
-          <div className="mt-5"><Notice tone="warn"><strong>{t("common.sampleBadge")}.</strong> {t("onboarding.s5DemoNote")}</Notice></div>
           <ul className="mt-6 space-y-3">
             {items.map((it) => (
               <li key={it.id} className="rounded-card border border-line bg-surface p-5">

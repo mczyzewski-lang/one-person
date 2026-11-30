@@ -433,4 +433,5 @@ insert into operation_prices values
   ('realtime_stt','elevenlabs','scribe_v2_realtime','minute',0.15,0.007),
   ('tts_question','elevenlabs','tts','request',0.2,0.01),
   ('script_generation','anthropic','configurable','script',0.5,0.02),
+  ('thoughts','openai','configurable','request',1,0.03),
   ('research','mixed','configurable','request',3,0.12);

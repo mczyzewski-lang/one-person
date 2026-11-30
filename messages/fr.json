@@ -884,7 +884,8 @@
       "community": "Communauté",
       "analytics": "Statistiques",
       "settings": "Paramètres",
-      "more": "Plus"
+      "more": "Plus",
+      "thoughts": "Vide-idées"
     },
     "credits": "{count} crédits",
     "creditsLeft": "Crédits restants",
@@ -1074,7 +1075,35 @@
       "tts_question": "Voix de l’intervieweur IA",
       "script_generation": "Génération de scripts",
       "research": "Recherche",
-      "refund": "Remboursement"
+      "refund": "Remboursement",
+      "thoughts": "Vide-idées"
+    },
+    "thoughts": {
+      "navLabel": "Vide-idées",
+      "title": "Vide-idées",
+      "sub": "Dites ou écrivez tout ce que vous avez en tête sur vos réseaux sociaux, comme vous le diriez à votre manager. Votre équipe IA fait le tri et en fait du contenu.",
+      "placeholder": "Par exemple : mes clients me posent toujours la même question sur… J’ai eu une idée de vidéo sur… Le mois prochain, je veux mettre en avant…",
+      "dictate": "Dicter",
+      "stopDictation": "Arrêter la dictée",
+      "listening": "Écoute en cours…",
+      "organize": "Trier et créer du contenu",
+      "organizing": "Votre équipe IA met de l’ordre dans vos idées…",
+      "cost": "Utilise environ {credits} crédits.",
+      "errEmpty": "Dites ou écrivez d’abord quelques phrases.",
+      "errNotConfigured": "OpenAI n’est pas encore connecté. Ajoutez la clé API comme indiqué dans le panneau d’administration.",
+      "errGeneric": "Impossible de traiter vos idées. Veuillez réessayer.",
+      "errCredits": "Vous n’avez pas assez de crédits IA pour cela.",
+      "errMic": "Impossible d’accéder au micro. Vous pouvez écrire.",
+      "summary": "Ce que nous avons compris",
+      "themes": "Thèmes",
+      "proposed": "Contenus proposés",
+      "addSelected": "Ajouter la sélection au contenu ({count})",
+      "added": "Ajouté à votre contenu.",
+      "goToContent": "Voir le contenu",
+      "startOver": "Nouveau vide-idées",
+      "homeTitle": "Des idées plein la tête ?",
+      "homeBody": "Dictez-les. Votre équipe IA en fait des scripts.",
+      "sourceThoughts": "Issu de vos idées"
     }
   },
   "admin": {
@@ -1098,7 +1127,14 @@
     "providers": "Fournisseurs",
     "configured": "Configuré",
     "notConfigured": "Non configuré",
-    "languages": "Langues"
+    "languages": "Langues",
+    "apiKeys": "Clés API",
+    "keysIntro": "Les clés sont stockées comme variables d’environnement sur le serveur, jamais dans le navigateur ni dans ce panneau. Ajoutez-les à l’un de ces deux endroits, puis redémarrez ou redéployez.",
+    "keysLocal": "Sur votre ordinateur : créez le fichier .env.local dans le dossier du projet et ajoutez les lignes ci-dessous.",
+    "keysHosting": "Chez votre hébergeur (par exemple Vercel) : Project → Settings → Environment Variables. Ajoutez les mêmes noms et valeurs, puis redéployez.",
+    "keyElevenUse": "Prompteur qui suit votre voix, dictée et voix de l’intervieweur IA.",
+    "keyOpenaiUse": "Vide-idées : trier vos idées et écrire des scripts.",
+    "keyOptional": "Facultatif"
   },
   "legal": {
     "draftNotice": "Brouillon. Ce texte est une structure provisoire et n’a pas été relu par un avocat. Il doit être remplacé avant le lancement public.",

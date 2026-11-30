@@ -884,7 +884,8 @@
       "community": "Community",
       "analytics": "Analyse",
       "settings": "Einstellungen",
-      "more": "Mehr"
+      "more": "Mehr",
+      "thoughts": "Gedanken-Dump"
     },
     "credits": "{count} Credits",
     "creditsLeft": "Credits übrig",
@@ -1074,7 +1075,35 @@
       "tts_question": "Stimme des KI-Interviewers",
       "script_generation": "Skripterstellung",
       "research": "Recherche",
-      "refund": "Erstattung"
+      "refund": "Erstattung",
+      "thoughts": "Gedanken-Dump"
+    },
+    "thoughts": {
+      "navLabel": "Gedanken-Dump",
+      "title": "Gedanken-Dump",
+      "sub": "Sprich oder schreib alles auf, was dir zu deinen sozialen Medien durch den Kopf geht – so, wie du es deinem Manager erzählen würdest. Dein KI-Team sortiert es und macht Content daraus.",
+      "placeholder": "Zum Beispiel: Kunden fragen mich immer wieder dasselbe zu … Ich hatte eine Idee für ein Video über … Nächsten Monat möchte ich … bewerben.",
+      "dictate": "Diktieren",
+      "stopDictation": "Diktat beenden",
+      "listening": "Hört zu …",
+      "organize": "Sortieren und Content erstellen",
+      "organizing": "Dein KI-Team sortiert deine Gedanken …",
+      "cost": "Verbraucht etwa {credits} Credits.",
+      "errEmpty": "Sprich oder schreib zuerst ein paar Sätze.",
+      "errNotConfigured": "OpenAI ist noch nicht verbunden. Füge den API-Schlüssel wie im Admin-Bereich beschrieben hinzu.",
+      "errGeneric": "Wir konnten deine Gedanken nicht verarbeiten. Bitte versuch es noch einmal.",
+      "errCredits": "Du hast dafür nicht genug KI-Credits.",
+      "errMic": "Kein Zugriff auf dein Mikrofon. Du kannst stattdessen tippen.",
+      "summary": "Das haben wir verstanden",
+      "themes": "Themen",
+      "proposed": "Vorgeschlagener Content",
+      "addSelected": "Auswahl zum Content hinzufügen ({count})",
+      "added": "Zu deinem Content hinzugefügt.",
+      "goToContent": "Zum Content",
+      "startOver": "Neuer Gedanken-Dump",
+      "homeTitle": "Ideen im Kopf?",
+      "homeBody": "Diktiere sie. Dein KI-Team macht Skripte daraus.",
+      "sourceThoughts": "Aus deinen Gedanken"
     }
   },
   "admin": {
@@ -1098,7 +1127,14 @@
     "providers": "Anbieter",
     "configured": "Eingerichtet",
     "notConfigured": "Nicht eingerichtet",
-    "languages": "Sprachen"
+    "languages": "Sprachen",
+    "apiKeys": "API-Schlüssel",
+    "keysIntro": "Schlüssel werden als Umgebungsvariablen auf dem Server gespeichert, nie im Browser oder in diesem Panel. Trage sie an einem dieser beiden Orte ein und starte danach neu bzw. deploye erneut.",
+    "keysLocal": "Auf deinem Computer: Lege im Projektordner die Datei .env.local an und füge die Zeilen unten ein.",
+    "keysHosting": "Bei deinem Hosting (z. B. Vercel): Project → Settings → Environment Variables. Trage dieselben Namen und Werte ein und deploye erneut.",
+    "keyElevenUse": "Teleprompter, der deiner Stimme folgt, Diktat und KI-Interviewer-Stimme.",
+    "keyOpenaiUse": "Gedanken-Dump: Ideen sortieren und Skripte schreiben.",
+    "keyOptional": "Optional"
   },
   "legal": {
     "draftNotice": "Entwurf. Dieser Text ist ein Platzhalter und wurde nicht anwaltlich geprüft. Er muss vor dem öffentlichen Start ersetzt werden.",
