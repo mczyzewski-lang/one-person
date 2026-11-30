@@ -9,10 +9,21 @@ export interface DemoClip { id: string; src: string; poster: string }
 
 /** Design tokens of the film (ours, shared by every scene). */
 const C = { bg: "#ffffff", ink: "#12122b", muted: "#6b6b80", line: "#dcdcea", brand: "#5b2ee5", soft: "#efeafe", danger: "#e5484d" };
-const W = 1080, H = 1920, NW = 330, NH = 150;
-const ROWS = [520, 720, 920, 1120];
-const BRAIN = { x: 540, y: 820 };
-const pos = (i: number) => (i < 4 ? { x: 235, y: ROWS[i] } : { x: 845, y: ROWS[7 - i] });
+const W = 1080, H = 1920, NW = 206, NH = 112;
+const BRAIN = { x: 540, y: 590 };
+/** Group panels of the map; each holds the real departments (by index in the blueprint order). */
+const GROUPS = [
+  { label: "Research", x: 60, y: 700, nodes: [0, 1] },
+  { label: "Content Studio", x: 555, y: 700, nodes: [2, 3, 4] },
+  { label: "Publishing & Community", x: 60, y: 1030, nodes: [5, 6] },
+  { label: "Growth", x: 555, y: 1030, nodes: [7] },
+];
+const GW = 465, GH = 300;
+const INPUTS = ["Your website", "Your thoughts", "Your results"];
+const pos = (i: number) => {
+  const g = GROUPS.find((x) => x.nodes.includes(i))!, k = g.nodes.indexOf(i);
+  return { x: g.x + 18 + NW / 2 + (k % 2) * (NW + 17), y: g.y + 62 + NH / 2 + Math.floor(k / 2) * (NH + 10) };
+};
 
 // Timeline in seconds. Nothing below is placed by hand in the scenes: every scene reads these beats.
 const T_INTRO = 2.6, T_ROLES = 6.4, T_B1 = 7.6, STEP = 1.3;
@@ -52,7 +63,7 @@ export function ShortsDemo({ nodes, roles, clips, labels }: { nodes: DemoNode[];
 
   // Camera: full map, or pushed in on the node the narration is on.
   const focus = nodes.findIndex((_, i) => t >= nodeStart(i) && t < nodeStart(i) + STEP);
-  const camAt = (time: number) => { const i = nodes.findIndex((_, k) => time >= nodeStart(k) && time < nodeStart(k) + STEP); return i < 0 ? { x: W / 2, y: H / 2, s: 1 } : { x: lerp(pos(i).x, W / 2, 0.35), y: pos(i).y + 120, s: 1.75 }; };
+  const camAt = (time: number) => { const i = nodes.findIndex((_, k) => time >= nodeStart(k) && time < nodeStart(k) + STEP); return i < 0 ? { x: W / 2, y: H / 2, s: 1 } : { x: lerp(pos(i).x, W / 2, 0.25), y: pos(i).y + 150, s: 2.1 }; };
   const edges = [T_B1, ...nodes.map((_, i) => nodeStart(i)), T_OUT].filter((x) => x <= t);
   const since = edges[edges.length - 1] ?? 0;
   const a = camAt(since - 0.01), b = camAt(t), p = ease((t - since) / 0.55);
@@ -64,14 +75,9 @@ export function ShortsDemo({ nodes, roles, clips, labels }: { nodes: DemoNode[];
   const outro = t >= T_OUT;
   const caption = t < 1.4 ? "I built a full" : t < T_INTRO ? "social media team" : t < T_ROLES - 1 ? "for one person" : t < T_B1 ? "Zero employees" : slot === 1 ? "You approve first" : focus >= 0 ? nodes[focus].name : t < T_B3 ? "Every round gets better" : t < T_CTA ? "One person" : "Comment TEAM";
 
-  const edgePath = (i: number) => {
-    const from = pos(i), to = pos((i + 1) % 8);
-    return from.x === to.x ? `M${from.x} ${from.y + (to.y > from.y ? NH / 2 : -NH / 2)} L${to.x} ${to.y + (to.y > from.y ? -NH / 2 : NH / 2)}` : `M${from.x + (to.x > from.x ? NW / 2 : -NW / 2)} ${from.y} L${to.x + (to.x > from.x ? -NW / 2 : NW / 2)} ${to.y}`;
-  };
-  const pulse = (i: number, phase: number) => {
-    const from = pos(i), to = pos((i + 1) % 8);
-    return <circle key={`${i}-${phase}`} r={11} fill={C.brand} cx={lerp(from.x, to.x, phase)} cy={lerp(from.y, to.y, phase)} opacity={Math.sin(Math.PI * phase)} />;
-  };
+  // A pulse travels from the brain into the department the narration is on.
+  const pulse = (i: number, phase: number) => <circle key={`${i}-${phase}`} r={9} fill={C.brand} cx={lerp(BRAIN.x, pos(i).x, phase)} cy={lerp(BRAIN.y + 55, pos(i).y - NH / 2, phase)} opacity={Math.sin(Math.PI * phase)} />;
+  const dash = { stroke: "#b9b9cc", strokeWidth: 2.5, strokeDasharray: "7 8", fill: "none" } as const;
 
   return (
     <div>
@@ -80,40 +86,63 @@ export function ShortsDemo({ nodes, roles, clips, labels }: { nodes: DemoNode[];
           <rect width={W} height={H} fill={C.bg} />
           <g transform={`translate(${W / 2} ${H / 2}) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`}>
             {/* title plate */}
-            <text x={W / 2} y={210} textAnchor="middle" fontSize={118} fontWeight={800} fill={C.ink} letterSpacing={-3}>ONE-PERSON</text>
-            <text x={W / 2} y={330} textAnchor="middle" fontSize={92} fontWeight={800} fill={C.brand} letterSpacing={-2}>SOCIAL MEDIA TEAM</text>
-            {/* edges, brain links, pulses */}
-            {nodes.map((_, i) => <path key={i} d={edgePath(i)} stroke={C.brand} strokeOpacity={i === 7 ? 0.45 : 0.7} strokeWidth={5} strokeDasharray={i === 7 ? "14 12" : undefined} fill="none" />)}
-            {nodes.map((_, i) => <line key={i} x1={BRAIN.x} y1={BRAIN.y} x2={pos(i).x + (i < 4 ? NW / 2 : -NW / 2)} y2={pos(i).y} stroke={C.line} strokeWidth={3} strokeDasharray="6 10" />)}
-            {nodes.map((_, i) => {
-              // The edge into the focused node fires as the camera arrives; in the outro the whole loop runs.
-              if (outro) return pulse(i, (t * 0.9 + i * 0.13) % 1);
-              return focus === (i + 1) % 8 && t - nodeStart(focus) < 0.7 ? pulse(i, (t - nodeStart(focus)) / 0.7) : null;
-            })}
-            {/* brain */}
-            <g transform={`translate(${BRAIN.x} ${BRAIN.y}) scale(${outro ? 1 + 0.06 * Math.sin(t * 6) : 1})`}>
-              <rect x={-105} y={-105} width={210} height={210} rx={44} fill={C.ink} />
-              <Brain x={-46} y={-70} width={92} height={92} color="#fff" strokeWidth={1.6} />
-              <text y={62} textAnchor="middle" fontSize={30} fontWeight={700} fill="#fff">The Brain</text>
-            </g>
-            {/* departments */}
-            {nodes.map((n, i) => {
-              const { x, y } = pos(i), on = focus === i, Icon = blueprintIcons[n.icon];
+            <text x={W / 2} y={170} textAnchor="middle" fontSize={112} fontWeight={800} fill={C.ink} letterSpacing={-3}>ONE-PERSON</text>
+            <text x={W / 2} y={278} textAnchor="middle" fontSize={88} fontWeight={800} fill={C.brand} letterSpacing={-2}>SOCIAL MEDIA TEAM</text>
+            {/* inputs → brain → groups → handoff, joined by dashed connectors */}
+            {INPUTS.map((label, i) => {
+              const x = 60 + i * 325;
               return (
-                <g key={n.id} transform={`translate(${x} ${y}) scale(${on ? 1.06 : 1})`} opacity={focus >= 0 && !on ? 0.4 : 1}>
-                  <rect x={-NW / 2} y={-NH / 2} width={NW} height={NH} rx={28} fill={on ? C.soft : C.bg} stroke={on ? C.brand : C.line} strokeWidth={on ? 6 : 3} />
-                  <rect x={-NW / 2 + 22} y={-36} width={72} height={72} rx={20} fill={C.brand} />
-                  <Icon x={-NW / 2 + 38} y={-20} width={40} height={40} color="#fff" />
-                  <text x={-NW / 2 + 112} y={-30} fontSize={22} fontWeight={600} fill={C.muted}>{String(i + 1).padStart(2, "0")}</text>
-                  <foreignObject x={-NW / 2 + 112} y={-22} width={NW - 126} height={90}><div style={{ fontSize: 27, fontWeight: 700, lineHeight: 1.12, color: C.ink }}>{n.name}</div></foreignObject>
+                <g key={label}>
+                  <path d={`M${x + 155} 450 V490 H${BRAIN.x} V${BRAIN.y - 55}`} {...dash} />
+                  <rect x={x} y={340} width={310} height={110} rx={18} fill={C.bg} stroke={C.line} strokeWidth={2.5} />
+                  <text x={x + 22} y={382} fontSize={19} fontWeight={600} fill={C.muted} letterSpacing={1.5}>{`0${i + 1} · INPUT`}</text>
+                  <text x={x + 22} y={422} fontSize={30} fontWeight={700} fill={C.ink}>{label}</text>
                 </g>
               );
             })}
+            {GROUPS.map((g) => <path key={g.label} d={`M${BRAIN.x} ${BRAIN.y + 55} V670 H${g.x + GW / 2} V${g.y}`} {...dash} />)}
+            {GROUPS.slice(0, 2).map((g, i) => <path key={i} d={`M${g.x + GW / 2} ${g.y + GH} V${GROUPS[i + 2].y}`} {...dash} />)}
+            {GROUPS.slice(2).map((g) => <path key={g.label} d={`M${g.x + GW / 2} ${g.y + GH} V1362 H300 V1390`} {...dash} />)}
+            <path d={`M1020 ${GROUPS[3].y + 150} H1050 V310 H30 V${GROUPS[0].y + 150} H60`} stroke={C.brand} strokeOpacity={0.55} strokeWidth={3} strokeDasharray="12 10" fill="none" />
+            {nodes.map((_, i) => (outro ? pulse(i, (t * 0.9 + i * 0.13) % 1) : focus === i && t - nodeStart(i) < 0.7 ? pulse(i, (t - nodeStart(i)) / 0.7) : null))}
+            {/* brain */}
+            <g transform={`translate(${BRAIN.x} ${BRAIN.y}) scale(${outro ? 1 + 0.04 * Math.sin(t * 6) : 1})`}>
+              <rect x={-480} y={-55} width={960} height={110} rx={26} fill={C.ink} />
+              <Brain x={-250} y={-32} width={64} height={64} color="#fff" strokeWidth={1.7} />
+              <text x={-165} y={14} fontSize={42} fontWeight={700} fill="#fff">The Team Brain</text>
+            </g>
+            {/* group panels with the real departments inside */}
+            {GROUPS.map((g) => (
+              <g key={g.label} opacity={focus >= 0 && !g.nodes.includes(focus) ? 0.45 : 1}>
+                <rect x={g.x} y={g.y} width={GW} height={GH} rx={22} fill="#fafafd" stroke={C.line} strokeWidth={2.5} />
+                <circle cx={g.x + 32} cy={g.y + 33} r={8} fill={C.brand} />
+                <text x={g.x + 52} y={g.y + 42} fontSize={25} fontWeight={700} fill={C.ink}>{g.label}</text>
+              </g>
+            ))}
+            {nodes.map((n, i) => {
+              const { x, y } = pos(i), on = focus === i, Icon = blueprintIcons[n.icon];
+              return (
+                <g key={n.id} transform={`translate(${x} ${y}) scale(${on ? 1.07 : 1})`} opacity={focus >= 0 && !on ? 0.45 : 1}>
+                  <rect x={-NW / 2} y={-NH / 2} width={NW} height={NH} rx={16} fill={on ? C.soft : C.bg} stroke={on ? C.brand : C.line} strokeWidth={on ? 5 : 2.5} />
+                  <rect x={-NW / 2 + 12} y={-NH / 2 + 12} width={42} height={42} rx={12} fill={C.brand} />
+                  <Icon x={-NW / 2 + 21} y={-NH / 2 + 21} width={24} height={24} color="#fff" />
+                  <text x={NW / 2 - 14} y={-NH / 2 + 34} textAnchor="end" fontSize={17} fontWeight={600} fill={C.muted}>{String(i + 1).padStart(2, "0")}</text>
+                  <foreignObject x={-NW / 2 + 12} y={-NH / 2 + 58} width={NW - 22} height={52}><div style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.1, color: C.ink }}>{n.name}</div></foreignObject>
+                </g>
+              );
+            })}
+            {/* human handoff and a status terminal */}
+            <rect x={60} y={1390} width={480} height={150} rx={22} fill="#f1fbf4" stroke="#bfe5cc" strokeWidth={2.5} />
+            <text x={86} y={1438} fontSize={19} fontWeight={600} fill={C.muted} letterSpacing={1.5}>HUMAN HANDOFF</text>
+            <text x={86} y={1486} fontSize={34} fontWeight={800} fill={C.ink}>You approve</text>
+            <text x={86} y={1518} fontSize={21} fill={C.muted}>Nothing goes live before that</text>
+            <rect x={570} y={1390} width={450} height={150} rx={22} fill={C.ink} />
+            {["$ team status", "scripts      ready", "waiting on   you"].map((line, i) => <text key={line} x={596} y={1436 + i * 38} fontSize={24} fontFamily="ui-monospace, Menlo, monospace" fill={i ? "#b7f0c8" : "#fff"}>{line}</text>)}
             {/* pop-up card of the focused department */}
             {focus >= 0 && (() => {
               const n = nodes[focus], { y } = pos(focus), k = ease((t - nodeStart(focus) - 0.25) / 0.3);
               return (
-                <g transform={`translate(${lerp(pos(focus).x, W / 2, 0.35)} ${y + 215}) scale(${0.9 + 0.1 * k})`} opacity={k}>
+                <g transform={`translate(${lerp(pos(focus).x, W / 2, 0.25)} ${y + 200}) scale(${0.72 + 0.08 * k})`} opacity={k}>
                   <rect x={-260} y={-95} width={520} height={190} rx={26} fill={C.bg} stroke={C.line} strokeWidth={2} filter="drop-shadow(0 12px 24px rgba(18,18,43,0.18))" />
                   <foreignObject x={-236} y={-78} width={472} height={160}>
                     <div style={{ fontSize: 23, lineHeight: 1.3, color: C.ink }}>{n.summary}<div style={{ marginTop: 10, fontSize: 16, fontWeight: 700, letterSpacing: 1.5, color: C.brand, textTransform: "uppercase" }}>{labels.output}</div><div style={{ fontWeight: 600 }}>{n.output}</div></div>
@@ -142,8 +171,8 @@ export function ShortsDemo({ nodes, roles, clips, labels }: { nodes: DemoNode[];
           )}
           {t >= T_CTA && (
             <g opacity={ease((t - T_CTA) / 0.3)}>
-              <rect x={170} y={1500} width={740} height={150} rx={75} fill={C.brand} />
-              <text x={W / 2} y={1595} textAnchor="middle" fontSize={58} fontWeight={800} fill="#fff">Comment “TEAM”</text>
+              <rect x={170} y={1620} width={740} height={150} rx={75} fill={C.brand} />
+              <text x={W / 2} y={1715} textAnchor="middle" fontSize={58} fontWeight={800} fill="#fff">Comment “TEAM”</text>
             </g>
           )}
         </svg>
