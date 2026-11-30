@@ -1192,5 +1192,20 @@
       "Eres responsable del contenido que publicas.",
       "Puedes eliminar tu cuenta y tus datos en cualquier momento."
     ]
+  },
+  "social": {
+    "connect": "Conectar cuentas",
+    "manage": "Conectar o cambiar cuentas",
+    "connected": "Conectada",
+    "notConnected": "Sin conectar",
+    "needsReconnect": "Hay que reconectar",
+    "error": "No pudimos abrir la página de conexión. Inténtalo de nuevo.",
+    "limit": "No se pueden conectar más cuentas con el plan de publicación actual. Contacta con soporte.",
+    "refresh": "Actualizar",
+    "hint": "La página de conexión se abre en una pestaña nueva. Vuelve aquí cuando termines.",
+    "doneTitle": "Cuentas actualizadas",
+    "doneBody": "Puedes cerrar esta pestaña y volver a One-Person AI.",
+    "closeTab": "Cerrar esta pestaña",
+    "title": "Cuentas sociales"
   }
 }

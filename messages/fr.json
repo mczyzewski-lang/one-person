@@ -1192,5 +1192,20 @@
       "Vous êtes responsable du contenu que vous publiez.",
       "Vous pouvez supprimer votre compte et vos données à tout moment."
     ]
+  },
+  "social": {
+    "connect": "Connecter des comptes",
+    "manage": "Connecter ou modifier des comptes",
+    "connected": "Connecté",
+    "notConnected": "Non connecté",
+    "needsReconnect": "Reconnexion nécessaire",
+    "error": "Impossible d’ouvrir la page de connexion. Veuillez réessayer.",
+    "limit": "La formule de publication actuelle ne permet pas de connecter d’autres comptes. Contactez le support.",
+    "refresh": "Actualiser",
+    "hint": "La page de connexion s’ouvre dans un nouvel onglet. Revenez ici une fois terminé.",
+    "doneTitle": "Comptes mis à jour",
+    "doneBody": "Vous pouvez fermer cet onglet et revenir à One-Person AI.",
+    "closeTab": "Fermer cet onglet",
+    "title": "Comptes sociaux"
   }
 }

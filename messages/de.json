@@ -1192,5 +1192,20 @@
       "Du bist für die Inhalte verantwortlich, die du veröffentlichst.",
       "Du kannst dein Konto und deine Daten jederzeit löschen."
     ]
+  },
+  "social": {
+    "connect": "Konten verbinden",
+    "manage": "Konten verbinden oder ändern",
+    "connected": "Verbunden",
+    "notConnected": "Nicht verbunden",
+    "needsReconnect": "Neu verbinden nötig",
+    "error": "Die Verbindungsseite ließ sich nicht öffnen. Bitte versuch es noch einmal.",
+    "limit": "Mit dem aktuellen Publishing-Tarif lassen sich keine weiteren Konten verbinden. Bitte wende dich an den Support.",
+    "refresh": "Aktualisieren",
+    "hint": "Die Verbindungsseite öffnet sich in einem neuen Tab. Komm danach hierher zurück.",
+    "doneTitle": "Konten aktualisiert",
+    "doneBody": "Du kannst diesen Tab schließen und zu One-Person AI zurückkehren.",
+    "closeTab": "Tab schließen",
+    "title": "Social-Media-Konten"
   }
 }

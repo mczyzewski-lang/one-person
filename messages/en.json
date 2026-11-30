@@ -1192,5 +1192,20 @@
       "You are responsible for the content you publish.",
       "You can delete your account and data at any time."
     ]
+  },
+  "social": {
+    "connect": "Connect accounts",
+    "manage": "Connect or change accounts",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "needsReconnect": "Reconnect needed",
+    "error": "We could not open the connection page. Please try again.",
+    "limit": "No more accounts can be connected on the current publishing plan. Please contact support.",
+    "refresh": "Refresh",
+    "hint": "The connection page opens in a new tab. Come back here when you are done.",
+    "doneTitle": "Accounts updated",
+    "doneBody": "You can close this tab and return to One-Person AI.",
+    "closeTab": "Close this tab",
+    "title": "Social accounts"
   }
 }

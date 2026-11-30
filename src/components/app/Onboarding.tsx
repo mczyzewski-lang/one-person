@@ -11,6 +11,7 @@ import { Logo } from "@/components/brand/Logo";
 import { useWorkspace, flushWorkspace, applyServerLedger, uid, estSeconds, type BrandKit, type BusinessProfile, type ContentItem } from "@/lib/store/workspace";
 import { loadSamples, samplesToItems } from "@/lib/store/samples";
 import { track } from "@/lib/analytics/events";
+import { SocialConnect } from "./SocialConnect";
 
 const TOTAL = 5;
 const fonts: Record<BrandKit["font"], string> = { sans: "var(--font-sans)", serif: "Georgia, 'Times New Roman', serif", mono: "var(--font-mono)" };
@@ -80,6 +81,7 @@ export function Onboarding() {
   const [profile, setProfile] = useState<BusinessProfile | null>(null);
   const [brand, setBrand] = useState<BrandKit>({ primary: "#5b2ee5", accent: "#f59e6b", font: "sans", captionStyle: "bold" });
   const [items, setItems] = useState<ContentItem[]>([]);
+  const [connected, setConnected] = useState(0);
   const [stage, setStage] = useState<"fetch" | "organize" | "confirm">("confirm");
   const [site, setSite] = useState<SiteInfo | null>(null);
   const [siteFailed, setSiteFailed] = useState(false);
@@ -260,14 +262,8 @@ export function Onboarding() {
         <div className="animate-rise">
           <h1 className="text-3xl font-semibold sm:text-4xl">{t("onboarding.s3Title")}</h1>
           <p className="mt-2 text-lg text-muted">{t("onboarding.s3Sub")}</p>
-          <div className="mt-6 rounded-card border border-dashed border-line-strong bg-subtle p-5">
-            <p className="font-semibold">{t("onboarding.s3Unavailable")}</p>
-            <p className="mt-1.5 text-[15px] text-muted">{t("onboarding.s3UnavailableBody")}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {["YouTube", "Instagram", "TikTok", "Facebook", "LinkedIn"].map((p) => <li key={p}><Badge>{p}</Badge></li>)}
-            </ul>
-          </div>
-          <Button size="lg" className="mt-8 w-full" onClick={next}>{t("common.skip")}</Button>
+          <div className="mt-6"><SocialConnect onChange={setConnected} /></div>
+          <Button size="lg" variant={connected ? "primary" : "secondary"} className="mt-8 w-full" onClick={next}>{connected ? t("common.continue") : t("common.skip")}</Button>
         </div>
       )}
 

@@ -12,6 +12,7 @@ import { useWorkspace, estSeconds, wordCount, uid, deleteAccount, logout, type C
 import { clearTakes, deleteTake, downloadBlob, extensionFor, loadTake } from "@/lib/store/media";
 import { balance } from "@/lib/credits/ledger";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SocialConnect } from "./SocialConnect";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 const recordHref = (ids: string[]) => `/app/record?ids=${ids.join(",")}`;
@@ -263,6 +264,7 @@ export function SettingsScreen() {
   const tm = useTranslations("markets");
   const to = useTranslations("onboarding");
   const ta = useTranslations("admin");
+  const tsoc = useTranslations("social");
   const locale = useLocale();
   const router = useRouter();
   const { ws, user, update } = useWorkspace();
@@ -313,6 +315,11 @@ export function SettingsScreen() {
               </Field>
             </div>
           )}
+        </Card>
+
+        <Card className="p-5">
+          <h2 className="mb-3 text-lg font-semibold">{tsoc("title")}</h2>
+          <SocialConnect />
         </Card>
 
         <Card className="p-5">

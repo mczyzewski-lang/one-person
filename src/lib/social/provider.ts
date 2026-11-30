@@ -58,8 +58,8 @@ export interface SocialComment {
 
 export interface SocialProvider {
   readonly name: string;
-  ensureProfile(workspaceId: string): Promise<void>;
-  createConnectLink(workspaceId: string, opts: { redirectUrl: string; platforms: SocialPlatform[]; language: string }): Promise<ConnectLink>;
+  ensureProfile(workspaceId: string, displayName?: string): Promise<void>;
+  createConnectLink(workspaceId: string, opts: { redirectUrl: string; platforms: SocialPlatform[]; language: string; displayName?: string; logoUrl?: string; title?: string; buttonText?: string }): Promise<ConnectLink>;
   listAccounts(workspaceId: string): Promise<ConnectedAccount[]>;
   publishVideo(req: PublishRequest): Promise<PublishResult>;
   getStatus(ref: { requestId?: string; jobId?: string }): Promise<PublishResult>;

@@ -60,6 +60,14 @@ Last updated: 2026-11-30 (first iteration). This file states what is real, what 
   Verified in the browser: save, mask, remove, non-admin gets 403, no plaintext in the database files.
 - The admin panel shows a red warning when `DATABASE_URL` is missing (data on a temporary disk).
 
+- **Connecting social accounts (Upload-Post).** `POST /api/social/connect-link` creates the user's
+  profile and returns the hosted connect page (opened in a new tab, in the interface language, with our
+  logo); `GET /api/social/accounts` lists YouTube, Instagram, TikTok, Facebook and LinkedIn with
+  connected / reconnect-needed status. Used in onboarding step 3 and in Settings. Request and response
+  shapes were checked against the Upload-Post documentation (`access_url`, `profile.social_accounts`).
+  Verified in the browser with mocked provider responses; **not yet exercised with a live key from the
+  build environment**. Publishing, scheduling and comments are still not built.
+
 **Still missing in this area:** email verification and password reset (no email provider), recordings are
 still stored on the device (IndexedDB) — video files need object storage; account deletion does not yet
 remove provider-side data; rate limits are per server instance; the richer `supabase/migrations` schema

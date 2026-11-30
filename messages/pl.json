@@ -1192,5 +1192,20 @@
       "Odpowiadasz za treści, które publikujesz.",
       "Możesz w każdej chwili usunąć swoje konto i dane."
     ]
+  },
+  "social": {
+    "connect": "Połącz konta",
+    "manage": "Połącz lub zmień konta",
+    "connected": "Połączone",
+    "notConnected": "Niepołączone",
+    "needsReconnect": "Wymaga ponownego połączenia",
+    "error": "Nie udało się otworzyć strony łączenia kont. Spróbuj ponownie.",
+    "limit": "W obecnym planie publikacji nie można połączyć kolejnych kont. Skontaktuj się z pomocą.",
+    "refresh": "Odśwież",
+    "hint": "Strona łączenia kont otworzy się w nowej karcie. Wróć tutaj, gdy skończysz.",
+    "doneTitle": "Konta zaktualizowane",
+    "doneBody": "Możesz zamknąć tę kartę i wrócić do One-Person AI.",
+    "closeTab": "Zamknij tę kartę",
+    "title": "Konta społecznościowe"
   }
 }
