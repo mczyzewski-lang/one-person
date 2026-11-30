@@ -8,7 +8,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-colors duration-150 " +
   "disabled:opacity-50 disabled:pointer-events-none text-center select-none";
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-on-brand hover:bg-brand-strong active:bg-brand-strong shadow-sm",
+  primary: "btn-grad",
   secondary: "bg-surface text-ink border border-line-strong hover:bg-subtle",
   ghost: "text-ink hover:bg-subtle",
   danger: "bg-danger-soft text-danger hover:opacity-90",

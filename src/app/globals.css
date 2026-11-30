@@ -159,6 +159,17 @@ p { text-wrap: pretty; }
 }
 
 .bg-grad-brand { background-image: var(--grad-brand); }
+/* Primary call to action: the logo gradient (deep violet into light violet), with a soft glow. */
+.btn-grad {
+  background-image: linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%);
+  background-size: 160% 100%;
+  background-position: 0% 50%;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 24px -8px rgb(101 64 238 / 0.7);
+  transition: background-position 0.35s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.btn-grad:hover { background-position: 100% 50%; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), 0 10px 30px -8px rgb(124 92 255 / 0.85); }
+.btn-grad:active { transform: translateY(1px); }
 
 /* Subtle dotted "blueprint paper" used behind diagrams only. */
 .bg-blueprint-grid {

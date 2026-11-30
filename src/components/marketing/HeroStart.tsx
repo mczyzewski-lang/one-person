@@ -58,7 +58,7 @@ export function HeroStart({ label, placeholder, cta, noSite, previewNote, id = "
           <input id={`${id}-site`} type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" autoComplete="url" spellCheck={false} value={site} onChange={(e) => setSite(e.target.value)} placeholder={placeholder}
             className="block min-h-13 w-full rounded-control bg-transparent pl-11 pr-3 text-lg text-[#12122b] placeholder:text-[#6b6b80] focus:outline-none" />
         </div>
-        <button type="submit" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-control bg-brand px-5 text-[17px] font-semibold text-on-brand hover:bg-brand-strong">
+        <button type="submit" className="inline-flex min-h-13 items-center justify-center gap-2 btn-grad rounded-control px-5 text-[17px] font-semibold">
           {cta}<ArrowRight size={19} aria-hidden="true" />
         </button>
       </div>
