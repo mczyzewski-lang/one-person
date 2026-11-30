@@ -53,7 +53,22 @@ async function create(): Promise<Db> {
   let db: Db;
   if (url) {
     const { Pool } = await import("pg");
-    const pool = new Pool({ connectionString: url, max: 5, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
+    // TLS: on by default for remote hosts; off for local and private-network hosts
+    // (e.g. Railway's *.railway.internal). DATABASE_SSL=0/1 or ?sslmode= in the URL override it.
+    const host = (() => { try { return new URL(url).hostname; } catch { return ""; } })();
+    const explicit = process.env.DATABASE_SSL ?? (/sslmode=disable/.test(url) ? "0" : /sslmode=(require|verify)/.test(url) ? "1" : undefined);
+    const wantSsl = explicit !== undefined ? explicit === "1" : !/^(localhost|127\.0\.0\.1)$|\.internal$/.test(host);
+    const make = (ssl: boolean) => new Pool({ connectionString: url, max: 5, ssl: ssl ? { rejectUnauthorized: false } : undefined });
+    let pool = make(wantSsl);
+    try {
+      await pool.query("select 1");
+    } catch (e) {
+      // Wrong guess about TLS is the most common first-connection failure: try the other mode once.
+      if (explicit !== undefined || !/SSL|ssl|TLS|ECONNRESET|self.signed/.test(String((e as Error).message))) throw e;
+      await pool.end().catch(() => {});
+      pool = make(!wantSsl);
+      await pool.query("select 1");
+    }
     db = {
       async query(sql, params) { return (await pool.query(sql, params as unknown[])).rows; },
       async tx(fn) {
@@ -69,6 +84,9 @@ async function create(): Promise<Db> {
     };
   } else {
     if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) throw new DatabaseNotConfigured("DATABASE_URL is required on serverless hosting");
+    if (process.env.NODE_ENV === "production") {
+      console.warn("[one-person] DATABASE_URL is not set: accounts are stored on this machine's disk and will be LOST on redeploy or restart unless that disk is a persistent volume. Set DATABASE_URL (PostgreSQL), ADMIN_EMAIL and ADMIN_PASSWORD.");
+    }
     const dir = path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.LOCAL_DB_DIR ?? ".data/pglite");
     fs.mkdirSync(dir, { recursive: true });
     const { PGlite } = await import("@electric-sql/pglite");
