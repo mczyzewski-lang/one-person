@@ -13,7 +13,7 @@ export async function SiteHeader() {
       </a>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-1 px-4 sm:gap-2 sm:px-6">
         <Link href="/" className="mr-auto flex min-h-11 items-center" aria-label="OnePerson AI">
-          <Logo size={26} />
+          <Logo size={24} />
         </Link>
         <nav aria-label={t("nav.menu")} className="hidden items-center gap-1 md:flex">
           {[
@@ -30,7 +30,7 @@ export async function SiteHeader() {
         <Link href="/login" className="hidden rounded-control px-3 py-2 text-[15px] font-medium text-muted hover:text-ink sm:block">
           {t("nav.login")}
         </Link>
-        <ButtonLink href="/signup" className="!min-h-10 min-w-0 max-w-[9.5rem] !px-2.5 text-[13px] leading-tight sm:max-w-none sm:whitespace-nowrap sm:!px-3.5 sm:text-sm">{t("common.startTrial")}</ButtonLink>
+        <ButtonLink href="/signup" className="!min-h-10 min-w-0 max-w-[10.75rem] !px-2.5 text-[13px] leading-tight sm:max-w-none sm:whitespace-nowrap sm:!px-3.5 sm:text-sm">{t("common.startTrial")}</ButtonLink>
       </div>
     </header>
   );
