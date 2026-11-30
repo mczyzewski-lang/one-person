@@ -233,7 +233,8 @@
     "offerRisk": "Sans carte. Sans prélèvement automatique. Si vous ne faites rien, il ne se passe rien.",
     "midCta": "Créer mon équipe d’une seule personne",
     "prompterFrontCaption": "Ce que vous voyez sur votre téléphone",
-    "prompterSideCaption": "Vu de côté"
+    "prompterSideCaption": "Vu de côté",
+    "heroPreviewNote": "C’est à partir de ce site que nous créerons votre équipe."
   },
   "faq": {
     "q1": "Faut-il savoir faire du montage vidéo ?",

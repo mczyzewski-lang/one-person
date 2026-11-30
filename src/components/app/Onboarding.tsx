@@ -266,7 +266,7 @@ export function Onboarding() {
               <Field label={t("onboarding.websiteLabel")} htmlFor="biz-web" error={errors.website}>
                 <div className="relative">
                   <Globe size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-                  <input id="biz-web" type="url" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder={t("onboarding.websitePlaceholder")} value={biz.website} onChange={(e) => setBiz({ ...biz, website: e.target.value })} className={`${inputClass} !min-h-14 pl-12 text-lg`} />
+                  <input id="biz-web" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder={t("onboarding.websitePlaceholder")} value={biz.website} onChange={(e) => setBiz({ ...biz, website: e.target.value })} className={`${inputClass} !min-h-14 pl-12 text-lg`} />
                 </div>
               </Field>
             ) : (

@@ -233,7 +233,8 @@
     "offerRisk": "Sin tarjeta. Sin cobros automáticos. Si no haces nada, no pasa nada.",
     "midCta": "Crear mi equipo de una sola persona",
     "prompterFrontCaption": "Lo que ves en tu móvil",
-    "prompterSideCaption": "Así se ve desde fuera"
+    "prompterSideCaption": "Así se ve desde fuera",
+    "heroPreviewNote": "A partir de este sitio crearemos tu equipo."
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",

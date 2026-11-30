@@ -31,7 +31,7 @@ export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h
           <h1 className="text-[36px] font-semibold leading-[1.03] sm:text-6xl lg:text-[58px]">{h1}</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>
           <div className="mt-6">
-            <HeroStart label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} />
+            <HeroStart label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} previewNote={t("smt.heroPreviewNote")} />
           </div>
           <ul className="mt-3 space-y-1.5 text-[15px]">
             {[t("smt.heroBullet1"), t("smt.heroBullet2"), t("smt.heroBullet3", v)].map((b) => (
@@ -261,7 +261,7 @@ export async function TrialSection() {
           ))}
         </ul>
         <div className="mt-6 flex justify-center">
-          <HeroStart id="offer" label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} />
+          <HeroStart id="offer" label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} previewNote={t("smt.heroPreviewNote")} />
         </div>
         <p className="mt-2 text-center text-[15px] font-medium">{t("smt.offerRisk")}</p>
         <p className="mt-2 text-center text-sm text-muted">{t("smt.trialFinePrint")}</p>

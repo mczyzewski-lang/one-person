@@ -233,7 +233,8 @@
     "offerRisk": "No card. No automatic charges. If you do nothing, nothing happens.",
     "midCta": "Build my one-person team",
     "prompterFrontCaption": "What you see on your phone",
-    "prompterSideCaption": "What it looks like from the side"
+    "prompterSideCaption": "What it looks like from the side",
+    "heroPreviewNote": "This is the site we will build your team from."
   },
   "faq": {
     "q1": "Do I need video editing experience?",
