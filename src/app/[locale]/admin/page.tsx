@@ -73,6 +73,7 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Logo />
         <div className="flex flex-wrap items-center gap-2">
+          <Link href="/admin/shorts" className={buttonClass("secondary")}>{t("shorts.link")}</Link>
           <Link href="/app" className={buttonClass("secondary")}>{t("openApp")}</Link>
           <LogoutButton label={ts("logout")} />
         </div>

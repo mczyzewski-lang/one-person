@@ -57,7 +57,10 @@
     "blueprint": "Schemat",
     "pricing": "Cennik",
     "login": "Zaloguj się",
-    "menu": "Menu"
+    "menu": "Menu",
+    "how": "Jak to działa",
+    "who": "Dla kogo",
+    "faq": "Pytania"
   },
   "footer": {
     "tagline": "Wielkie możliwości w prostej formie.",
@@ -1420,7 +1423,24 @@
     "keyVoiceUse": "Głos AI zadający pytania w filmach Pytanie + odpowiedź.",
     "dbWarningTitle": "Baza danych nie jest trwała.",
     "dbWarning": "Zmienna DATABASE_URL nie jest ustawiona, więc konta i zapisane klucze leżą na tymczasowym dysku serwera i znikną przy następnym wdrożeniu. W Railway otwórz usługę aplikacji → Variables i dodaj DATABASE_URL o wartości $'{{'Postgres.DATABASE_URL'}}'.",
-    "keyUploadPostUse": "Publikacja w mediach społecznościowych, harmonogram, komentarze."
+    "keyUploadPostUse": "Publikacja w mediach społecznościowych, harmonogram, komentarze.",
+    "shorts": {
+      "link": "Shorts Studio (demo)",
+      "back": "Wróć do panelu admina",
+      "intro": "Pionowe filmy w formacie „mapa systemu”: plansza, animowana mapa zespołu, kamera, napisy i przebitki.",
+      "status": "To jest demo odtwarzane w przeglądarce. Nie ma jeszcze generowania skryptu, lektora, renderu do pliku ani publikacji. Plan kolejnych etapów: docs/shorts-studio/PLAN.md.",
+      "demoH": "Demo filmu",
+      "demoNote": "Mapa jest rysowana z prawdziwego schematu produktu (osiem działów i mózg). Teksty na filmie są po angielsku i są robocze. Przebitki pochodzą z biblioteki obok.",
+      "brollH": "Biblioteka b-rolli",
+      "brollNote": "Trzy przykładowe klipy wygenerowane w ElevenLabs, bez mowy, żeby pasowały do każdej wersji językowej. Docelowo trafią tu twoje nagrania.",
+      "framing": "Kadr",
+      "gaze": "Wzrok",
+      "energy": "Energia",
+      "noSpeech": "Bez mowy",
+      "aiSample": "Przykład AI",
+      "play": "Odtwórz",
+      "pause": "Pauza"
+    }
   },
   "legal": {
     "draftNotice": "Wersja robocza. Ten tekst jest tymczasową strukturą i nie został sprawdzony przez prawnika. Trzeba go zastąpić przed publicznym uruchomieniem.",

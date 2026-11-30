@@ -207,7 +207,7 @@ export async function PrompterSection() {
 export async function WhoFor({ exclude }: { exclude?: string }) {
   const t = await getTranslations();
   return (
-    <Section className="bg-subtle">
+    <Section id="who" className="scroll-mt-16 bg-subtle">
       <SectionHeading title={t("smt.whoH2")} sub={t("smt.whoSub")} />
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {industries.filter((i) => i.slug !== exclude).map((i) => (
@@ -284,7 +284,7 @@ export async function Faq() {
     mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
   return (
-    <Section>
+    <Section id="faq" className="scroll-mt-16">
       <SectionHeading title={t("smt.faqH2")} />
       <div className="max-w-3xl divide-y divide-line border-y border-line">
         {items.map((i) => (

@@ -17,9 +17,10 @@ export async function SiteHeader() {
         </Link>
         <nav aria-label={t("nav.menu")} className="hidden items-center gap-1 md:flex">
           {[
-            ["/social-media-team", t("nav.product")],
-            ["/social-media-team/blueprint", t("nav.blueprint")],
+            ["/social-media-team#how", t("nav.how")],
+            ["/social-media-team#who", t("nav.who")],
             ["/pricing", t("nav.pricing")],
+            ["/social-media-team#faq", t("nav.faq")],
           ].map(([href, label]) => (
             <Link key={href} href={href} className="rounded-control px-3 py-2 text-[15px] font-medium text-muted hover:text-ink">
               {label}

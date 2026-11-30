@@ -57,7 +57,10 @@
     "blueprint": "Plano",
     "pricing": "Precios",
     "login": "Iniciar sesión",
-    "menu": "Menú"
+    "menu": "Menú",
+    "how": "Cómo funciona",
+    "who": "Para quién",
+    "faq": "Preguntas"
   },
   "footer": {
     "tagline": "Grandes capacidades, con total sencillez.",
@@ -1420,7 +1423,24 @@
     "keyVoiceUse": "Voz del entrevistador de IA en los videos de Pregunta + Respuesta.",
     "dbWarningTitle": "La base de datos no es permanente.",
     "dbWarning": "DATABASE_URL no está definida, así que las cuentas y las claves guardadas están en el disco temporal del servidor y se perderán en el próximo despliegue. En Railway abre el servicio de tu aplicación → Variables y añade DATABASE_URL con el valor $'{{'Postgres.DATABASE_URL'}}'.",
-    "keyUploadPostUse": "Publicación en redes sociales, programación y comentarios."
+    "keyUploadPostUse": "Publicación en redes sociales, programación y comentarios.",
+    "shorts": {
+      "link": "Shorts Studio (demo)",
+      "back": "Volver al panel de admin",
+      "intro": "Vídeos verticales en formato «mapa del sistema»: portada, mapa animado del equipo, movimientos de cámara, subtítulos e insertos de b-roll.",
+      "status": "Esto es una demo que se reproduce en el navegador. Todavía no hay generación de guion, locución, renderizado a archivo ni publicación. Plan de las siguientes etapas: docs/shorts-studio/PLAN.md.",
+      "demoH": "Demo del vídeo",
+      "demoNote": "El mapa se dibuja a partir del esquema real del producto (ocho departamentos y el cerebro). Los textos del vídeo están en inglés y son un borrador. Los insertos vienen de la biblioteca de al lado.",
+      "brollH": "Biblioteca de b-roll",
+      "brollNote": "Tres clips de ejemplo generados en ElevenLabs, sin habla, para que encajen en cualquier versión de idioma. Aquí irán tus propias grabaciones.",
+      "framing": "Encuadre",
+      "gaze": "Mirada",
+      "energy": "Energía",
+      "noSpeech": "Sin habla",
+      "aiSample": "Ejemplo de IA",
+      "play": "Reproducir",
+      "pause": "Pausa"
+    }
   },
   "legal": {
     "draftNotice": "Borrador. Este texto es una estructura provisional y no ha sido revisado por un abogado. Debe sustituirse antes del lanzamiento público.",

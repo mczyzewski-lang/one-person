@@ -57,7 +57,10 @@
     "blueprint": "Blueprint",
     "pricing": "Preise",
     "login": "Anmelden",
-    "menu": "Menü"
+    "menu": "Menü",
+    "how": "So funktioniert es",
+    "who": "Für wen",
+    "faq": "Fragen"
   },
   "footer": {
     "tagline": "Starke Möglichkeiten, ganz einfach gemacht.",
@@ -1420,7 +1423,24 @@
     "keyVoiceUse": "Stimme des KI-Interviewers in Frage-Antwort-Videos.",
     "dbWarningTitle": "Die Datenbank ist nicht dauerhaft.",
     "dbWarning": "DATABASE_URL ist nicht gesetzt. Konten und gespeicherte Schlüssel liegen deshalb auf dem temporären Datenträger des Servers und gehen beim nächsten Deployment verloren. Öffne in Railway deinen App-Service → Variables und füge DATABASE_URL mit dem Wert $'{{'Postgres.DATABASE_URL'}}' hinzu.",
-    "keyUploadPostUse": "Veröffentlichen auf Social-Media-Plattformen, Planung, Kommentare."
+    "keyUploadPostUse": "Veröffentlichen auf Social-Media-Plattformen, Planung, Kommentare.",
+    "shorts": {
+      "link": "Shorts Studio (Demo)",
+      "back": "Zurück zum Admin",
+      "intro": "Vertikale Filme im Format „Systemkarte“: Titeltafel, animierte Team-Karte, Kamerafahrten, Untertitel und B-Roll-Einschübe.",
+      "status": "Dies ist eine Demo, die im Browser abgespielt wird. Skripterstellung, Sprecher, Datei-Rendering und Veröffentlichung gibt es noch nicht. Plan für die nächsten Etappen: docs/shorts-studio/PLAN.md.",
+      "demoH": "Film-Demo",
+      "demoNote": "Die Karte wird aus dem echten Produkt-Blueprint gezeichnet (acht Abteilungen und das Gehirn). Die Texte im Film sind englisch und ein Arbeitsstand. Die Einschübe stammen aus der Bibliothek daneben.",
+      "brollH": "B-Roll-Bibliothek",
+      "brollNote": "Drei Beispielclips, in ElevenLabs erzeugt, ohne Sprache, damit sie zu jeder Sprachversion passen. Hier landen später deine eigenen Aufnahmen.",
+      "framing": "Bildausschnitt",
+      "gaze": "Blick",
+      "energy": "Energie",
+      "noSpeech": "Ohne Sprache",
+      "aiSample": "KI-Beispiel",
+      "play": "Abspielen",
+      "pause": "Pause"
+    }
   },
   "legal": {
     "draftNotice": "Entwurf. Dieser Text ist ein Platzhalter und wurde nicht anwaltlich geprüft. Er muss vor dem öffentlichen Start ersetzt werden.",

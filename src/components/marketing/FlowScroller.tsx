@@ -7,6 +7,7 @@ import { blueprintIcons } from "@/components/blueprint/icons";
 export interface FlowStep { id: string; icon: BlueprintIcon; name: string; summary: string; output: string }
 
 const TOP = 72; // below the sticky site header
+const LEAD = 180; // scroll that passes with the first column resting in place, before the row starts moving
 const HOLD = 260; // extra scroll at the end, so the loop panel is seen before the page moves on
 
 /**
@@ -35,7 +36,7 @@ export function FlowScroller({ title, sub, steps, outputLabel, brain, loopBack, 
     let raf = 0;
     const update = () => {
       raf = 0;
-      const progress = travel > 0 ? Math.min(1, Math.max(0, (top - o.getBoundingClientRect().top) / travel)) : 0;
+      const progress = travel > 0 ? Math.min(1, Math.max(0, (top - o.getBoundingClientRect().top - LEAD) / travel)) : 0;
       t.style.transform = `translate3d(${-progress * travel}px,0,0)`;
       if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
       // The highlighted column is the one under a marker that travels from the first card to the last.
@@ -49,13 +50,15 @@ export function FlowScroller({ title, sub, steps, outputLabel, brain, loopBack, 
       setActive(best);
     };
     const measure = () => {
+      // The swipeable fallback may have snapped the row; the pinned row always starts from its left padding.
+      t.parentElement!.scrollLeft = 0;
       travel = Math.max(0, t.scrollWidth - t.parentElement!.clientWidth);
       // Pin only when the pinned block fits under the header; otherwise keep the swipeable row.
       const fits = p.offsetHeight <= window.innerHeight - TOP;
       // Wide screens have no sticky bottom bar, so the pinned block sits in the middle of the viewport.
       top = window.innerWidth >= 1024 ? Math.max(TOP, (window.innerHeight - p.offsetHeight) / 2) : TOP;
       p.style.top = `${top}px`;
-      setHeight(fits && travel > 0 ? p.offsetHeight + travel + HOLD : null);
+      setHeight(fits && travel > 0 ? p.offsetHeight + LEAD + travel + HOLD : null);
       if (!fits) { travel = 0; t.style.transform = ""; }
       update();
     };
@@ -78,7 +81,7 @@ export function FlowScroller({ title, sub, steps, outputLabel, brain, loopBack, 
             <span ref={bar} className="block h-full origin-left scale-x-0 rounded-full bg-brand" />
           </div>
         </div>
-        <div className={`mt-4 ${pinned ? "overflow-hidden" : "snap-x snap-mandatory overflow-x-auto"}`} style={{ scrollbarWidth: "none" }}>
+        <div className={`mt-4 ${pinned ? "overflow-hidden" : "overflow-x-auto"}`} style={{ scrollbarWidth: "none" }}>
           <ol ref={track} className={`flex w-max items-stretch gap-3 will-change-transform ${edge}`}>
             {steps.map((s, i) => {
               const Icon = blueprintIcons[s.icon];
