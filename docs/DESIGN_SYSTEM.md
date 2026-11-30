@@ -4,7 +4,7 @@ Source of truth in code: `src/app/globals.css` (tokens), `src/components/ui/*`, 
 
 ## Logo
 Geometric monogram: digit **1** (left), round **head** (top right), **quarter-circle body** (bottom right).
-Drawn as three SVG shapes on a 100×100 grid in `LogoMark`; `mono` variant uses `currentColor`.
+Traced from the supplied logotype as three SVG shapes on a 320×266 grid in `LogoMark` (the body is wider than the head; equal gaps); `mono` variant uses `currentColor`.
 Do not replace it with a generic person icon. Wordmark: "OnePerson" in ink, "AI" in muted.
 
 ## Color tokens (semantic; light / dark)
