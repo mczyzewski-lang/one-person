@@ -109,6 +109,8 @@
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-flow: flow 1.2s linear infinite;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-halo: halo 2.6s ease-out infinite;
+  --animate-loop-step: loop-step 4.4s linear infinite;
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(8px); }
@@ -116,6 +118,14 @@
   }
   @keyframes flow {
     to { stroke-dashoffset: -24; }
+  }
+  @keyframes halo {
+    0% { box-shadow: 0 0 0 0 rgb(124 92 255 / 0.6), 0 10px 34px rgb(101 64 238 / 0.28); }
+    70%, 100% { box-shadow: 0 0 0 16px rgb(124 92 255 / 0), 0 10px 34px rgb(101 64 238 / 0.28); }
+  }
+  @keyframes loop-step {
+    0%, 12% { background-color: rgb(255 255 255 / 0.95); color: #4a22c8; }
+    20%, 100% { background-color: rgb(255 255 255 / 0.15); color: #fff; }
   }
   @keyframes pulse-soft {
     0%, 100% { opacity: 1; }

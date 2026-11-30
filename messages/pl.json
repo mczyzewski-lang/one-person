@@ -240,7 +240,10 @@
     "midCta": "Zbuduj mój jednoosobowy zespół",
     "prompterFrontCaption": "To widzisz w telefonie",
     "prompterSideCaption": "Tak to wygląda z boku",
-    "heroPreviewNote": "Na podstawie tej strony zbudujemy twój zespół."
+    "heroPreviewNote": "Na podstawie tej strony zbudujemy twój zespół.",
+    "flowH2": "Jak pracuje twój zespół",
+    "flowSub": "Osiem działów, jedna pętla. Przewijaj i przejdź drogę filmu od pomysłu do wyników.",
+    "flowLoop": "Potem rusza kolejna runda, mądrzejsza od poprzedniej."
   },
   "faq": {
     "q1": "Czy muszę umieć montować wideo?",

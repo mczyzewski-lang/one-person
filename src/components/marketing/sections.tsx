@@ -12,6 +12,8 @@ import { BlueprintMini } from "@/components/blueprint/BlueprintMini";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge, Section, SectionHeading } from "@/components/ui/primitives";
 import { HeroStart } from "./HeroStart";
+import { FlowScroller } from "./FlowScroller";
+import { RolesStrike } from "./RolesStrike";
 import { PrompterDemo } from "./PrompterDemo";
 import { VideoExplainer } from "./VideoExplainer";
 
@@ -56,17 +58,22 @@ export async function RolesSection() {
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="text-[32px] font-semibold leading-[1.08] sm:text-5xl">{t("rolesH2")}</h2>
         <p className="mx-auto mt-3 max-w-xl text-lg text-muted">{t("rolesSub")}</p>
-        <ul className="mt-7 flex flex-wrap justify-center gap-2">
-          {roles.map((r) => (
-            <li key={r} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-[15px] text-muted line-through decoration-danger decoration-2">{r}</li>
-          ))}
-        </ul>
-        <div className="mx-auto mt-6 flex w-fit items-center gap-3 rounded-full bg-grad-brand py-2 pl-2 pr-5 text-white">
-          <span className="grid size-11 place-items-center rounded-full bg-white/20 text-sm font-bold">{t("rolesYou")}</span>
-          <span className="text-[17px] font-semibold">{t("rolesCounter")}</span>
-        </div>
+        <RolesStrike roles={roles} you={t("rolesYou")} counter={t("rolesCounter")} />
       </div>
     </Section>
+  );
+}
+
+/** High on the page: the whole system as a scroll-driven walk through the eight departments. */
+export async function FlowSection({ blueprint }: { blueprint: ResolvedBlueprint }) {
+  const t = await getTranslations();
+  return (
+    <FlowScroller
+      title={t("smt.flowH2")} sub={t("smt.flowSub")} outputLabel={blueprint.labels.output}
+      steps={blueprint.nodes.map((n) => ({ id: n.id, icon: n.icon, name: n.name, summary: n.summary, output: n.output }))}
+      brain={{ title: t("smt.stage4"), effect: t("smt.stage4Effect"), body: t("smt.stage4Body") }}
+      loopBack={blueprint.loopBackLabel} loopNote={t("smt.flowLoop")}
+    />
   );
 }
 

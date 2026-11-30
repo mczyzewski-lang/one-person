@@ -35,16 +35,16 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
   const video = "absolute inset-0 size-full object-cover";
   return (
     <figure className="mx-auto w-full max-w-[560px]">
-      <div className="grid grid-cols-[1fr_1.25fr] items-center gap-3 sm:gap-5">
+      <div className="grid grid-cols-[1.2fr_1fr] items-center sm:grid-cols-[1fr_1.25fr] gap-3 sm:gap-5">
         {/* What the user sees: the script sits right under the camera */}
         <div>
           <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2.2rem] border-[6px] border-[#1b1b2a] bg-[#0d0d16] shadow-card">
             <video className={video} src="/media/prompter-front.mp4" poster="/media/prompter-front.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
             <div className="absolute left-1/2 top-2.5 size-3 -translate-x-1/2 rounded-full bg-black ring-2 ring-white/10" />
-            <div className="absolute inset-x-2 top-6 rounded-xl bg-black/55 px-2.5 py-2 backdrop-blur-sm">
-              <div ref={box} className="h-[38px] overflow-hidden text-[13px] font-semibold leading-[1.45] sm:h-[50px] sm:text-[17px]">
+            <div className="absolute inset-x-1.5 top-6 rounded-xl bg-black/80 px-2.5 py-2 shadow-lg ring-1 ring-white/15 backdrop-blur-sm">
+              <div ref={box} className="relative h-[63px] overflow-hidden text-[15px] font-semibold leading-[21px] sm:h-[75px] sm:text-[18px] sm:leading-[25px]">
                 {words.map((w, i) => (
-                  <span key={i} ref={(el) => { refs.current[i] = el; }} className={`transition-colors duration-200 ${i < pos ? "text-white/35" : i === pos ? "text-white" : "text-white/80"}`}>
+                  <span key={i} ref={(el) => { refs.current[i] = el; }} className={`transition-colors duration-200 ${i < pos ? "text-white/45" : i === pos ? "text-white underline decoration-[#a990ff] decoration-2 underline-offset-4" : "text-white"}`}>
                     {w}{" "}
                   </span>
                 ))}

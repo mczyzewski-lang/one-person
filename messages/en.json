@@ -240,7 +240,10 @@
     "midCta": "Build my one-person team",
     "prompterFrontCaption": "What you see on your phone",
     "prompterSideCaption": "What it looks like from the side",
-    "heroPreviewNote": "This is the site we will build your team from."
+    "heroPreviewNote": "This is the site we will build your team from.",
+    "flowH2": "How your team works",
+    "flowSub": "Eight departments, one loop. Scroll to follow a video from idea to results.",
+    "flowLoop": "Then the next round starts, smarter than the last."
   },
   "faq": {
     "q1": "Do I need video editing experience?",

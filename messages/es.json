@@ -240,7 +240,10 @@
     "midCta": "Crear mi equipo de una sola persona",
     "prompterFrontCaption": "Lo que ves en tu móvil",
     "prompterSideCaption": "Así se ve desde fuera",
-    "heroPreviewNote": "A partir de este sitio crearemos tu equipo."
+    "heroPreviewNote": "A partir de este sitio crearemos tu equipo.",
+    "flowH2": "Cómo trabaja tu equipo",
+    "flowSub": "Ocho departamentos, un ciclo. Desplázate y sigue un vídeo desde la idea hasta los resultados.",
+    "flowLoop": "Luego empieza la siguiente ronda, más inteligente que la anterior."
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",

@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { getResolvedBlueprint } from "@/lib/blueprint/server";
 import { formatCreditsValue, trialOffer } from "@/lib/config/offer";
-import { BlueprintSection, Faq, FinalCta, Hero, HowItWorks, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
+import { BlueprintSection, Faq, FinalCta, FlowSection, Hero, HowItWorks, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
 import { StickyCta } from "@/components/marketing/StickyCta";
 import { TrackView } from "@/components/marketing/TrackView";
 
@@ -21,6 +21,7 @@ export default async function SocialMediaTeamPage({ params }: PageProps<"/[local
     <>
       <TrackView event="Product Selected" props={{ product: "smt" }} />
       <Hero eyebrow={t("smt.eyebrow")} h1={<><span className="block">{t("smt.h1a")}</span><span className="block text-brand-ink">{t("smt.h1b")}</span></>} sub={t("smt.sub")} blueprint={blueprint} />
+      <FlowSection blueprint={blueprint} />
       <RolesSection />
       <StagesSection />
       <PrompterSection />

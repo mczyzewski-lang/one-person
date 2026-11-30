@@ -240,7 +240,10 @@
     "midCta": "Mein Ein-Personen-Team aufbauen",
     "prompterFrontCaption": "Das siehst du auf dem Handy",
     "prompterSideCaption": "So sieht es von der Seite aus",
-    "heroPreviewNote": "Aus dieser Website bauen wir dein Team."
+    "heroPreviewNote": "Aus dieser Website bauen wir dein Team.",
+    "flowH2": "So arbeitet dein Team",
+    "flowSub": "Acht Abteilungen, ein Kreislauf. Scrolle und verfolge ein Video von der Idee bis zum Ergebnis.",
+    "flowLoop": "Dann beginnt die nächste Runde, klüger als die letzte."
   },
   "faq": {
     "q1": "Brauche ich Erfahrung im Videoschnitt?",

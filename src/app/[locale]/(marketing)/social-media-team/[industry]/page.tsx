@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 import { industries } from "@/lib/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { getResolvedBlueprint } from "@/lib/blueprint/server";
-import { BlueprintSection, FinalCta, Hero, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
+import { BlueprintSection, FinalCta, FlowSection, Hero, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
 import { Notice, Section, SectionHeading } from "@/components/ui/primitives";
 import { StickyCta } from "@/components/marketing/StickyCta";
 import { TrackView } from "@/components/marketing/TrackView";
@@ -52,6 +52,7 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
     <>
       <TrackView event="Landing Page Viewed" props={{ page: "industry", industry: def.key }} />
       <Hero eyebrow={ti("h1")} h1={<><span className="block">{t("smt.h1")}</span><span className="block text-brand-ink">{ti("for")}</span></>} sub={ti("sub")} blueprint={blueprint} />
+      <FlowSection blueprint={blueprint} />
       <RolesSection />
 
       <Section className="bg-subtle">
