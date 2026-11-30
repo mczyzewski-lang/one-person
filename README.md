@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OnePerson AI
 
-## Getting Started
-
-First, run the development server:
+One person. An entire team. — the platform behind `one-person.ai`. First product: **One-Person Social Media Team**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000  (redirects to /en, /es, /de, /pl or /fr)
+npm test           # alignment engine, usage ledger, translation parity
+npm run lint && npm run typecheck && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No keys are needed to run it: features without credentials run in a clearly labelled demo or fallback mode.
+Copy `.env.example` to `.env.local` to enable integrations (ElevenLabs first).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Start with [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md)** — it states what is real,
+what is demo, and what is missing.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Doc | Topic |
+|---|---|
+| [PRODUCT](docs/PRODUCT.md) | vision, binding decisions, honesty rules |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | stack, structure, security model, decisions |
+| [ROADMAP](docs/ROADMAP.md) | phases and next iteration |
+| [PROVIDERS](docs/PROVIDERS.md) | ElevenLabs, Upload-Post: verified facts and open questions |
+| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) | tokens, components, states, motion |
+| [AI_USAGE](docs/AI_USAGE.md) | credits, price list, ledger protocol, trial economics |
+| [BLUEPRINT_ENGINE](docs/BLUEPRINT_ENGINE.md) | data model and renderers |
+| [LOCALIZATION](docs/LOCALIZATION.md) | five languages, URLs, three language settings |
+| [GROWTH_ANALYTICS](docs/GROWTH_ANALYTICS.md) | funnel events and attribution |
+| [RECORDING_STUDIO](docs/RECORDING_STUDIO.md) | studio flow, reliability, test status |
+| [SMART_TELEPROMPTER](docs/SMART_TELEPROMPTER.md) | voice-following teleprompter |

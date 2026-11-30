@@ -28,7 +28,7 @@ export function LogoMark({ size = 32, mono = false, className }: { size?: number
 
 export function Logo({ size = 28, className = "" }: { size?: number; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold tracking-tight text-ink ${className}`}>
+    <span className={`inline-flex items-center gap-2 whitespace-nowrap font-semibold tracking-tight text-ink ${className}`}>
       <LogoMark size={size} />
       <span style={{ fontSize: size * 0.68 }}>
         OnePerson <span className="text-muted">AI</span>

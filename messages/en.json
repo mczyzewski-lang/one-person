@@ -120,7 +120,17 @@
     "how5Body": "Publish across social channels, understand audience reactions and turn comments into new content.",
     "beforeAfterH2": "From nine jobs to three words.",
     "beforeTitle": "Running social media the traditional way",
-    "before": ["Research", "Strategy", "Scripts", "Recording", "Editing", "Captions", "Publishing", "Comments", "Analytics"],
+    "before": [
+      "Research",
+      "Strategy",
+      "Scripts",
+      "Recording",
+      "Editing",
+      "Captions",
+      "Publishing",
+      "Comments",
+      "Analytics"
+    ],
     "afterTitle": "With OnePerson AI",
     "after1": "Choose.",
     "after1Body": "Pick the scripts you like from what your team prepared.",
@@ -235,8 +245,16 @@
         "input": "Your website, offer and market",
         "output": "Insights with sources and dates",
         "example": "Insight: first-time buyers keep asking about hidden purchase costs. Source and date attached.",
-        "work": ["Builds a profile of your business and ideal customer", "Finds questions and problems your audience repeats", "Spots content that performs far above a channel's usual results"],
-        "analyzes": ["Your website and offer", "Public content in your niche", "Audience questions and search topics"],
+        "work": [
+          "Builds a profile of your business and ideal customer",
+          "Finds questions and problems your audience repeats",
+          "Spots content that performs far above a channel's usual results"
+        ],
+        "analyzes": [
+          "Your website and offer",
+          "Public content in your niche",
+          "Audience questions and search topics"
+        ],
         "feeds": "Gives Content Strategy evidence, so ideas start from real demand and not from guesses.",
         "feature": "Research — your niche, competitors and audience in one view."
       },
@@ -246,8 +264,16 @@
         "input": "Research insights",
         "output": "Ranked content ideas",
         "example": "Idea: “3 costs nobody mentions before you buy a flat” — goal: trust, format: Hook + Content.",
-        "work": ["Generates a wide pool of ideas, then keeps the best", "Balances reach, authority, trust and conversion content", "Avoids repeating topics you already covered"],
-        "analyzes": ["Fit with your ideal customer", "Hook strength and originality", "Effort needed to produce"],
+        "work": [
+          "Generates a wide pool of ideas, then keeps the best",
+          "Balances reach, authority, trust and conversion content",
+          "Avoids repeating topics you already covered"
+        ],
+        "analyzes": [
+          "Fit with your ideal customer",
+          "Hook strength and originality",
+          "Effort needed to produce"
+        ],
         "feeds": "Hands Scriptwriting a clear topic, angle and goal for each video.",
         "feature": "Content — approve, reject or reshape ideas with one tap."
       },
@@ -257,8 +283,16 @@
         "input": "Approved ideas",
         "output": "Scripts: hook, content, call to action",
         "example": "Hook: “Never buy an apartment before checking these three things.”",
-        "work": ["Writes the hook, the main content and an optional call to action", "Matches your tone of voice and language", "Prepares Question + Answer versions with an AI interviewer"],
-        "analyzes": ["Your Business Profile and Brand Voice", "The idea's angle and goal", "Claims that need a source"],
+        "work": [
+          "Writes the hook, the main content and an optional call to action",
+          "Matches your tone of voice and language",
+          "Prepares Question + Answer versions with an AI interviewer"
+        ],
+        "analyzes": [
+          "Your Business Profile and Brand Voice",
+          "The idea's angle and goal",
+          "Claims that need a source"
+        ],
         "feeds": "Sends each script straight to the teleprompter in the Recording Studio.",
         "feature": "Content — edit any script, rewrite the hook, generate variations."
       },
@@ -268,8 +302,16 @@
         "input": "Scripts",
         "output": "Recorded takes with timing data",
         "example": "Ten scripts recorded in one sitting, without memorizing a line.",
-        "work": ["Shows your script next to the camera", "Moves the text as you speak and waits when you pause", "Guides you through several scripts in one session"],
-        "analyzes": ["Your speech, in real time", "Where you are in the script", "Pauses, repeats and skipped lines"],
+        "work": [
+          "Shows your script next to the camera",
+          "Moves the text as you speak and waits when you pause",
+          "Guides you through several scripts in one session"
+        ],
+        "analyzes": [
+          "Your speech, in real time",
+          "Where you are in the script",
+          "Pauses, repeats and skipped lines"
+        ],
         "feeds": "Gives AI Video Editing the recording plus a map of what was said and when.",
         "feature": "Studio — on your phone or computer."
       },
@@ -279,8 +321,16 @@
         "input": "Raw recordings",
         "output": "A finished video for review",
         "example": "Pauses removed, captions added, your colors and font applied.",
-        "work": ["Removes long pauses and repeated takes", "Adds captions and highlights key words", "Applies your Brand Kit and suggests supporting visuals"],
-        "analyzes": ["The transcript with timestamps", "The structure: hook, content, call to action", "Moments where a visual helps"],
+        "work": [
+          "Removes long pauses and repeated takes",
+          "Adds captions and highlights key words",
+          "Applies your Brand Kit and suggests supporting visuals"
+        ],
+        "analyzes": [
+          "The transcript with timestamps",
+          "The structure: hook, content, call to action",
+          "Moments where a visual helps"
+        ],
         "feeds": "Delivers an approved video to Publishing. Your original recording is always kept.",
         "feature": "Editor — fix a caption by fixing the text."
       },
@@ -290,8 +340,16 @@
         "input": "Approved videos",
         "output": "Scheduled and published posts",
         "example": "One video, with a title and description written separately for each platform.",
-        "work": ["Writes titles, descriptions and hashtags per platform", "Schedules a week of posts in one session", "Tracks the real status of every post on every platform"],
-        "analyzes": ["What each connected account can do", "Your calendar", "Confirmation from each platform"],
+        "work": [
+          "Writes titles, descriptions and hashtags per platform",
+          "Schedules a week of posts in one session",
+          "Tracks the real status of every post on every platform"
+        ],
+        "analyzes": [
+          "What each connected account can do",
+          "Your calendar",
+          "Confirmation from each platform"
+        ],
         "feeds": "Published posts start collecting comments and results for the next two departments.",
         "feature": "Calendar — publish now, schedule, or download."
       },
@@ -301,8 +359,16 @@
         "input": "Comments on your posts",
         "output": "Reply drafts and new video ideas",
         "example": "A repeated question becomes a Question + Answer script in one tap.",
-        "work": ["Labels comments: questions, leads, objections, feedback", "Drafts replies in your voice for you to approve", "Turns good questions into new videos"],
-        "analyzes": ["Comment text and the video it belongs to", "Your Business Profile", "Questions that many people ask"],
+        "work": [
+          "Labels comments: questions, leads, objections, feedback",
+          "Drafts replies in your voice for you to approve",
+          "Turns good questions into new videos"
+        ],
+        "analyzes": [
+          "Comment text and the video it belongs to",
+          "Your Business Profile",
+          "Questions that many people ask"
+        ],
         "feeds": "Sends audience questions to Niche Intelligence as fresh evidence.",
         "feature": "Community — one inbox for every platform."
       },
@@ -312,8 +378,16 @@
         "input": "Results of published posts",
         "output": "Recommendations for the next round",
         "example": "Your myth-busting videos hold attention longer. Suggested: three more on related topics.",
-        "work": ["Collects the metrics each platform provides", "Compares topics, hooks and formats", "Suggests what to repeat, rework or try"],
-        "analyzes": ["Views, watch time and engagement where available", "Which hooks and formats you used", "Unanswered audience questions"],
+        "work": [
+          "Collects the metrics each platform provides",
+          "Compares topics, hooks and formats",
+          "Suggests what to repeat, rework or try"
+        ],
+        "analyzes": [
+          "Views, watch time and engagement where available",
+          "Which hooks and formats you used",
+          "Unanswered audience questions"
+        ],
         "feeds": "Closes the loop: every published video makes the next research round smarter.",
         "feature": "Analytics — plain-language answers, not dashboards."
       }
@@ -335,89 +409,361 @@
       "name": "Real Estate Agents",
       "h1": "One agent. An entire real estate content team.",
       "sub": "Become the agent buyers and sellers already know before the first call. Your AI team prepares the content. You bring the local knowledge.",
-      "problems": ["Your days go to viewings, calls and paperwork. Content waits for a free evening that never comes.", "You post a listing, get a few likes, and nothing else happens.", "The agents who win listings are the ones people keep seeing online."],
-      "outcomes": ["Scripts built on the questions local buyers and sellers really ask.", "A batch of videos recorded between appointments, straight from your phone.", "A steady presence in your area that works while you show homes."],
-      "objections": [{"q": "I am not comfortable on camera.", "a": "You read a script written in your own words from a teleprompter that follows your voice. You can retake any part as many times as you want."}, {"q": "My market is local. Will the content fit?", "a": "Research and scripts are created for the market and language you choose, not translated from somewhere else."}, {"q": "I already post listings. Is that not enough?", "a": "Listings speak to people ready to buy today. Educational videos build trust with everyone who will buy or sell later."}],
-      "ideas": ["Three things to check before you buy an apartment", "What your home is really worth, and why online estimates miss it", "The costs of buying that nobody mentions", "How to prepare a home for sale in one weekend"],
-      "hooks": ["Never buy an apartment before checking these three things.", "Most sellers lose money in the first week. Here is why.", "This is the question I wish every buyer asked me."],
-      "questions": ["What is the biggest mistake first-time homebuyers make?", "Is now a good time to sell?", "How much should I budget beyond the price?"]
+      "problems": [
+        "Your days go to viewings, calls and paperwork. Content waits for a free evening that never comes.",
+        "You post a listing, get a few likes, and nothing else happens.",
+        "The agents who win listings are the ones people keep seeing online."
+      ],
+      "outcomes": [
+        "Scripts built on the questions local buyers and sellers really ask.",
+        "A batch of videos recorded between appointments, straight from your phone.",
+        "A steady presence in your area that works while you show homes."
+      ],
+      "objections": [
+        {
+          "q": "I am not comfortable on camera.",
+          "a": "You read a script written in your own words from a teleprompter that follows your voice. You can retake any part as many times as you want."
+        },
+        {
+          "q": "My market is local. Will the content fit?",
+          "a": "Research and scripts are created for the market and language you choose, not translated from somewhere else."
+        },
+        {
+          "q": "I already post listings. Is that not enough?",
+          "a": "Listings speak to people ready to buy today. Educational videos build trust with everyone who will buy or sell later."
+        }
+      ],
+      "ideas": [
+        "Three things to check before you buy an apartment",
+        "What your home is really worth, and why online estimates miss it",
+        "The costs of buying that nobody mentions",
+        "How to prepare a home for sale in one weekend"
+      ],
+      "hooks": [
+        "Never buy an apartment before checking these three things.",
+        "Most sellers lose money in the first week. Here is why.",
+        "This is the question I wish every buyer asked me."
+      ],
+      "questions": [
+        "What is the biggest mistake first-time homebuyers make?",
+        "Is now a good time to sell?",
+        "How much should I budget beyond the price?"
+      ]
     },
     "freelancers": {
       "name": "Freelancers",
       "h1": "One freelancer. An entire content team.",
       "sub": "Stop depending on referrals alone. Show your thinking in short videos and let the right clients come to you.",
-      "problems": ["Client work always comes first, so your own marketing comes last.", "Your income depends on a few referrals and one or two platforms.", "You know your craft, but you do not know what to post about it."],
-      "outcomes": ["Ideas drawn from what your ideal clients ask before they hire someone.", "A month of videos recorded in one focused session.", "Clients who arrive already understanding how you work and what you charge for."],
-      "objections": [{"q": "I do not have time for this.", "a": "Your part is choosing scripts, recording and approving. Research, writing and editing are done for you."}, {"q": "My niche is too narrow.", "a": "Narrow niches work well in short video, because specific questions find specific people."}, {"q": "I do not want to dance or follow trends.", "a": "You do not have to. The formats here are simple: a strong first line and useful content, or a question and your answer."}],
-      "ideas": ["What a professional actually does that a cheap one skips", "How to brief a freelancer so the project goes well", "Three signs a project will go over budget", "What I ask every client before I send a quote"],
-      "hooks": ["Before you hire a freelancer, ask this one question.", "This is why the cheapest quote costs the most.", "I turned down this project. Here is why."],
-      "questions": ["How do I know what a fair price is?", "What should a good brief include?", "How long should this kind of project take?"]
+      "problems": [
+        "Client work always comes first, so your own marketing comes last.",
+        "Your income depends on a few referrals and one or two platforms.",
+        "You know your craft, but you do not know what to post about it."
+      ],
+      "outcomes": [
+        "Ideas drawn from what your ideal clients ask before they hire someone.",
+        "A month of videos recorded in one focused session.",
+        "Clients who arrive already understanding how you work and what you charge for."
+      ],
+      "objections": [
+        {
+          "q": "I do not have time for this.",
+          "a": "Your part is choosing scripts, recording and approving. Research, writing and editing are done for you."
+        },
+        {
+          "q": "My niche is too narrow.",
+          "a": "Narrow niches work well in short video, because specific questions find specific people."
+        },
+        {
+          "q": "I do not want to dance or follow trends.",
+          "a": "You do not have to. The formats here are simple: a strong first line and useful content, or a question and your answer."
+        }
+      ],
+      "ideas": [
+        "What a professional actually does that a cheap one skips",
+        "How to brief a freelancer so the project goes well",
+        "Three signs a project will go over budget",
+        "What I ask every client before I send a quote"
+      ],
+      "hooks": [
+        "Before you hire a freelancer, ask this one question.",
+        "This is why the cheapest quote costs the most.",
+        "I turned down this project. Here is why."
+      ],
+      "questions": [
+        "How do I know what a fair price is?",
+        "What should a good brief include?",
+        "How long should this kind of project take?"
+      ]
     },
     "lawyers": {
       "name": "Lawyers",
       "h1": "One lawyer. An entire social media team.",
       "sub": "People search for answers long before they look for a lawyer. Be the one who explains it clearly.",
-      "problems": ["Billable work leaves no time to plan, write and edit content.", "Legal topics are easy to get wrong in a short format, so you avoid them.", "Potential clients choose the lawyer they have already seen explaining their problem."],
-      "outcomes": ["Scripts based on the questions clients ask in first consultations.", "Clear, careful explanations you review before anything is recorded.", "A recognizable, professional presence without hiring an agency."],
-      "objections": [{"q": "Can I do this within professional conduct rules?", "a": "You stay in control. Scripts are drafts for your review, written as general education and not as individual advice. Advertising rules differ by country and bar, so you decide what is appropriate to publish."}, {"q": "AI makes legal mistakes.", "a": "That is why facts and AI suggestions are kept separate, sources are shown where available, and nothing is recorded or published without your approval."}, {"q": "Will this look serious enough?", "a": "Your Brand Kit sets a calm, professional style: your colors, your font, clean captions."}],
-      "ideas": ["What to do in the first 24 hours after receiving a court letter", "Three clauses to check before signing a lease", "What a first consultation is for, and how to prepare", "Common myths about inheritance"],
-      "hooks": ["Do not sign that contract until you have checked this clause.", "This mistake costs people their case before it starts.", "Here is what a lawyer looks at first."],
-      "questions": ["Do I need a lawyer for this, or can I handle it myself?", "How much does a case like this usually cost?", "What should I bring to the first meeting?"]
+      "problems": [
+        "Billable work leaves no time to plan, write and edit content.",
+        "Legal topics are easy to get wrong in a short format, so you avoid them.",
+        "Potential clients choose the lawyer they have already seen explaining their problem."
+      ],
+      "outcomes": [
+        "Scripts based on the questions clients ask in first consultations.",
+        "Clear, careful explanations you review before anything is recorded.",
+        "A recognizable, professional presence without hiring an agency."
+      ],
+      "objections": [
+        {
+          "q": "Can I do this within professional conduct rules?",
+          "a": "You stay in control. Scripts are drafts for your review, written as general education and not as individual advice. Advertising rules differ by country and bar, so you decide what is appropriate to publish."
+        },
+        {
+          "q": "AI makes legal mistakes.",
+          "a": "That is why facts and AI suggestions are kept separate, sources are shown where available, and nothing is recorded or published without your approval."
+        },
+        {
+          "q": "Will this look serious enough?",
+          "a": "Your Brand Kit sets a calm, professional style: your colors, your font, clean captions."
+        }
+      ],
+      "ideas": [
+        "What to do in the first 24 hours after receiving a court letter",
+        "Three clauses to check before signing a lease",
+        "What a first consultation is for, and how to prepare",
+        "Common myths about inheritance"
+      ],
+      "hooks": [
+        "Do not sign that contract until you have checked this clause.",
+        "This mistake costs people their case before it starts.",
+        "Here is what a lawyer looks at first."
+      ],
+      "questions": [
+        "Do I need a lawyer for this, or can I handle it myself?",
+        "How much does a case like this usually cost?",
+        "What should I bring to the first meeting?"
+      ]
     },
     "therapists": {
       "name": "Therapists & Psychologists",
       "h1": "One therapist. An entire content team.",
       "sub": "Help people understand what therapy is before they ever book a session. Calm, responsible content, prepared for you.",
-      "problems": ["After a day of sessions, you have no energy left for social media.", "You worry about saying something that could be taken as a diagnosis.", "People who need support often do not know what kind of help exists."],
-      "outcomes": ["Gentle, educational scripts that explain and never diagnose.", "Recording sessions short enough to fit between appointments.", "People who reach out already knowing how you work."],
-      "objections": [{"q": "Is short video appropriate for my profession?", "a": "Psychoeducation is a recognized part of the work. Scripts are general and educational, and you approve each one. Professional and advertising rules differ by country, so you decide what fits yours."}, {"q": "What about client confidentiality?", "a": "Content is never built from client material. Comments used as inspiration are anonymized by default."}, {"q": "Comments can be sensitive.", "a": "Replies are only drafts for your approval, and sensitive comments are flagged as needing your personal attention."}],
-      "ideas": ["What actually happens in a first therapy session", "The difference between a psychologist, a therapist and a psychiatrist", "Three signs that it may be worth talking to someone", "How to support a friend who is struggling"],
-      "hooks": ["Here is what your first therapy session really looks like.", "You do not need a crisis to start therapy.", "This is the question people are afraid to ask a therapist."],
-      "questions": ["How do I know if therapy is right for me?", "How long does therapy usually take?", "What if I do not know what to talk about?"]
+      "problems": [
+        "After a day of sessions, you have no energy left for social media.",
+        "You worry about saying something that could be taken as a diagnosis.",
+        "People who need support often do not know what kind of help exists."
+      ],
+      "outcomes": [
+        "Gentle, educational scripts that explain and never diagnose.",
+        "Recording sessions short enough to fit between appointments.",
+        "People who reach out already knowing how you work."
+      ],
+      "objections": [
+        {
+          "q": "Is short video appropriate for my profession?",
+          "a": "Psychoeducation is a recognized part of the work. Scripts are general and educational, and you approve each one. Professional and advertising rules differ by country, so you decide what fits yours."
+        },
+        {
+          "q": "What about client confidentiality?",
+          "a": "Content is never built from client material. Comments used as inspiration are anonymized by default."
+        },
+        {
+          "q": "Comments can be sensitive.",
+          "a": "Replies are only drafts for your approval, and sensitive comments are flagged as needing your personal attention."
+        }
+      ],
+      "ideas": [
+        "What actually happens in a first therapy session",
+        "The difference between a psychologist, a therapist and a psychiatrist",
+        "Three signs that it may be worth talking to someone",
+        "How to support a friend who is struggling"
+      ],
+      "hooks": [
+        "Here is what your first therapy session really looks like.",
+        "You do not need a crisis to start therapy.",
+        "This is the question people are afraid to ask a therapist."
+      ],
+      "questions": [
+        "How do I know if therapy is right for me?",
+        "How long does therapy usually take?",
+        "What if I do not know what to talk about?"
+      ]
     },
     "coaches": {
       "name": "Coaches",
       "h1": "One coach. An entire content team.",
       "sub": "Your method changes people's results. Show it every week without turning content into your second job.",
-      "problems": ["You post in bursts, then disappear for weeks when clients need you.", "Your feed looks like every other coach's feed.", "You give value every day in sessions, and none of it reaches new people."],
-      "outcomes": ["Content pillars built from your own method and your clients' real questions.", "A consistent weekly rhythm without daily effort.", "An audience that understands what makes your approach different."],
-      "objections": [{"q": "Will this sound like me?", "a": "Your Business Profile captures your tone of voice, and you can edit every script. The teleprompter follows you even when you rephrase."}, {"q": "I already have plenty of ideas.", "a": "Add them. Your own ideas go through the same pipeline: script, recording, editing, publishing."}, {"q": "I cannot share client stories.", "a": "You do not need to. The system does not invent testimonials or results, and it works with general, educational formats."}],
-      "ideas": ["The one habit that makes every other goal easier", "Why motivation fails and what to build instead", "A simple weekly review you can do in ten minutes", "The mistake I see in almost every first session"],
-      "hooks": ["Stop setting goals this way.", "This is why you keep starting over.", "Try this for one week and watch what changes."],
-      "questions": ["How do I stay consistent when I lose motivation?", "Where should I start if everything feels urgent?", "How do I know coaching is working?"]
+      "problems": [
+        "You post in bursts, then disappear for weeks when clients need you.",
+        "Your feed looks like every other coach's feed.",
+        "You give value every day in sessions, and none of it reaches new people."
+      ],
+      "outcomes": [
+        "Content pillars built from your own method and your clients' real questions.",
+        "A consistent weekly rhythm without daily effort.",
+        "An audience that understands what makes your approach different."
+      ],
+      "objections": [
+        {
+          "q": "Will this sound like me?",
+          "a": "Your Business Profile captures your tone of voice, and you can edit every script. The teleprompter follows you even when you rephrase."
+        },
+        {
+          "q": "I already have plenty of ideas.",
+          "a": "Add them. Your own ideas go through the same pipeline: script, recording, editing, publishing."
+        },
+        {
+          "q": "I cannot share client stories.",
+          "a": "You do not need to. The system does not invent testimonials or results, and it works with general, educational formats."
+        }
+      ],
+      "ideas": [
+        "The one habit that makes every other goal easier",
+        "Why motivation fails and what to build instead",
+        "A simple weekly review you can do in ten minutes",
+        "The mistake I see in almost every first session"
+      ],
+      "hooks": [
+        "Stop setting goals this way.",
+        "This is why you keep starting over.",
+        "Try this for one week and watch what changes."
+      ],
+      "questions": [
+        "How do I stay consistent when I lose motivation?",
+        "Where should I start if everything feels urgent?",
+        "How do I know coaching is working?"
+      ]
     },
     "consultants": {
       "name": "Consultants",
       "h1": "One consultant. An entire content team.",
       "sub": "Your expertise is your product. Put it in front of decision-makers every week, without a marketing department.",
-      "problems": ["Your pipeline depends on your network, and your network has limits.", "You write long posts that take hours and reach few people.", "Prospects cannot tell your expertise from a competitor's slide deck."],
-      "outcomes": ["Short, sharp videos that show how you think about your clients' problems.", "Research that tracks what your market is asking right now.", "Conversations that start with “I have seen your videos”."],
-      "objections": [{"q": "My buyers are executives. Do they watch short video?", "a": "The format matters less than the question you answer. You choose the platforms, including LinkedIn, and the tone stays professional."}, {"q": "My topics are complex.", "a": "One video answers one question. Complex subjects become a series, which is exactly what builds authority."}, {"q": "I cannot share client data.", "a": "Scripts use general patterns and your own point of view. Your workspace data is private and is not shared with other customers."}],
-      "ideas": ["The question to ask before starting any transformation project", "Three numbers every founder should know by heart", "Why most strategies fail in the second quarter", "What a good first 30 days with a consultant looks like"],
-      "hooks": ["Most companies measure the wrong thing.", "Before you hire a consultant, do this first.", "This slide has cost companies more than any bad hire."],
-      "questions": ["When does it make sense to bring in a consultant?", "How do we measure whether the project worked?", "What should we prepare before we start?"]
+      "problems": [
+        "Your pipeline depends on your network, and your network has limits.",
+        "You write long posts that take hours and reach few people.",
+        "Prospects cannot tell your expertise from a competitor's slide deck."
+      ],
+      "outcomes": [
+        "Short, sharp videos that show how you think about your clients' problems.",
+        "Research that tracks what your market is asking right now.",
+        "Conversations that start with “I have seen your videos”."
+      ],
+      "objections": [
+        {
+          "q": "My buyers are executives. Do they watch short video?",
+          "a": "The format matters less than the question you answer. You choose the platforms, including LinkedIn, and the tone stays professional."
+        },
+        {
+          "q": "My topics are complex.",
+          "a": "One video answers one question. Complex subjects become a series, which is exactly what builds authority."
+        },
+        {
+          "q": "I cannot share client data.",
+          "a": "Scripts use general patterns and your own point of view. Your workspace data is private and is not shared with other customers."
+        }
+      ],
+      "ideas": [
+        "The question to ask before starting any transformation project",
+        "Three numbers every founder should know by heart",
+        "Why most strategies fail in the second quarter",
+        "What a good first 30 days with a consultant looks like"
+      ],
+      "hooks": [
+        "Most companies measure the wrong thing.",
+        "Before you hire a consultant, do this first.",
+        "This slide has cost companies more than any bad hire."
+      ],
+      "questions": [
+        "When does it make sense to bring in a consultant?",
+        "How do we measure whether the project worked?",
+        "What should we prepare before we start?"
+      ]
     },
     "localBusinesses": {
       "name": "Local Business Owners",
       "h1": "One owner. An entire social media team.",
       "sub": "You run the business all day. Your AI team makes sure the neighborhood sees it.",
-      "problems": ["You are the owner, the manager and the staff. Social media comes after closing time.", "You post a photo now and then, and it reaches the same few people.", "The business down the street is always in people's feeds."],
-      "outcomes": ["Simple video ideas based on what local customers ask and search for.", "Videos recorded on your phone, in your shop, in minutes.", "Regular posts that keep you visible to people nearby."],
-      "objections": [{"q": "I am not a tech person.", "a": "If you can read a text aloud to your phone, you can use this. The app always shows one next step."}, {"q": "Can I afford this?", "a": "The trial is free and needs no card, so you can see real results before deciding anything."}, {"q": "What would I even talk about?", "a": "That is the first thing your AI team solves. You get ready scripts, based on your business."}],
-      "ideas": ["How to choose the right product for your needs", "A look behind the scenes: how we prepare every order", "Three mistakes customers make before they come to us", "What changed in our offer this season"],
-      "hooks": ["Before you buy this, check one thing.", "Here is what happens before we open.", "People ask us this every single day."],
-      "questions": ["What should I look for when choosing?", "How long does it take?", "Do I need to book in advance?"]
+      "problems": [
+        "You are the owner, the manager and the staff. Social media comes after closing time.",
+        "You post a photo now and then, and it reaches the same few people.",
+        "The business down the street is always in people's feeds."
+      ],
+      "outcomes": [
+        "Simple video ideas based on what local customers ask and search for.",
+        "Videos recorded on your phone, in your shop, in minutes.",
+        "Regular posts that keep you visible to people nearby."
+      ],
+      "objections": [
+        {
+          "q": "I am not a tech person.",
+          "a": "If you can read a text aloud to your phone, you can use this. The app always shows one next step."
+        },
+        {
+          "q": "Can I afford this?",
+          "a": "The trial is free and needs no card, so you can see real results before deciding anything."
+        },
+        {
+          "q": "What would I even talk about?",
+          "a": "That is the first thing your AI team solves. You get ready scripts, based on your business."
+        }
+      ],
+      "ideas": [
+        "How to choose the right product for your needs",
+        "A look behind the scenes: how we prepare every order",
+        "Three mistakes customers make before they come to us",
+        "What changed in our offer this season"
+      ],
+      "hooks": [
+        "Before you buy this, check one thing.",
+        "Here is what happens before we open.",
+        "People ask us this every single day."
+      ],
+      "questions": [
+        "What should I look for when choosing?",
+        "How long does it take?",
+        "Do I need to book in advance?"
+      ]
     },
     "soloFounders": {
       "name": "Solo Founders",
       "h1": "One founder. An entire social media team.",
       "sub": "You are building the product. Let your AI team build the audience alongside it.",
-      "problems": ["Every hour on content is an hour not spent on the product.", "You know you should build in public, but you never get past the first post.", "Paid acquisition is expensive, and nobody knows your name yet."],
-      "outcomes": ["A content plan tied to the problem your product solves.", "Founder-led videos recorded in one batch per week.", "Feedback from comments that flows straight into new content."],
-      "objections": [{"q": "I should focus on the product.", "a": "Agreed. That is why your part is reduced to choosing, recording and approving."}, {"q": "My audience is in another country.", "a": "Interface language, content language and target market are separate settings. Create content for the market you are selling to."}, {"q": "It is too early. I have no customers yet.", "a": "Content about the problem you solve works before launch, and it shows you what your market responds to."}],
-      "ideas": ["The problem I am solving, in sixty seconds", "What I learned from my first ten user conversations", "Why I decided not to build this feature", "The simplest way to explain what we do"],
-      "hooks": ["I quit my job to solve this one problem.", "Here is what nobody tells you about launching alone.", "We almost built the wrong product."],
-      "questions": ["Why did you start this company?", "Who is this product for?", "What is the hardest part of building alone?"]
+      "problems": [
+        "Every hour on content is an hour not spent on the product.",
+        "You know you should build in public, but you never get past the first post.",
+        "Paid acquisition is expensive, and nobody knows your name yet."
+      ],
+      "outcomes": [
+        "A content plan tied to the problem your product solves.",
+        "Founder-led videos recorded in one batch per week.",
+        "Feedback from comments that flows straight into new content."
+      ],
+      "objections": [
+        {
+          "q": "I should focus on the product.",
+          "a": "Agreed. That is why your part is reduced to choosing, recording and approving."
+        },
+        {
+          "q": "My audience is in another country.",
+          "a": "Interface language, content language and target market are separate settings. Create content for the market you are selling to."
+        },
+        {
+          "q": "It is too early. I have no customers yet.",
+          "a": "Content about the problem you solve works before launch, and it shows you what your market responds to."
+        }
+      ],
+      "ideas": [
+        "The problem I am solving, in sixty seconds",
+        "What I learned from my first ten user conversations",
+        "Why I decided not to build this feature",
+        "The simplest way to explain what we do"
+      ],
+      "hooks": [
+        "I quit my job to solve this one problem.",
+        "Here is what nobody tells you about launching alone.",
+        "We almost built the wrong product."
+      ],
+      "questions": [
+        "Why did you start this company?",
+        "Who is this product for?",
+        "What is the hardest part of building alone?"
+      ]
     }
   },
   "pricing": {
@@ -683,7 +1029,8 @@
       "progress": "Script progress",
       "micLevel": "Microphone level",
       "tapToScroll": "Drag the text to move it",
-      "landscape": "Turn your phone upright to record vertical video."
+      "landscape": "Turn your phone upright to record vertical video.",
+      "noCredits": "Not enough AI credits for Voice Follow, so the teleprompter switched to {mode}. Your recording is not affected."
     },
     "placeholder": {
       "researchTitle": "Research",
@@ -759,7 +1106,17 @@
     "termsH1": "Terms of Service",
     "privacyIntro": "This page will describe what data OnePerson AI collects, why, where it is processed and how you can access or delete it.",
     "termsIntro": "This page will describe the rules of using OnePerson AI, the free trial, AI credits and subscriptions.",
-    "privacyPoints": ["Account and workspace data you provide.", "Recordings and audio, including audio sent to speech recognition providers while Voice Follow is on.", "Usage and attribution data, such as the campaign that brought you here.", "Your rights: access, correction, export and deletion."],
-    "termsPoints": ["The free trial requires no payment method and never converts to a paid plan automatically.", "AI credits are product credits with no cash value.", "You are responsible for the content you publish.", "You can delete your account and data at any time."]
+    "privacyPoints": [
+      "Account and workspace data you provide.",
+      "Recordings and audio, including audio sent to speech recognition providers while Voice Follow is on.",
+      "Usage and attribution data, such as the campaign that brought you here.",
+      "Your rights: access, correction, export and deletion."
+    ],
+    "termsPoints": [
+      "The free trial requires no payment method and never converts to a paid plan automatically.",
+      "AI credits are product credits with no cash value.",
+      "You are responsible for the content you publish.",
+      "You can delete your account and data at any time."
+    ]
   }
 }

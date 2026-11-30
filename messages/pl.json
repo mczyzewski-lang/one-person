@@ -120,7 +120,17 @@
     "how5Body": "Publikuj w wielu kanałach, poznaj reakcje odbiorców i zamieniaj komentarze w nowe treści.",
     "beforeAfterH2": "Z dziewięciu zadań zostają trzy słowa.",
     "beforeTitle": "Social media prowadzone po staremu",
-    "before": ["Research", "Strategia", "Scenariusze", "Nagrywanie", "Montaż", "Napisy", "Publikacja", "Komentarze", "Analityka"],
+    "before": [
+      "Research",
+      "Strategia",
+      "Scenariusze",
+      "Nagrywanie",
+      "Montaż",
+      "Napisy",
+      "Publikacja",
+      "Komentarze",
+      "Analityka"
+    ],
     "afterTitle": "Z OnePerson AI",
     "after1": "Wybierz.",
     "after1Body": "Wybierz scenariusze, które ci się podobają, spośród przygotowanych przez zespół.",
@@ -235,8 +245,16 @@
         "input": "Twoja strona, oferta i rynek",
         "output": "Wnioski ze źródłami i datami",
         "example": "Wniosek: osoby kupujące pierwsze mieszkanie wciąż pytają o ukryte koszty zakupu. Źródło i data w załączeniu.",
-        "work": ["Buduje profil twojej firmy i idealnego klienta", "Wyszukuje pytania i problemy, które powtarzają twoi odbiorcy", "Wyłapuje treści, które osiągają wyniki znacznie powyżej średniej danego kanału"],
-        "analyzes": ["Twoją stronę i ofertę", "Publiczne treści w twojej niszy", "Pytania odbiorców i wyszukiwane tematy"],
+        "work": [
+          "Buduje profil twojej firmy i idealnego klienta",
+          "Wyszukuje pytania i problemy, które powtarzają twoi odbiorcy",
+          "Wyłapuje treści, które osiągają wyniki znacznie powyżej średniej danego kanału"
+        ],
+        "analyzes": [
+          "Twoją stronę i ofertę",
+          "Publiczne treści w twojej niszy",
+          "Pytania odbiorców i wyszukiwane tematy"
+        ],
         "feeds": "Daje Strategii treści dowody, dzięki którym pomysły wynikają z realnego popytu, a nie z domysłów.",
         "feature": "Research — twoja nisza, konkurencja i odbiorcy w jednym widoku."
       },
@@ -246,8 +264,16 @@
         "input": "Wnioski z researchu",
         "output": "Ranking pomysłów na treści",
         "example": "Pomysł: „3 koszty, o których nikt nie mówi przed zakupem mieszkania” — cel: zaufanie, format: Hook + treść.",
-        "work": ["Generuje szeroką pulę pomysłów i zostawia najlepsze", "Równoważy treści budujące zasięg, autorytet, zaufanie i sprzedaż", "Pilnuje, żeby nie powtarzać tematów, które już masz za sobą"],
-        "analyzes": ["Dopasowanie do twojego idealnego klienta", "Siłę i oryginalność hooka", "Nakład pracy potrzebny do realizacji"],
+        "work": [
+          "Generuje szeroką pulę pomysłów i zostawia najlepsze",
+          "Równoważy treści budujące zasięg, autorytet, zaufanie i sprzedaż",
+          "Pilnuje, żeby nie powtarzać tematów, które już masz za sobą"
+        ],
+        "analyzes": [
+          "Dopasowanie do twojego idealnego klienta",
+          "Siłę i oryginalność hooka",
+          "Nakład pracy potrzebny do realizacji"
+        ],
         "feeds": "Przekazuje Scenariuszom jasny temat, ujęcie i cel każdego filmu.",
         "feature": "Treści — zatwierdzaj, odrzucaj i zmieniaj pomysły jednym dotknięciem."
       },
@@ -257,8 +283,16 @@
         "input": "Zatwierdzone pomysły",
         "output": "Scenariusze: hook, treść, wezwanie do działania",
         "example": "Hook: „Nie kupuj mieszkania, zanim nie sprawdzisz tych trzech rzeczy.”",
-        "work": ["Pisze hook, główną treść i opcjonalne wezwanie do działania", "Dopasowuje się do twojego tonu i języka", "Przygotowuje wersje Pytanie + odpowiedź z prowadzącym wywiad AI"],
-        "analyzes": ["Twój Profil firmy i Głos marki", "Ujęcie i cel pomysłu", "Stwierdzenia, które wymagają źródła"],
+        "work": [
+          "Pisze hook, główną treść i opcjonalne wezwanie do działania",
+          "Dopasowuje się do twojego tonu i języka",
+          "Przygotowuje wersje Pytanie + odpowiedź z prowadzącym wywiad AI"
+        ],
+        "analyzes": [
+          "Twój Profil firmy i Głos marki",
+          "Ujęcie i cel pomysłu",
+          "Stwierdzenia, które wymagają źródła"
+        ],
         "feeds": "Wysyła każdy scenariusz prosto do promptera w Studiu nagrań.",
         "feature": "Treści — edytuj dowolny scenariusz, przepisz hook, generuj warianty."
       },
@@ -268,8 +302,16 @@
         "input": "Scenariusze",
         "output": "Nagrane ujęcia z danymi o czasie",
         "example": "Dziesięć scenariuszy nagranych za jednym podejściem, bez uczenia się ani linijki na pamięć.",
-        "work": ["Wyświetla scenariusz tuż przy kamerze", "Przesuwa tekst, gdy mówisz, i czeka, gdy robisz pauzę", "Prowadzi cię przez kilka scenariuszy w jednej sesji"],
-        "analyzes": ["Twoją mowę, w czasie rzeczywistym", "Miejsce w scenariuszu, w którym jesteś", "Pauzy, powtórzenia i pominięte linijki"],
+        "work": [
+          "Wyświetla scenariusz tuż przy kamerze",
+          "Przesuwa tekst, gdy mówisz, i czeka, gdy robisz pauzę",
+          "Prowadzi cię przez kilka scenariuszy w jednej sesji"
+        ],
+        "analyzes": [
+          "Twoją mowę, w czasie rzeczywistym",
+          "Miejsce w scenariuszu, w którym jesteś",
+          "Pauzy, powtórzenia i pominięte linijki"
+        ],
         "feeds": "Przekazuje Montażowi wideo AI nagranie wraz z mapą tego, co i kiedy zostało powiedziane.",
         "feature": "Studio — na telefonie lub komputerze."
       },
@@ -279,8 +321,16 @@
         "input": "Surowe nagrania",
         "output": "Gotowy film do akceptacji",
         "example": "Pauzy usunięte, napisy dodane, twoje kolory i font zastosowane.",
-        "work": ["Usuwa długie pauzy i powtórzone ujęcia", "Dodaje napisy i wyróżnia kluczowe słowa", "Stosuje twój Brand Kit i proponuje dodatkowe materiały wizualne"],
-        "analyzes": ["Transkrypcję ze znacznikami czasu", "Strukturę: hook, treść, wezwanie do działania", "Momenty, w których przyda się materiał wizualny"],
+        "work": [
+          "Usuwa długie pauzy i powtórzone ujęcia",
+          "Dodaje napisy i wyróżnia kluczowe słowa",
+          "Stosuje twój Brand Kit i proponuje dodatkowe materiały wizualne"
+        ],
+        "analyzes": [
+          "Transkrypcję ze znacznikami czasu",
+          "Strukturę: hook, treść, wezwanie do działania",
+          "Momenty, w których przyda się materiał wizualny"
+        ],
         "feeds": "Przekazuje zatwierdzony film do Publikacji. Twoje oryginalne nagranie zawsze zostaje zachowane.",
         "feature": "Edytor — popraw napis, poprawiając tekst."
       },
@@ -290,8 +340,16 @@
         "input": "Zatwierdzone filmy",
         "output": "Zaplanowane i opublikowane posty",
         "example": "Jeden film, z tytułem i opisem napisanymi osobno dla każdej platformy.",
-        "work": ["Pisze tytuły, opisy i hasztagi pod każdą platformę", "Planuje tydzień postów w jednej sesji", "Śledzi rzeczywisty status każdego posta na każdej platformie"],
-        "analyzes": ["Możliwości każdego podłączonego konta", "Twój kalendarz", "Potwierdzenia z każdej platformy"],
+        "work": [
+          "Pisze tytuły, opisy i hasztagi pod każdą platformę",
+          "Planuje tydzień postów w jednej sesji",
+          "Śledzi rzeczywisty status każdego posta na każdej platformie"
+        ],
+        "analyzes": [
+          "Możliwości każdego podłączonego konta",
+          "Twój kalendarz",
+          "Potwierdzenia z każdej platformy"
+        ],
         "feeds": "Opublikowane posty zaczynają zbierać komentarze i wyniki dla dwóch kolejnych działów.",
         "feature": "Kalendarz — opublikuj teraz, zaplanuj albo pobierz."
       },
@@ -301,8 +359,16 @@
         "input": "Komentarze pod twoimi postami",
         "output": "Szkice odpowiedzi i nowe pomysły na filmy",
         "example": "Powtarzające się pytanie jednym dotknięciem staje się scenariuszem Pytanie + odpowiedź.",
-        "work": ["Oznacza komentarze: pytania, leady, obiekcje, opinie", "Przygotowuje szkice odpowiedzi w twoim stylu — do twojej akceptacji", "Zamienia dobre pytania w nowe filmy"],
-        "analyzes": ["Treść komentarza i film, którego dotyczy", "Twój Profil firmy", "Pytania, które zadaje wiele osób"],
+        "work": [
+          "Oznacza komentarze: pytania, leady, obiekcje, opinie",
+          "Przygotowuje szkice odpowiedzi w twoim stylu — do twojej akceptacji",
+          "Zamienia dobre pytania w nowe filmy"
+        ],
+        "analyzes": [
+          "Treść komentarza i film, którego dotyczy",
+          "Twój Profil firmy",
+          "Pytania, które zadaje wiele osób"
+        ],
         "feeds": "Przekazuje pytania odbiorców do Analizy niszy jako świeże dowody.",
         "feature": "Społeczność — jedna skrzynka dla wszystkich platform."
       },
@@ -312,8 +378,16 @@
         "input": "Wyniki opublikowanych postów",
         "output": "Rekomendacje na kolejną rundę",
         "example": "Twoje filmy obalające mity dłużej utrzymują uwagę. Propozycja: trzy kolejne na pokrewne tematy.",
-        "work": ["Zbiera metryki udostępniane przez każdą platformę", "Porównuje tematy, hooki i formaty", "Podpowiada, co powtórzyć, co przerobić, a czego spróbować"],
-        "analyzes": ["Wyświetlenia, czas oglądania i zaangażowanie — tam, gdzie są dostępne", "Użyte przez ciebie hooki i formaty", "Pytania odbiorców, które zostały bez odpowiedzi"],
+        "work": [
+          "Zbiera metryki udostępniane przez każdą platformę",
+          "Porównuje tematy, hooki i formaty",
+          "Podpowiada, co powtórzyć, co przerobić, a czego spróbować"
+        ],
+        "analyzes": [
+          "Wyświetlenia, czas oglądania i zaangażowanie — tam, gdzie są dostępne",
+          "Użyte przez ciebie hooki i formaty",
+          "Pytania odbiorców, które zostały bez odpowiedzi"
+        ],
         "feeds": "Zamyka pętlę: każdy opublikowany film sprawia, że kolejna runda researchu jest mądrzejsza.",
         "feature": "Analityka — odpowiedzi prostym językiem, a nie dashboardy."
       }
@@ -335,89 +409,361 @@
       "name": "Agenci nieruchomości",
       "h1": "Jeden agent. Cały zespół contentowy od nieruchomości.",
       "sub": "Bądź agentem, którego kupujący i sprzedający znają jeszcze przed pierwszą rozmową. Twój zespół AI przygotowuje treści. Ty wnosisz znajomość lokalnego rynku.",
-      "problems": ["Dni wypełniają ci prezentacje, telefony i papiery. Treści czekają na wolny wieczór, który nigdy nie nadchodzi.", "Wrzucasz ofertę, zbierasz kilka polubień i nic więcej się nie dzieje.", "Oferty zdobywają ci agenci, których ludzie ciągle widzą w sieci."],
-      "outcomes": ["Scenariusze oparte na pytaniach, które naprawdę zadają lokalni kupujący i sprzedający.", "Seria filmów nagrana między spotkaniami, prosto z telefonu.", "Stała obecność w twojej okolicy, która pracuje, gdy ty pokazujesz mieszkania."],
-      "objections": [{"q": "Nie czuję się swobodnie przed kamerą.", "a": "Czytasz scenariusz napisany twoimi słowami z promptera, który podąża za twoim głosem. Każdy fragment możesz powtórzyć tyle razy, ile chcesz."}, {"q": "Mój rynek jest lokalny. Czy treści będą do niego pasować?", "a": "Research i scenariusze powstają dla wybranego przez ciebie rynku i języka, a nie jako tłumaczenie z innego miejsca."}, {"q": "Publikuję już oferty. Czy to nie wystarczy?", "a": "Oferty trafiają do osób gotowych kupić dziś. Filmy edukacyjne budują zaufanie wszystkich, którzy będą kupować lub sprzedawać później."}],
-      "ideas": ["Trzy rzeczy do sprawdzenia przed zakupem mieszkania", "Ile naprawdę jest warte twoje mieszkanie i dlaczego wyceny online się mylą", "Koszty zakupu, o których nikt nie mówi", "Jak przygotować mieszkanie do sprzedaży w jeden weekend"],
-      "hooks": ["Nie kupuj mieszkania, zanim nie sprawdzisz tych trzech rzeczy.", "Większość sprzedających traci pieniądze już w pierwszym tygodniu. Oto dlaczego.", "To pytanie chcę usłyszeć od każdego kupującego."],
-      "questions": ["Jaki jest największy błąd osób kupujących pierwsze mieszkanie?", "Czy teraz jest dobry moment na sprzedaż?", "Ile pieniędzy trzeba mieć oprócz samej ceny?"]
+      "problems": [
+        "Dni wypełniają ci prezentacje, telefony i papiery. Treści czekają na wolny wieczór, który nigdy nie nadchodzi.",
+        "Wrzucasz ofertę, zbierasz kilka polubień i nic więcej się nie dzieje.",
+        "Oferty zdobywają ci agenci, których ludzie ciągle widzą w sieci."
+      ],
+      "outcomes": [
+        "Scenariusze oparte na pytaniach, które naprawdę zadają lokalni kupujący i sprzedający.",
+        "Seria filmów nagrana między spotkaniami, prosto z telefonu.",
+        "Stała obecność w twojej okolicy, która pracuje, gdy ty pokazujesz mieszkania."
+      ],
+      "objections": [
+        {
+          "q": "Nie czuję się swobodnie przed kamerą.",
+          "a": "Czytasz scenariusz napisany twoimi słowami z promptera, który podąża za twoim głosem. Każdy fragment możesz powtórzyć tyle razy, ile chcesz."
+        },
+        {
+          "q": "Mój rynek jest lokalny. Czy treści będą do niego pasować?",
+          "a": "Research i scenariusze powstają dla wybranego przez ciebie rynku i języka, a nie jako tłumaczenie z innego miejsca."
+        },
+        {
+          "q": "Publikuję już oferty. Czy to nie wystarczy?",
+          "a": "Oferty trafiają do osób gotowych kupić dziś. Filmy edukacyjne budują zaufanie wszystkich, którzy będą kupować lub sprzedawać później."
+        }
+      ],
+      "ideas": [
+        "Trzy rzeczy do sprawdzenia przed zakupem mieszkania",
+        "Ile naprawdę jest warte twoje mieszkanie i dlaczego wyceny online się mylą",
+        "Koszty zakupu, o których nikt nie mówi",
+        "Jak przygotować mieszkanie do sprzedaży w jeden weekend"
+      ],
+      "hooks": [
+        "Nie kupuj mieszkania, zanim nie sprawdzisz tych trzech rzeczy.",
+        "Większość sprzedających traci pieniądze już w pierwszym tygodniu. Oto dlaczego.",
+        "To pytanie chcę usłyszeć od każdego kupującego."
+      ],
+      "questions": [
+        "Jaki jest największy błąd osób kupujących pierwsze mieszkanie?",
+        "Czy teraz jest dobry moment na sprzedaż?",
+        "Ile pieniędzy trzeba mieć oprócz samej ceny?"
+      ]
     },
     "freelancers": {
       "name": "Freelancerzy",
       "h1": "Jeden freelancer. Cały zespół contentowy.",
       "sub": "Przestań polegać wyłącznie na poleceniach. Pokaż swój sposób myślenia w krótkich filmach i pozwól, żeby właściwi klienci sami do ciebie przychodzili.",
-      "problems": ["Praca dla klientów zawsze jest na pierwszym miejscu, więc własny marketing ląduje na ostatnim.", "Twoje dochody zależą od kilku poleceń i jednej lub dwóch platform.", "Znasz swój fach, ale nie wiesz, co o nim publikować."],
-      "outcomes": ["Pomysły wzięte z pytań, które twoi idealni klienci zadają, zanim kogoś zatrudnią.", "Miesiąc filmów nagrany podczas jednej skupionej sesji.", "Klienci, którzy przychodzą, wiedząc już, jak pracujesz i za co bierzesz pieniądze."],
-      "objections": [{"q": "Nie mam na to czasu.", "a": "Twoja część to wybór scenariuszy, nagranie i akceptacja. Research, pisanie i montaż są zrobione za ciebie."}, {"q": "Moja nisza jest zbyt wąska.", "a": "Wąskie nisze dobrze sprawdzają się w krótkich filmach, bo konkretne pytania trafiają do konkretnych ludzi."}, {"q": "Nie chcę tańczyć ani gonić za trendami.", "a": "Nie musisz. Formaty są tu proste: mocne pierwsze zdanie i przydatna treść albo pytanie i twoja odpowiedź."}],
-      "ideas": ["Co naprawdę robi profesjonalista, a co pomija tani wykonawca", "Jak napisać brief dla freelancera, żeby projekt poszedł dobrze", "Trzy sygnały, że projekt przekroczy budżet", "O co pytam każdego klienta, zanim wyślę wycenę"],
-      "hooks": ["Zanim zatrudnisz freelancera, zadaj to jedno pytanie.", "Dlatego najtańsza wycena kosztuje najwięcej.", "Nie biorę tego projektu. Oto dlaczego."],
-      "questions": ["Skąd mam wiedzieć, jaka cena jest uczciwa?", "Co powinien zawierać dobry brief?", "Ile powinien trwać taki projekt?"]
+      "problems": [
+        "Praca dla klientów zawsze jest na pierwszym miejscu, więc własny marketing ląduje na ostatnim.",
+        "Twoje dochody zależą od kilku poleceń i jednej lub dwóch platform.",
+        "Znasz swój fach, ale nie wiesz, co o nim publikować."
+      ],
+      "outcomes": [
+        "Pomysły wzięte z pytań, które twoi idealni klienci zadają, zanim kogoś zatrudnią.",
+        "Miesiąc filmów nagrany podczas jednej skupionej sesji.",
+        "Klienci, którzy przychodzą, wiedząc już, jak pracujesz i za co bierzesz pieniądze."
+      ],
+      "objections": [
+        {
+          "q": "Nie mam na to czasu.",
+          "a": "Twoja część to wybór scenariuszy, nagranie i akceptacja. Research, pisanie i montaż są zrobione za ciebie."
+        },
+        {
+          "q": "Moja nisza jest zbyt wąska.",
+          "a": "Wąskie nisze dobrze sprawdzają się w krótkich filmach, bo konkretne pytania trafiają do konkretnych ludzi."
+        },
+        {
+          "q": "Nie chcę tańczyć ani gonić za trendami.",
+          "a": "Nie musisz. Formaty są tu proste: mocne pierwsze zdanie i przydatna treść albo pytanie i twoja odpowiedź."
+        }
+      ],
+      "ideas": [
+        "Co naprawdę robi profesjonalista, a co pomija tani wykonawca",
+        "Jak napisać brief dla freelancera, żeby projekt poszedł dobrze",
+        "Trzy sygnały, że projekt przekroczy budżet",
+        "O co pytam każdego klienta, zanim wyślę wycenę"
+      ],
+      "hooks": [
+        "Zanim zatrudnisz freelancera, zadaj to jedno pytanie.",
+        "Dlatego najtańsza wycena kosztuje najwięcej.",
+        "Nie biorę tego projektu. Oto dlaczego."
+      ],
+      "questions": [
+        "Skąd mam wiedzieć, jaka cena jest uczciwa?",
+        "Co powinien zawierać dobry brief?",
+        "Ile powinien trwać taki projekt?"
+      ]
     },
     "lawyers": {
       "name": "Prawnicy",
       "h1": "Jeden prawnik. Cały zespół social media.",
       "sub": "Ludzie szukają odpowiedzi na długo przed tym, zanim zaczną szukać prawnika. Bądź osobą, która tłumaczy to jasno.",
-      "problems": ["Praca dla klientów nie zostawia czasu na planowanie, pisanie i montaż treści.", "W krótkiej formie łatwo o błąd w kwestiach prawnych, więc ich unikasz.", "Potencjalni klienci wybierają prawnika, którego już widzieli, gdy tłumaczył ich problem."],
-      "outcomes": ["Scenariusze oparte na pytaniach, które klienci zadają na pierwszych konsultacjach.", "Jasne, wyważone wyjaśnienia, które sprawdzasz, zanim cokolwiek zostanie nagrane.", "Rozpoznawalny, profesjonalny wizerunek bez zatrudniania agencji."],
-      "objections": [{"q": "Czy mogę to robić w zgodzie z zasadami etyki zawodowej?", "a": "Kontrola zostaje po twojej stronie. Scenariusze to szkice do twojej weryfikacji, pisane jako ogólna edukacja, a nie indywidualna porada. Zasady dotyczące reklamy różnią się w zależności od kraju i samorządu zawodowego, więc to ty decydujesz, co wypada opublikować."}, {"q": "AI popełnia błędy prawne.", "a": "Dlatego fakty i sugestie AI są od siebie oddzielone, źródła są podawane tam, gdzie są dostępne, a nic nie zostaje nagrane ani opublikowane bez twojej zgody."}, {"q": "Czy to będzie wyglądać wystarczająco poważnie?", "a": "Twój Brand Kit wyznacza spokojny, profesjonalny styl: twoje kolory, twój font, czyste napisy."}],
-      "ideas": ["Co zrobić w ciągu pierwszych 24 godzin po otrzymaniu pisma z sądu", "Trzy zapisy do sprawdzenia przed podpisaniem umowy najmu", "Do czego służy pierwsza konsultacja i jak się do niej przygotować", "Popularne mity o dziedziczeniu"],
-      "hooks": ["Nie podpisuj tej umowy, zanim nie sprawdzisz tego zapisu.", "Przez ten błąd ludzie przegrywają sprawę, zanim ona się zacznie.", "Na to prawnik patrzy w pierwszej kolejności."],
-      "questions": ["Czy potrzebuję do tego prawnika, czy poradzę sobie bez niego?", "Ile zwykle kosztuje taka sprawa?", "Co zabrać na pierwsze spotkanie?"]
+      "problems": [
+        "Praca dla klientów nie zostawia czasu na planowanie, pisanie i montaż treści.",
+        "W krótkiej formie łatwo o błąd w kwestiach prawnych, więc ich unikasz.",
+        "Potencjalni klienci wybierają prawnika, którego już widzieli, gdy tłumaczył ich problem."
+      ],
+      "outcomes": [
+        "Scenariusze oparte na pytaniach, które klienci zadają na pierwszych konsultacjach.",
+        "Jasne, wyważone wyjaśnienia, które sprawdzasz, zanim cokolwiek zostanie nagrane.",
+        "Rozpoznawalny, profesjonalny wizerunek bez zatrudniania agencji."
+      ],
+      "objections": [
+        {
+          "q": "Czy mogę to robić w zgodzie z zasadami etyki zawodowej?",
+          "a": "Kontrola zostaje po twojej stronie. Scenariusze to szkice do twojej weryfikacji, pisane jako ogólna edukacja, a nie indywidualna porada. Zasady dotyczące reklamy różnią się w zależności od kraju i samorządu zawodowego, więc to ty decydujesz, co wypada opublikować."
+        },
+        {
+          "q": "AI popełnia błędy prawne.",
+          "a": "Dlatego fakty i sugestie AI są od siebie oddzielone, źródła są podawane tam, gdzie są dostępne, a nic nie zostaje nagrane ani opublikowane bez twojej zgody."
+        },
+        {
+          "q": "Czy to będzie wyglądać wystarczająco poważnie?",
+          "a": "Twój Brand Kit wyznacza spokojny, profesjonalny styl: twoje kolory, twój font, czyste napisy."
+        }
+      ],
+      "ideas": [
+        "Co zrobić w ciągu pierwszych 24 godzin po otrzymaniu pisma z sądu",
+        "Trzy zapisy do sprawdzenia przed podpisaniem umowy najmu",
+        "Do czego służy pierwsza konsultacja i jak się do niej przygotować",
+        "Popularne mity o dziedziczeniu"
+      ],
+      "hooks": [
+        "Nie podpisuj tej umowy, zanim nie sprawdzisz tego zapisu.",
+        "Przez ten błąd ludzie przegrywają sprawę, zanim ona się zacznie.",
+        "Na to prawnik patrzy w pierwszej kolejności."
+      ],
+      "questions": [
+        "Czy potrzebuję do tego prawnika, czy poradzę sobie bez niego?",
+        "Ile zwykle kosztuje taka sprawa?",
+        "Co zabrać na pierwsze spotkanie?"
+      ]
     },
     "therapists": {
       "name": "Terapeuci i psycholodzy",
       "h1": "Jeden terapeuta. Cały zespół contentowy.",
       "sub": "Pomóż ludziom zrozumieć, czym jest terapia, zanim umówią pierwszą sesję. Spokojne, odpowiedzialne treści, przygotowane za ciebie.",
-      "problems": ["Po całym dniu sesji nie masz już siły na social media.", "Obawiasz się, że coś, co powiesz, zostanie odebrane jako diagnoza.", "Osoby, które potrzebują wsparcia, często nie wiedzą, jakie formy pomocy istnieją."],
-      "outcomes": ["Łagodne, edukacyjne scenariusze, które wyjaśniają i nigdy nie diagnozują.", "Sesje nagraniowe na tyle krótkie, że mieszczą się między wizytami.", "Osoby, które odzywają się do ciebie, wiedząc już, jak pracujesz."],
-      "objections": [{"q": "Czy krótkie filmy pasują do mojego zawodu?", "a": "Psychoedukacja jest uznaną częścią tej pracy. Scenariusze są ogólne i edukacyjne, a każdy z nich zatwierdzasz. Zasady zawodowe i reklamowe różnią się w zależności od kraju, więc to ty decydujesz, co jest zgodne z twoimi."}, {"q": "A co z poufnością wobec klientów?", "a": "Treści nigdy nie powstają na podstawie materiałów od klientów. Komentarze wykorzystywane jako inspiracja są domyślnie anonimizowane."}, {"q": "Komentarze bywają delikatne.", "a": "Odpowiedzi to wyłącznie szkice do twojej akceptacji, a wrażliwe komentarze są oznaczane jako wymagające twojej osobistej uwagi."}],
-      "ideas": ["Jak naprawdę wygląda pierwsza sesja terapii", "Czym różnią się psycholog, terapeuta i psychiatra", "Trzy sygnały, że być może warto z kimś porozmawiać", "Jak wspierać bliską osobę, której jest trudno"],
-      "hooks": ["Tak naprawdę wygląda pierwsza sesja terapii.", "Nie potrzebujesz kryzysu, żeby zacząć terapię.", "O to ludzie boją się zapytać terapeutę."],
-      "questions": ["Skąd mam wiedzieć, czy terapia jest dla mnie?", "Ile zwykle trwa terapia?", "A jeśli nie wiem, o czym mówić?"]
+      "problems": [
+        "Po całym dniu sesji nie masz już siły na social media.",
+        "Obawiasz się, że coś, co powiesz, zostanie odebrane jako diagnoza.",
+        "Osoby, które potrzebują wsparcia, często nie wiedzą, jakie formy pomocy istnieją."
+      ],
+      "outcomes": [
+        "Łagodne, edukacyjne scenariusze, które wyjaśniają i nigdy nie diagnozują.",
+        "Sesje nagraniowe na tyle krótkie, że mieszczą się między wizytami.",
+        "Osoby, które odzywają się do ciebie, wiedząc już, jak pracujesz."
+      ],
+      "objections": [
+        {
+          "q": "Czy krótkie filmy pasują do mojego zawodu?",
+          "a": "Psychoedukacja jest uznaną częścią tej pracy. Scenariusze są ogólne i edukacyjne, a każdy z nich zatwierdzasz. Zasady zawodowe i reklamowe różnią się w zależności od kraju, więc to ty decydujesz, co jest zgodne z twoimi."
+        },
+        {
+          "q": "A co z poufnością wobec klientów?",
+          "a": "Treści nigdy nie powstają na podstawie materiałów od klientów. Komentarze wykorzystywane jako inspiracja są domyślnie anonimizowane."
+        },
+        {
+          "q": "Komentarze bywają delikatne.",
+          "a": "Odpowiedzi to wyłącznie szkice do twojej akceptacji, a wrażliwe komentarze są oznaczane jako wymagające twojej osobistej uwagi."
+        }
+      ],
+      "ideas": [
+        "Jak naprawdę wygląda pierwsza sesja terapii",
+        "Czym różnią się psycholog, terapeuta i psychiatra",
+        "Trzy sygnały, że być może warto z kimś porozmawiać",
+        "Jak wspierać bliską osobę, której jest trudno"
+      ],
+      "hooks": [
+        "Tak naprawdę wygląda pierwsza sesja terapii.",
+        "Nie potrzebujesz kryzysu, żeby zacząć terapię.",
+        "O to ludzie boją się zapytać terapeutę."
+      ],
+      "questions": [
+        "Skąd mam wiedzieć, czy terapia jest dla mnie?",
+        "Ile zwykle trwa terapia?",
+        "A jeśli nie wiem, o czym mówić?"
+      ]
     },
     "coaches": {
       "name": "Coachowie",
       "h1": "Jeden coach. Cały zespół contentowy.",
       "sub": "Twoja metoda zmienia wyniki ludzi. Pokazuj ją co tydzień, nie robiąc z treści drugiego etatu.",
-      "problems": ["Publikujesz zrywami, a potem znikasz na tygodnie, gdy potrzebują cię klienci.", "Twój profil wygląda jak profil każdego innego coacha.", "Codziennie dajesz wartość na sesjach, ale nic z tego nie dociera do nowych osób."],
-      "outcomes": ["Filary treści zbudowane na twojej metodzie i prawdziwych pytaniach twoich klientów.", "Stały tygodniowy rytm bez codziennego wysiłku.", "Odbiorcy, którzy rozumieją, czym wyróżnia się twoje podejście."],
-      "objections": [{"q": "Czy to będzie brzmiało jak ja?", "a": "Twój Profil firmy oddaje twój ton, a każdy scenariusz możesz edytować. Prompter podąża za tobą nawet wtedy, gdy mówisz coś innymi słowami."}, {"q": "Pomysłów mam już mnóstwo.", "a": "Dodaj je. Twoje własne pomysły przechodzą tę samą drogę: scenariusz, nagranie, montaż, publikacja."}, {"q": "Nie mogę opowiadać historii klientów.", "a": "Nie musisz. System nie wymyśla opinii ani rezultatów i opiera się na ogólnych, edukacyjnych formatach."}],
-      "ideas": ["Jeden nawyk, który ułatwia osiągnięcie każdego innego celu", "Dlaczego motywacja zawodzi i co zbudować zamiast niej", "Prosty przegląd tygodnia, który zajmie ci dziesięć minut", "Błąd, który widzę na prawie każdej pierwszej sesji"],
-      "hooks": ["Przestań wyznaczać cele w ten sposób.", "Dlatego ciągle zaczynasz od nowa.", "Spróbuj tego przez tydzień i zobacz, co się zmieni."],
-      "questions": ["Jak zachować regularność, gdy tracę motywację?", "Od czego zacząć, gdy wszystko wydaje się pilne?", "Po czym poznam, że coaching działa?"]
+      "problems": [
+        "Publikujesz zrywami, a potem znikasz na tygodnie, gdy potrzebują cię klienci.",
+        "Twój profil wygląda jak profil każdego innego coacha.",
+        "Codziennie dajesz wartość na sesjach, ale nic z tego nie dociera do nowych osób."
+      ],
+      "outcomes": [
+        "Filary treści zbudowane na twojej metodzie i prawdziwych pytaniach twoich klientów.",
+        "Stały tygodniowy rytm bez codziennego wysiłku.",
+        "Odbiorcy, którzy rozumieją, czym wyróżnia się twoje podejście."
+      ],
+      "objections": [
+        {
+          "q": "Czy to będzie brzmiało jak ja?",
+          "a": "Twój Profil firmy oddaje twój ton, a każdy scenariusz możesz edytować. Prompter podąża za tobą nawet wtedy, gdy mówisz coś innymi słowami."
+        },
+        {
+          "q": "Pomysłów mam już mnóstwo.",
+          "a": "Dodaj je. Twoje własne pomysły przechodzą tę samą drogę: scenariusz, nagranie, montaż, publikacja."
+        },
+        {
+          "q": "Nie mogę opowiadać historii klientów.",
+          "a": "Nie musisz. System nie wymyśla opinii ani rezultatów i opiera się na ogólnych, edukacyjnych formatach."
+        }
+      ],
+      "ideas": [
+        "Jeden nawyk, który ułatwia osiągnięcie każdego innego celu",
+        "Dlaczego motywacja zawodzi i co zbudować zamiast niej",
+        "Prosty przegląd tygodnia, który zajmie ci dziesięć minut",
+        "Błąd, który widzę na prawie każdej pierwszej sesji"
+      ],
+      "hooks": [
+        "Przestań wyznaczać cele w ten sposób.",
+        "Dlatego ciągle zaczynasz od nowa.",
+        "Spróbuj tego przez tydzień i zobacz, co się zmieni."
+      ],
+      "questions": [
+        "Jak zachować regularność, gdy tracę motywację?",
+        "Od czego zacząć, gdy wszystko wydaje się pilne?",
+        "Po czym poznam, że coaching działa?"
+      ]
     },
     "consultants": {
       "name": "Konsultanci",
       "h1": "Jeden konsultant. Cały zespół contentowy.",
       "sub": "Twoja wiedza to twój produkt. Pokazuj ją decydentom co tydzień — bez działu marketingu.",
-      "problems": ["Twój lejek zależy od sieci kontaktów, a sieć kontaktów ma swoje granice.", "Piszesz długie posty, które zajmują godziny i docierają do niewielu osób.", "Potencjalni klienci nie potrafią odróżnić twojej wiedzy od prezentacji konkurenta."],
-      "outcomes": ["Krótkie, konkretne filmy, które pokazują, jak myślisz o problemach swoich klientów.", "Research, który śledzi, o co twój rynek pyta właśnie teraz.", "Rozmowy, które zaczynają się od słów „Znam twoje filmy”."],
-      "objections": [{"q": "Moi klienci to kadra zarządzająca. Czy oni oglądają krótkie filmy?", "a": "Format ma mniejsze znaczenie niż pytanie, na które odpowiadasz. Sam wybierasz platformy, w tym LinkedIn, a ton pozostaje profesjonalny."}, {"q": "Moje tematy są złożone.", "a": "Jeden film odpowiada na jedno pytanie. Złożone tematy stają się serią, a właśnie to buduje autorytet."}, {"q": "Nie mogę ujawniać danych klientów.", "a": "Scenariusze opierają się na ogólnych wzorcach i twoim własnym punkcie widzenia. Dane twojej przestrzeni roboczej są prywatne i nie są udostępniane innym klientom."}],
-      "ideas": ["Pytanie, które trzeba zadać przed każdym projektem transformacji", "Trzy liczby, które każdy założyciel powinien znać na pamięć", "Dlaczego większość strategii upada w drugim kwartale", "Jak wygląda dobre pierwsze 30 dni pracy z konsultantem"],
-      "hooks": ["Większość firm mierzy nie to, co trzeba.", "Zanim zatrudnisz konsultanta, zrób najpierw to.", "Ten slajd kosztował firmy więcej niż jakakolwiek nietrafiona rekrutacja."],
-      "questions": ["Kiedy warto sięgnąć po konsultanta?", "Jak zmierzyć, czy projekt się udał?", "Co powinniśmy przygotować przed startem?"]
+      "problems": [
+        "Twój lejek zależy od sieci kontaktów, a sieć kontaktów ma swoje granice.",
+        "Piszesz długie posty, które zajmują godziny i docierają do niewielu osób.",
+        "Potencjalni klienci nie potrafią odróżnić twojej wiedzy od prezentacji konkurenta."
+      ],
+      "outcomes": [
+        "Krótkie, konkretne filmy, które pokazują, jak myślisz o problemach swoich klientów.",
+        "Research, który śledzi, o co twój rynek pyta właśnie teraz.",
+        "Rozmowy, które zaczynają się od słów „Znam twoje filmy”."
+      ],
+      "objections": [
+        {
+          "q": "Moi klienci to kadra zarządzająca. Czy oni oglądają krótkie filmy?",
+          "a": "Format ma mniejsze znaczenie niż pytanie, na które odpowiadasz. Sam wybierasz platformy, w tym LinkedIn, a ton pozostaje profesjonalny."
+        },
+        {
+          "q": "Moje tematy są złożone.",
+          "a": "Jeden film odpowiada na jedno pytanie. Złożone tematy stają się serią, a właśnie to buduje autorytet."
+        },
+        {
+          "q": "Nie mogę ujawniać danych klientów.",
+          "a": "Scenariusze opierają się na ogólnych wzorcach i twoim własnym punkcie widzenia. Dane twojej przestrzeni roboczej są prywatne i nie są udostępniane innym klientom."
+        }
+      ],
+      "ideas": [
+        "Pytanie, które trzeba zadać przed każdym projektem transformacji",
+        "Trzy liczby, które każdy założyciel powinien znać na pamięć",
+        "Dlaczego większość strategii upada w drugim kwartale",
+        "Jak wygląda dobre pierwsze 30 dni pracy z konsultantem"
+      ],
+      "hooks": [
+        "Większość firm mierzy nie to, co trzeba.",
+        "Zanim zatrudnisz konsultanta, zrób najpierw to.",
+        "Ten slajd kosztował firmy więcej niż jakakolwiek nietrafiona rekrutacja."
+      ],
+      "questions": [
+        "Kiedy warto sięgnąć po konsultanta?",
+        "Jak zmierzyć, czy projekt się udał?",
+        "Co powinniśmy przygotować przed startem?"
+      ]
     },
     "localBusinesses": {
       "name": "Właściciele lokalnych firm",
       "h1": "Jeden właściciel. Cały zespół social media.",
       "sub": "Ty przez cały dzień prowadzisz biznes. Twój zespół AI dba o to, żeby okolica o nim wiedziała.",
-      "problems": ["Jesteś właścicielem, kierownikiem i obsługą w jednym. Social media zaczynają się po zamknięciu.", "Od czasu do czasu wrzucasz zdjęcie i widzi je ciągle ta sama garstka osób.", "Firma z tej samej ulicy ciągle wyświetla się ludziom w telefonach."],
-      "outcomes": ["Proste pomysły na filmy oparte na tym, o co pytają i czego szukają lokalni klienci.", "Filmy nagrane telefonem, u ciebie w lokalu, w kilka minut.", "Regularne posty, dzięki którym widzą cię ludzie z okolicy."],
-      "objections": [{"q": "Nie znam się na technologii.", "a": "Jeśli potrafisz przeczytać tekst na głos do telefonu, poradzisz sobie. Aplikacja zawsze pokazuje jeden kolejny krok."}, {"q": "Czy mnie na to stać?", "a": "Okres próbny jest darmowy i nie wymaga karty, więc zobaczysz prawdziwe efekty, zanim cokolwiek postanowisz."}, {"q": "O czym miałbym w ogóle mówić?", "a": "To pierwsza rzecz, którą rozwiązuje twój zespół AI. Dostajesz gotowe scenariusze oparte na twojej firmie."}],
-      "ideas": ["Jak wybrać produkt dopasowany do swoich potrzeb", "Zaglądamy za kulisy: jak przygotowujemy każde zamówienie", "Trzy błędy, które klienci popełniają, zanim do nas trafią", "Co zmieniło się w naszej ofercie w tym sezonie"],
-      "hooks": ["Zanim to kupisz, sprawdź jedną rzecz.", "Tak wygląda nasz dzień, zanim otworzymy drzwi.", "Słyszymy to pytanie codziennie."],
-      "questions": ["Na co zwrócić uwagę przy wyborze?", "Ile to trwa?", "Czy trzeba się wcześniej umawiać?"]
+      "problems": [
+        "Jesteś właścicielem, kierownikiem i obsługą w jednym. Social media zaczynają się po zamknięciu.",
+        "Od czasu do czasu wrzucasz zdjęcie i widzi je ciągle ta sama garstka osób.",
+        "Firma z tej samej ulicy ciągle wyświetla się ludziom w telefonach."
+      ],
+      "outcomes": [
+        "Proste pomysły na filmy oparte na tym, o co pytają i czego szukają lokalni klienci.",
+        "Filmy nagrane telefonem, u ciebie w lokalu, w kilka minut.",
+        "Regularne posty, dzięki którym widzą cię ludzie z okolicy."
+      ],
+      "objections": [
+        {
+          "q": "Nie znam się na technologii.",
+          "a": "Jeśli potrafisz przeczytać tekst na głos do telefonu, poradzisz sobie. Aplikacja zawsze pokazuje jeden kolejny krok."
+        },
+        {
+          "q": "Czy mnie na to stać?",
+          "a": "Okres próbny jest darmowy i nie wymaga karty, więc zobaczysz prawdziwe efekty, zanim cokolwiek postanowisz."
+        },
+        {
+          "q": "O czym miałbym w ogóle mówić?",
+          "a": "To pierwsza rzecz, którą rozwiązuje twój zespół AI. Dostajesz gotowe scenariusze oparte na twojej firmie."
+        }
+      ],
+      "ideas": [
+        "Jak wybrać produkt dopasowany do swoich potrzeb",
+        "Zaglądamy za kulisy: jak przygotowujemy każde zamówienie",
+        "Trzy błędy, które klienci popełniają, zanim do nas trafią",
+        "Co zmieniło się w naszej ofercie w tym sezonie"
+      ],
+      "hooks": [
+        "Zanim to kupisz, sprawdź jedną rzecz.",
+        "Tak wygląda nasz dzień, zanim otworzymy drzwi.",
+        "Słyszymy to pytanie codziennie."
+      ],
+      "questions": [
+        "Na co zwrócić uwagę przy wyborze?",
+        "Ile to trwa?",
+        "Czy trzeba się wcześniej umawiać?"
+      ]
     },
     "soloFounders": {
       "name": "Solo founderzy",
       "h1": "Jeden founder. Cały zespół social media.",
       "sub": "Ty budujesz produkt. Twój zespół AI równolegle buduje dla niego publiczność.",
-      "problems": ["Każda godzina poświęcona treściom to godzina zabrana produktowi.", "Wiesz, że warto budować publicznie, ale nigdy nie wychodzisz poza pierwszy post.", "Płatne pozyskiwanie klientów jest drogie, a twojego nazwiska jeszcze nikt nie zna."],
-      "outcomes": ["Plan treści powiązany z problemem, który rozwiązuje twój produkt.", "Filmy z founderem w roli głównej, nagrywane w jednej serii na tydzień.", "Feedback z komentarzy, który trafia prosto do nowych treści."],
-      "objections": [{"q": "Powinienem skupić się na produkcie.", "a": "Zgoda. Dlatego twoja część sprowadza się do wyboru, nagrania i akceptacji."}, {"q": "Moi odbiorcy są w innym kraju.", "a": "Język interfejsu, język treści i rynek docelowy to osobne ustawienia. Twórz treści na rynek, na którym sprzedajesz."}, {"q": "Jest za wcześnie. Nie mam jeszcze klientów.", "a": "Treści o problemie, który rozwiązujesz, działają jeszcze przed startem — i pokazują, na co reaguje twój rynek."}],
-      "ideas": ["Problem, który rozwiązuję — w sześćdziesiąt sekund", "Czego nauczyło mnie pierwszych dziesięć rozmów z użytkownikami", "Dlaczego ta funkcja jednak nie powstanie", "Najprostszy sposób, żeby wyjaśnić, co robimy"],
-      "hooks": ["Rzucam etat, żeby rozwiązać ten jeden problem.", "Tego nikt ci nie powie o startowaniu w pojedynkę.", "O mały włos, a powstałby nie ten produkt."],
-      "questions": ["Skąd pomysł na tę firmę?", "Dla kogo jest ten produkt?", "Co jest najtrudniejsze w budowaniu w pojedynkę?"]
+      "problems": [
+        "Każda godzina poświęcona treściom to godzina zabrana produktowi.",
+        "Wiesz, że warto budować publicznie, ale nigdy nie wychodzisz poza pierwszy post.",
+        "Płatne pozyskiwanie klientów jest drogie, a twojego nazwiska jeszcze nikt nie zna."
+      ],
+      "outcomes": [
+        "Plan treści powiązany z problemem, który rozwiązuje twój produkt.",
+        "Filmy z founderem w roli głównej, nagrywane w jednej serii na tydzień.",
+        "Feedback z komentarzy, który trafia prosto do nowych treści."
+      ],
+      "objections": [
+        {
+          "q": "Powinienem skupić się na produkcie.",
+          "a": "Zgoda. Dlatego twoja część sprowadza się do wyboru, nagrania i akceptacji."
+        },
+        {
+          "q": "Moi odbiorcy są w innym kraju.",
+          "a": "Język interfejsu, język treści i rynek docelowy to osobne ustawienia. Twórz treści na rynek, na którym sprzedajesz."
+        },
+        {
+          "q": "Jest za wcześnie. Nie mam jeszcze klientów.",
+          "a": "Treści o problemie, który rozwiązujesz, działają jeszcze przed startem — i pokazują, na co reaguje twój rynek."
+        }
+      ],
+      "ideas": [
+        "Problem, który rozwiązuję — w sześćdziesiąt sekund",
+        "Czego nauczyło mnie pierwszych dziesięć rozmów z użytkownikami",
+        "Dlaczego ta funkcja jednak nie powstanie",
+        "Najprostszy sposób, żeby wyjaśnić, co robimy"
+      ],
+      "hooks": [
+        "Rzucam etat, żeby rozwiązać ten jeden problem.",
+        "Tego nikt ci nie powie o startowaniu w pojedynkę.",
+        "O mały włos, a powstałby nie ten produkt."
+      ],
+      "questions": [
+        "Skąd pomysł na tę firmę?",
+        "Dla kogo jest ten produkt?",
+        "Co jest najtrudniejsze w budowaniu w pojedynkę?"
+      ]
     }
   },
   "pricing": {
@@ -683,7 +1029,8 @@
       "progress": "Postęp scenariusza",
       "micLevel": "Poziom mikrofonu",
       "tapToScroll": "Przeciągnij tekst, żeby go przesunąć",
-      "landscape": "Ustaw telefon pionowo, żeby nagrać pionowe wideo."
+      "landscape": "Ustaw telefon pionowo, żeby nagrać pionowe wideo.",
+      "noCredits": "Za mało kredytów AI na Voice Follow, więc prompter przełączył się na tryb: {mode}. Nagranie trwa bez zmian."
     },
     "placeholder": {
       "researchTitle": "Research",
@@ -759,7 +1106,17 @@
     "termsH1": "Regulamin",
     "privacyIntro": "Na tej stronie opiszemy, jakie dane zbiera OnePerson AI, w jakim celu, gdzie są przetwarzane oraz jak możesz uzyskać do nich dostęp lub je usunąć.",
     "termsIntro": "Na tej stronie opiszemy zasady korzystania z OnePerson AI, darmowego okresu próbnego, kredytów AI i subskrypcji.",
-    "privacyPoints": ["Dane konta i przestrzeni roboczej, które podajesz.", "Nagrania i dźwięk, w tym dźwięk wysyłany do dostawców rozpoznawania mowy, gdy Voice Follow jest włączony.", "Dane o użyciu i atrybucji, na przykład kampania, która cię tu przyprowadziła.", "Twoje prawa: dostęp, sprostowanie, eksport i usunięcie danych."],
-    "termsPoints": ["Darmowy okres próbny nie wymaga metody płatności i nigdy nie zamienia się automatycznie w płatny plan.", "Kredyty AI to kredyty produktowe bez wartości pieniężnej.", "Odpowiadasz za treści, które publikujesz.", "Możesz w każdej chwili usunąć swoje konto i dane."]
+    "privacyPoints": [
+      "Dane konta i przestrzeni roboczej, które podajesz.",
+      "Nagrania i dźwięk, w tym dźwięk wysyłany do dostawców rozpoznawania mowy, gdy Voice Follow jest włączony.",
+      "Dane o użyciu i atrybucji, na przykład kampania, która cię tu przyprowadziła.",
+      "Twoje prawa: dostęp, sprostowanie, eksport i usunięcie danych."
+    ],
+    "termsPoints": [
+      "Darmowy okres próbny nie wymaga metody płatności i nigdy nie zamienia się automatycznie w płatny plan.",
+      "Kredyty AI to kredyty produktowe bez wartości pieniężnej.",
+      "Odpowiadasz za treści, które publikujesz.",
+      "Możesz w każdej chwili usunąć swoje konto i dane."
+    ]
   }
 }

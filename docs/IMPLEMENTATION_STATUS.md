@@ -1,0 +1,59 @@
+# Implementation Status
+
+Last updated: 2026-11-30 (first iteration). This file states what is real, what is demo, and what is missing.
+
+## Verified in this iteration
+- `next build`: 142 static pages across 5 locales; TypeScript and ESLint clean.
+- `vitest`: 40 tests pass (alignment 21, ledger 7, translations 12).
+- Browser audit (Chromium): 8 page types × 5 locales × 4 widths (360/390/768/1440) — HTTP 200, no
+  horizontal overflow, no console errors, no untranslated keys.
+- Locale negotiation, hreflang, canonical, UTM preserved on language switch, first-touch attribution.
+- End-to-end in the browser with a fake camera: signup → onboarding (PL interface, DE content) →
+  Recording Studio → record → switch prompter modes while recording → review → accept → stored → listed
+  as Recorded.
+
+## Real and working
+- Design system, homepage, Social Media Team landing, 40 industry pages, blueprint page, pricing.
+- Blueprint Engine with desktop, mobile, full-diagram and static renderers, industry variants.
+- Five-language architecture and copy (AI-localized; not reviewed by native marketers).
+- Recording Studio: camera, recording, pause, countdown, batch, review, download, upload fallback.
+- Teleprompter: Constant speed and Manual modes; Script Alignment Engine.
+- Usage Ledger logic; SocialProvider interface; funnel event layer; SQL schema with RLS.
+
+## Demo mode (clearly labelled in the UI)
+- **Accounts:** no server auth. The workspace is stored in the browser; no password, no email, no
+  verification. Trial credits and expiry are simulated locally.
+- **Business Profile and scripts:** templates per industry and content language ("Sample content"),
+  not AI analysis of the user's website.
+- **Waitlist:** email stays in the browser.
+- **Credits:** ledger runs in the browser; not a security boundary.
+
+## Implemented but not verified against the live service
+- **ElevenLabs Scribe v2 Realtime** (token route, WebSocket session, audio pipeline, reconnects). Built
+  from the official SDK types; no API key was available.
+- **ElevenLabs TTS route** — request shape from memory.
+- **UploadPostProvider** — endpoints from the official client; response shapes marked unverified.
+- **Browser speech recognition fallback** — fails in headless Chromium; needs a real browser check.
+- **SQL migration** — never applied to a database.
+
+## Not built
+AI research, idea and script generation; website analysis; editing pipeline, captions, rendering,
+editors; publishing, calendar, community inbox, comment-to-content, performance; Stripe, plans,
+top-ups; full admin (users, usage, voices, providers, health); emails and notifications; explainer video;
+blueprint video engine; PDF/graphic export; kanban view; legal texts (placeholders marked as drafts).
+
+## Blockers and risks
+1. **Provider documentation could not be opened** from the build environment (network policy blocked
+   `elevenlabs.io`, `docs.upload-post.com`). Pricing, limits and commercial terms are unverified — see
+   PROVIDERS.md. Allow those hosts or review manually.
+2. **No API keys** (ElevenLabs, Upload-Post, LLM, Supabase, Stripe). Needed for the next iteration.
+3. **Voice Follow is unproven on real devices.** iOS Safari is the main technical risk (AudioContext +
+   MediaRecorder + WebSocket at once, memory on long takes).
+4. **Trial economics** depend on editing cost, which is unknown until the pipeline exists.
+5. **Upload-Post terms** for reselling in a multi-tenant SaaS and per-platform restrictions must be
+   confirmed before Phase 4.
+6. **Public launch gate:** do not send paid traffic until server auth, server-side ledger and at least
+   script → recording → edited video work end to end.
+
+## Environment variables
+See `.env.example`. Without any key the app runs fully in demo/fallback mode.

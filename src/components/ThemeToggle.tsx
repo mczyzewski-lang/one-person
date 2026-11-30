@@ -12,6 +12,8 @@ export function ThemeToggle() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem("op.theme");
+      // The stored choice is only readable after hydration (it lives in localStorage).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (stored === "light" || stored === "dark") setTheme(stored);
     } catch {}
   }, []);

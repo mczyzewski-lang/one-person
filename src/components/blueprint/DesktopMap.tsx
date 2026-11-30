@@ -3,12 +3,12 @@ import type { ResolvedBlueprint } from "@/lib/blueprint/types";
 import { blueprintIcons } from "./icons";
 
 const W = 1200;
-const H = 460;
+const H = 520;
 const COLS = 4;
 const NODE_W = 232;
-const NODE_H = 132;
+const NODE_H = 164;
 const cx = (col: number) => (W / COLS) * (col + 0.5);
-const cy = (row: number) => (row === 0 ? 110 : H - 110);
+const cy = (row: number) => (row === 0 ? 120 : H - 120);
 
 /**
  * Desktop renderer: the whole system as one loop. Node positions come from the
@@ -57,7 +57,7 @@ export function DesktopMap({ blueprint, selected, onSelect, visited }: {
         return (
           <button
             key={n.id} type="button" onClick={() => onSelect(n.id)} aria-pressed={active}
-            className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-start gap-1.5 rounded-card border p-[1.2%] text-left transition-all duration-200 ${
+            className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden items-start gap-1.5 rounded-card border p-[1.2%] text-left transition-all duration-200 ${
               active ? "border-brand bg-surface shadow-card ring-2 ring-brand/25" : "border-line bg-surface hover:border-line-strong hover:shadow-card"
             }`}
             style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%`, width: `${(NODE_W / W) * 100}%`, height: `${(NODE_H / H) * 100}%` }}
