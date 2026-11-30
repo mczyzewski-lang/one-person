@@ -16,7 +16,7 @@ import { SocialConnect } from "./SocialConnect";
 const TOTAL = 5;
 const fonts: Record<BrandKit["font"], string> = { sans: "var(--font-sans)", serif: "Georgia, 'Times New Roman', serif", mono: "var(--font-mono)" };
 
-interface SiteInfo { url: string; host: string; title: string | null; description: string | null; image: string | null; screenshot: string | null; themeColor: string | null }
+interface SiteInfo { url: string; host: string; title: string | null; description: string | null; image: string | null; screenshot: string | null; themeColor: string | null; brand?: { primary: string | null; accent: string | null; font: "sans" | "serif" | "mono" } | null }
 
 /**
  * Preview of the user's website in a small browser frame: a real screenshot
@@ -200,7 +200,10 @@ export function Onboarding() {
           const data = (await r.json()) as SiteInfo;
           setSite(data);
           siteOk = true;
-          if (data.themeColor) setBrand((bk) => ({ ...bk, primary: data.themeColor as string }));
+          // Brand Kit starts from the colours and font the website really uses.
+          const fromSite = data.brand;
+          const primary = fromSite?.primary ?? data.themeColor;
+          if (primary || fromSite) setBrand((bk) => ({ ...bk, primary: primary ?? bk.primary, accent: fromSite?.accent ?? bk.accent, font: fromSite?.font ?? bk.font }));
         } else setSiteFailed(true);
       } catch { setSiteFailed(true); }
       setStage("organize");

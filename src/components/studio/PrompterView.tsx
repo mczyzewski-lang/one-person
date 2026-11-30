@@ -19,6 +19,8 @@ interface Props {
   /** Constant-speed setting (roughly words per minute). */
   speed: number;
   hidden?: boolean;
+  /** Voice Follow only: the reader taps the word they are on to re-anchor the prompter. */
+  onWordTap?: (index: number) => void;
 }
 
 /**
@@ -31,7 +33,7 @@ interface Props {
  * updates from speech recognition never make the text jump.
  */
 export const PrompterView = forwardRef<PrompterHandle, Props>(function PrompterView(
-  { words, wordIndex, mode, running, fontSize, speed, hidden },
+  { words, wordIndex, mode, running, fontSize, speed, hidden, onWordTap },
   ref,
 ) {
   const box = useRef<HTMLDivElement>(null);
@@ -64,7 +66,8 @@ export const PrompterView = forwardRef<PrompterHandle, Props>(function PrompterV
 
   // Voice Follow: the target is the line of the word being spoken.
   useEffect(() => {
-    if (mode === "voice") target.current = topOf(wordIndex);
+    // The line being read sits on the second row: one line of context stays above it.
+    if (mode === "voice") target.current = Math.max(0, topOf(wordIndex) - fontSize * 1.4);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wordIndex, mode, fontSize]);
 
@@ -106,8 +109,9 @@ export const PrompterView = forwardRef<PrompterHandle, Props>(function PrompterV
       <p className="relative font-semibold text-white" style={{ paddingBottom: "100%" }}>
         {words.map((w, i) => {
           const tone = mode !== "voice" ? "text-white" : i < wordIndex ? "text-white/35" : w.sentence === currentSentence ? "text-white" : "text-white/75";
+          const here = mode === "voice" && i === wordIndex ? "underline decoration-[#a990ff] decoration-[3px] underline-offset-[6px]" : "";
           return (
-            <span key={i} ref={(el) => { spans.current[i] = el; }} className={`transition-colors duration-150 ${tone}`}>
+            <span key={i} ref={(el) => { spans.current[i] = el; }} onClick={mode === "voice" && onWordTap ? () => onWordTap(i) : undefined} className={`transition-colors duration-150 ${tone} ${here}`}>
               {w.text}{" "}
             </span>
           );

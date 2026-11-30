@@ -1,6 +1,6 @@
 import { rateLimit } from "@/lib/server/guard";
 import { authed, json } from "@/lib/server/http";
-import { captureScreenshot } from "@/lib/server/screenshot";
+import { brandFor, captureScreenshot } from "@/lib/server/screenshot";
 import { SiteFetchError, fetchSite, normalizeUrl } from "@/lib/server/site";
 
 /**
@@ -23,6 +23,7 @@ export const POST = authed(async (req) => {
     return json({
       url: s.url, host: s.host, title: s.title, description: s.description, image: s.image, themeColor: s.themeColor,
       screenshot: shot ? `data:image/jpeg;base64,${shot.toString("base64")}` : null,
+      brand: url ? brandFor(url) : null,
     });
   } catch (e) {
     if (e instanceof SiteFetchError) return json({ error: "site_unavailable", reason: e.message }, 422);

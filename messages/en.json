@@ -87,7 +87,13 @@
     "waitlistDone": "You are on the list. We will email you once, when it launches.",
     "waitlistDemoNote": "Demo mode: your email stays in this browser and is not sent anywhere yet.",
     "waitlistInvalid": "Enter a valid email address.",
-    "builtFor": "Built for"
+    "builtFor": "Built for",
+    "financeName": "The One-Person Finance Team",
+    "financeDesc": "Invoices, cash flow and reports.",
+    "supportName": "The One-Person Customer Support Team",
+    "supportDesc": "Answers, follow-ups and happy customers.",
+    "opsName": "The One-Person Operations Team",
+    "opsDesc": "Admin, documents and scheduling."
   },
   "smt": {
     "eyebrow": "Your AI-powered social media team",
@@ -1129,7 +1135,8 @@
       "micLevel": "Microphone level",
       "tapToScroll": "Drag the text to move it",
       "landscape": "Turn your phone upright to record vertical video.",
-      "noCredits": "Not enough AI credits for Voice Follow, so the teleprompter switched to {mode}. Your recording is not affected."
+      "noCredits": "Not enough AI credits for Voice Follow, so the teleprompter switched to {mode}. Your recording is not affected.",
+      "tapWord": "Lost your place? Tap the word you are on."
     },
     "placeholder": {
       "researchTitle": "Research",
@@ -1203,6 +1210,16 @@
       "homeTitle": "Got ideas in your head?",
       "homeBody": "Dictate them. Your AI team turns them into scripts.",
       "sourceThoughts": "From your thoughts"
+    },
+    "teams": {
+      "label": "Your team",
+      "smt": "Social Media Team",
+      "marketing": "Marketing Team",
+      "video": "Video Editing Team",
+      "sales": "Sales Team",
+      "finance": "Finance Team",
+      "support": "Customer Support Team",
+      "ops": "Operations Team"
     }
   },
   "admin": {

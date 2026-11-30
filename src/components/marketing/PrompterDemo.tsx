@@ -30,7 +30,7 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
   useEffect(() => {
     const el = refs.current[pos];
     const b = box.current;
-    if (el && b) b.scrollTo({ top: Math.max(0, el.offsetTop - 26), behavior: "smooth" });
+    if (el && b) b.scrollTo({ top: Math.max(0, el.offsetTop), behavior: "smooth" });
   }, [pos]);
   const video = "absolute inset-0 size-full object-cover";
   return (
@@ -41,8 +41,8 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
           <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2.2rem] border-[6px] border-[#1b1b2a] bg-[#0d0d16] shadow-card">
             <video className={video} src="/media/prompter-front.mp4" poster="/media/prompter-front.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
             <div className="absolute left-1/2 top-2.5 size-3 -translate-x-1/2 rounded-full bg-black ring-2 ring-white/10" />
-            <div className="absolute inset-x-2.5 top-7 rounded-2xl bg-black/55 p-2.5 backdrop-blur-sm">
-              <div ref={box} className="h-[84px] overflow-hidden text-[14px] font-semibold leading-[1.45] sm:h-[108px] sm:text-[17px]">
+            <div className="absolute inset-x-2 top-6 rounded-xl bg-black/55 px-2.5 py-2 backdrop-blur-sm">
+              <div ref={box} className="h-[38px] overflow-hidden text-[13px] font-semibold leading-[1.45] sm:h-[50px] sm:text-[17px]">
                 {words.map((w, i) => (
                   <span key={i} ref={(el) => { refs.current[i] = el; }} className={`transition-colors duration-200 ${i < pos ? "text-white/35" : i === pos ? "text-white" : "text-white/80"}`}>
                     {w}{" "}

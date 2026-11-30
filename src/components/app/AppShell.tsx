@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Coins, Home, Inbox, LayoutList, Lightbulb, MoreHorizontal, Search, Settings, Video, X } from "lucide-react";
+import { BarChart3, CalendarDays, Check, ChevronsUpDown, Coins, Home, Inbox, LayoutList, Lightbulb, MoreHorizontal, Search, Settings, Video, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LogoMark } from "@/components/brand/Logo";
 import { useWorkspace, trialDaysLeft, trialExpired, type Workspace } from "@/lib/store/workspace";
@@ -28,6 +28,7 @@ export function formatCredits(locale: string, n: number) {
 /** App frame: sidebar on desktop, bottom navigation on mobile, credits always visible. */
 export function AppShell({ children }: { children: ReactNode }) {
   const t = useTranslations("app");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -42,12 +43,26 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (!ws || !ws.onboarded) return <p className="p-10 text-center text-muted" aria-busy="true">…</p>;
 
   const isActive = (href: string) => (href === "/app" ? pathname === "/app" : pathname.startsWith(href));
-  const credits = <CreditsPill ws={ws} locale={locale} label={t("credits", { count: formatCredits(locale, balance(ws.ledger).available) })} />;
+  const credits = <CreditsPill ws={ws} locale={locale} label={t("credits", { count: Math.round(balance(ws.ledger).available * 10) / 10 })} />;
 
   return (
     <div className="flex min-h-dvh flex-1">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-subtle p-4 lg:flex">
-        <Link href="/app" className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold"><LogoMark size={28} />One-Person <span className="text-muted">AI</span></Link>
+        <Link href="/app" className="mb-3 flex items-center gap-2 px-2 text-lg font-semibold"><LogoMark size={28} />One-Person <span className="text-muted">AI</span></Link>
+        <details className="group relative mb-4">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0"><span className="block text-[11px] font-medium uppercase tracking-wider text-muted">{t("teams.label")}</span><span className="block truncate">{t("teams.smt")}</span></span>
+            <ChevronsUpDown size={16} className="shrink-0 text-muted" aria-hidden="true" />
+          </summary>
+          <ul className="absolute inset-x-0 top-full z-10 mt-1 rounded-control border border-line bg-surface p-1 shadow-card">
+            <li className="flex min-h-10 items-center justify-between gap-2 rounded-lg bg-brand-soft px-2.5 text-[15px] font-semibold text-brand-ink">{t("teams.smt")}<Check size={16} aria-hidden="true" /></li>
+            {(["marketing", "video", "sales", "finance", "support", "ops"] as const).map((k) => (
+              <li key={k} className="flex min-h-10 items-center justify-between gap-2 px-2.5 text-[15px] text-muted">
+                <span className="min-w-0 py-1.5 leading-tight">{t(`teams.${k}`)}</span><span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-wide">{tc("comingSoon")}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
         <nav className="flex-1 space-y-1">
           {NAV.map(({ href, key, icon: Icon }) => (
             <Link key={key} href={href} aria-current={isActive(href) ? "page" : undefined}

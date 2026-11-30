@@ -87,7 +87,13 @@
     "waitlistDone": "Vous êtes sur la liste. Nous vous écrirons une seule fois, le jour du lancement.",
     "waitlistDemoNote": "Mode démo : votre e-mail reste dans ce navigateur et n’est envoyé nulle part pour l’instant.",
     "waitlistInvalid": "Saisissez une adresse e-mail valide.",
-    "builtFor": "Conçu pour"
+    "builtFor": "Conçu pour",
+    "financeName": "L’équipe finance d’une seule personne",
+    "financeDesc": "Factures, trésorerie et rapports.",
+    "supportName": "L’équipe support client d’une seule personne",
+    "supportDesc": "Réponses, relances et clients satisfaits.",
+    "opsName": "L’équipe opérations d’une seule personne",
+    "opsDesc": "Administratif, documents et agenda."
   },
   "smt": {
     "eyebrow": "Votre équipe social media propulsée par l’IA",
@@ -1129,7 +1135,8 @@
       "micLevel": "Niveau du micro",
       "tapToScroll": "Faites glisser le texte pour le déplacer",
       "landscape": "Tenez votre téléphone à la verticale pour enregistrer une vidéo verticale.",
-      "noCredits": "Crédits IA insuffisants pour Voice Follow : le prompteur est passé en mode {mode}. Votre enregistrement n’est pas affecté."
+      "noCredits": "Crédits IA insuffisants pour Voice Follow : le prompteur est passé en mode {mode}. Votre enregistrement n’est pas affecté.",
+      "tapWord": "Vous avez perdu le fil ? Touchez le mot où vous en êtes."
     },
     "placeholder": {
       "researchTitle": "Recherche",
@@ -1203,6 +1210,16 @@
       "homeTitle": "Des idées plein la tête ?",
       "homeBody": "Dictez-les. Votre équipe IA en fait des scripts.",
       "sourceThoughts": "Issu de vos idées"
+    },
+    "teams": {
+      "label": "Votre équipe",
+      "smt": "Équipe social media",
+      "marketing": "Équipe marketing",
+      "video": "Équipe montage vidéo",
+      "sales": "Équipe commerciale",
+      "finance": "Équipe finance",
+      "support": "Équipe support client",
+      "ops": "Équipe opérations"
     }
   },
   "admin": {

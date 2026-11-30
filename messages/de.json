@@ -87,7 +87,13 @@
     "waitlistDone": "Du stehst auf der Liste. Wir schreiben dir genau einmal: zum Start.",
     "waitlistDemoNote": "Demo-Modus: Deine E-Mail-Adresse bleibt in diesem Browser und wird noch nirgendwohin gesendet.",
     "waitlistInvalid": "Gib eine gültige E-Mail-Adresse ein.",
-    "builtFor": "Gemacht für"
+    "builtFor": "Gemacht für",
+    "financeName": "Das Ein-Personen-Finanzteam",
+    "financeDesc": "Rechnungen, Cashflow und Berichte.",
+    "supportName": "Das Ein-Personen-Kundenservice-Team",
+    "supportDesc": "Antworten, Follow-ups und zufriedene Kunden.",
+    "opsName": "Das Ein-Personen-Operations-Team",
+    "opsDesc": "Verwaltung, Dokumente und Termine."
   },
   "smt": {
     "eyebrow": "Dein Social-Media-Team mit KI",
@@ -1129,7 +1135,8 @@
       "micLevel": "Mikrofonpegel",
       "tapToScroll": "Zieh den Text, um ihn zu bewegen",
       "landscape": "Halte dein Handy hochkant, um im Hochformat aufzunehmen.",
-      "noCredits": "Nicht genug KI-Credits für Voice Follow. Der Teleprompter ist auf {mode} umgestiegen. Deine Aufnahme läuft normal weiter."
+      "noCredits": "Nicht genug KI-Credits für Voice Follow. Der Teleprompter ist auf {mode} umgestiegen. Deine Aufnahme läuft normal weiter.",
+      "tapWord": "Faden verloren? Tippe auf das Wort, bei dem du bist."
     },
     "placeholder": {
       "researchTitle": "Recherche",
@@ -1203,6 +1210,16 @@
       "homeTitle": "Ideen im Kopf?",
       "homeBody": "Diktiere sie. Dein KI-Team macht Skripte daraus.",
       "sourceThoughts": "Aus deinen Gedanken"
+    },
+    "teams": {
+      "label": "Dein Team",
+      "smt": "Social-Media-Team",
+      "marketing": "Marketing-Team",
+      "video": "Videoschnitt-Team",
+      "sales": "Vertriebsteam",
+      "finance": "Finanzteam",
+      "support": "Kundenservice-Team",
+      "ops": "Operations-Team"
     }
   },
   "admin": {

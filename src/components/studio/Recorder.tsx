@@ -49,6 +49,7 @@ export function Recorder() {
   const [prefs, setPrefs] = useState({ fontSize: 28, width: 92, opacity: 55, top: 4, speed: 140 });
   const [wordIndex, setWordIndex] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [lost, setLost] = useState(false);
   const [sttState, setSttState] = useState<SttState | "off">("off");
   const [, setProvider] = useState<TakeMeta["sttProvider"]>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -86,6 +87,7 @@ export function Recorder() {
   const meterRef = useRef<{ ctx: AudioContext; analyser: AnalyserNode } | null>(null);
   const wakeRef = useRef<{ release(): Promise<void> } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const cropRef = useRef<(() => void) | null>(null);
 
   const item = queue?.[idx] ?? null;
   const words = useMemo(() => (item ? new ScriptAligner(item.script).words : []), [item]);
@@ -180,7 +182,7 @@ export function Recorder() {
     const stream = streamRef.current;
     const aligner = alignerRef.current;
     if (!stream || !aligner || !item || sttRef.current) return;
-    const apply = () => { const s = aligner.state; setWordIndex(s.wordIndex); setProgress(s.progress); };
+    const apply = () => { const s = aligner.state; setWordIndex(s.wordIndex); setProgress(s.progress); setLost(s.lost); };
     const cb: SttCallbacks = {
       onPartial: (text) => { aligner.onPartial(text, recTime()); apply(); },
       onCommitted: (text) => { aligner.onCommitted(text, recTime()); apply(); },
@@ -232,12 +234,35 @@ export function Recorder() {
     if (!stream || !item) return;
     chunksRef.current = [];
     const mimeType = pickMime();
+    // A landscape camera (desktop webcam) is cropped to the 9:16 frame shown in the
+    // preview, so the file matches what the user saw while recording.
+    let recStream = stream;
+    const el = videoRef.current;
+    cropRef.current?.();
+    cropRef.current = null;
+    if (el && el.videoWidth > el.videoHeight && typeof HTMLCanvasElement.prototype.captureStream === "function") {
+      const h = el.videoHeight;
+      const w = Math.floor((h * 9) / 16 / 2) * 2;
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        let raf = 0;
+        const draw = () => { ctx.drawImage(el, (el.videoWidth - w) / 2, 0, w, h, 0, 0, w, h); raf = requestAnimationFrame(draw); };
+        draw();
+        const cropped = canvas.captureStream(30);
+        recStream = new MediaStream([...cropped.getVideoTracks(), ...stream.getAudioTracks()]);
+        cropRef.current = () => { cancelAnimationFrame(raf); cropped.getTracks().forEach((tr) => tr.stop()); };
+      }
+    }
     let rec: MediaRecorder;
-    try { rec = new MediaRecorder(stream, { ...(mimeType ? { mimeType } : {}), videoBitsPerSecond: 5_000_000 }); }
-    catch { rec = new MediaRecorder(stream); }
+    try { rec = new MediaRecorder(recStream, { ...(mimeType ? { mimeType } : {}), videoBitsPerSecond: 5_000_000 }); }
+    catch { rec = new MediaRecorder(recStream); }
     recRef.current = rec;
     rec.ondataavailable = (e) => { if (e.data.size) chunksRef.current.push(e.data); };
     rec.onstop = () => {
+      cropRef.current?.();
+      cropRef.current = null;
       const stats = stopVoice();
       const type = rec.mimeType || mimeType || "video/webm";
       const blob = new Blob(chunksRef.current, { type });
@@ -429,12 +454,14 @@ export function Recorder() {
               </div>
             )}
             {!spontaneous && (
-              <div className="rounded-2xl px-3.5 py-3 backdrop-blur-[2px]" style={{ background: `rgb(0 0 0 / ${prefs.opacity / 100})`, height: "min(34dvh, 300px)" }}>
+              <div className="rounded-2xl px-3.5 py-3 backdrop-blur-[2px]" style={{ background: `rgb(0 0 0 / ${prefs.opacity / 100})`, height: "min(38dvh, 340px)" }}>
                 <div className="h-full" style={{ maskImage: "linear-gradient(to bottom, black 72%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, black 72%, transparent)" }}>
-                <PrompterView ref={prompterRef} words={words} wordIndex={wordIndex} mode={mode} running={phase === "recording" && !paused} fontSize={prefs.fontSize} speed={prefs.speed} />
+                <PrompterView ref={prompterRef} words={words} wordIndex={wordIndex} mode={mode} running={phase === "recording" && !paused} fontSize={prefs.fontSize} speed={prefs.speed}
+                  onWordTap={(i) => { alignerRef.current?.seek(i, recTime()); setWordIndex(i); setLost(false); }} />
                 </div>
               </div>
             )}
+            {lost && voiceActive && !notice && <p role="status" className="mt-2 rounded-xl bg-white/90 px-3 py-2 text-[13px] font-medium leading-snug text-black">{t("tapWord")}</p>}
             {notice && <p role="status" className="mt-2 rounded-xl bg-amber-400/90 px-3 py-2 text-[13px] font-medium leading-snug text-black">{notice}</p>}
           </div>
         )}

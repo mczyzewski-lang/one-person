@@ -50,7 +50,7 @@ export function SocialConnect({ onChange }: { onChange?: (connected: number) => 
     const tab = window.open("", "_blank");
     setBusy(true);
     try {
-      const r = await fetch("/api/social/connect-link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ locale, title: t("connect"), buttonText: t("closeTab") }) });
+      const r = await fetch("/api/social/connect-link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ locale, title: "One-Person AI", buttonText: t("closeTab") }) });
       const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!r.ok || !d.url) { tab?.close(); setError(d.error === "profile_limit" ? "limit" : "error"); return; }
       if (tab) tab.location.href = d.url; else window.location.href = d.url;

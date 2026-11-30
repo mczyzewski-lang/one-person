@@ -1,4 +1,4 @@
-import { ArrowRight, Clapperboard, Megaphone, TrendingUp } from "lucide-react";
+import { ArrowRight, Clapperboard, Headset, Landmark, Megaphone, TrendingUp, Workflow } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
@@ -26,6 +26,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     { key: "marketing", icon: Megaphone, name: t("home.marketingName"), desc: t("home.marketingDesc") },
     { key: "video", icon: Clapperboard, name: t("home.videoName"), desc: t("home.videoDesc") },
     { key: "sales", icon: TrendingUp, name: t("home.salesName"), desc: t("home.salesDesc") },
+    { key: "finance", icon: Landmark, name: t("home.financeName"), desc: t("home.financeDesc") },
+    { key: "support", icon: Headset, name: t("home.supportName"), desc: t("home.supportDesc") },
+    { key: "ops", icon: Workflow, name: t("home.opsName"), desc: t("home.opsDesc") },
   ];
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-20 pt-8 sm:px-6 sm:pt-16">

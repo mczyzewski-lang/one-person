@@ -18,7 +18,48 @@ type Allow = (url: URL) => Promise<boolean>;
 const defaultAllow: Allow = (u) => assertPublic(u).then(() => true, () => false);
 
 let busy = false;
-const g = globalThis as unknown as { __opShots?: Map<string, { at: number; data: Buffer }> };
+export interface SiteBrand { primary: string | null; accent: string | null; font: "sans" | "serif" | "mono" }
+const g = globalThis as unknown as { __opShots?: Map<string, { at: number; data: Buffer }>; __opBrands?: Map<string, SiteBrand> };
+
+/** Brand colours and font family read from the rendered page during the last capture of this URL. */
+export function brandFor(target: URL): SiteBrand | null {
+  return g.__opBrands?.get(target.toString()) ?? null;
+}
+
+/**
+ * Runs inside the page: weighs the colours actually used on buttons, links,
+ * headings, the header and logos (greys are ignored) and reads the body font.
+ */
+function readBrand(): SiteBrand {
+  const score = new Map<string, number>();
+  const add = (c: string, w: number) => {
+    const m = c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/);
+    if (!m || (m[4] !== undefined && Number(m[4]) < 0.5)) return;
+    const [r, gg, b] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const max = Math.max(r, gg, b), min = Math.min(r, gg, b);
+    const sat = max === 0 ? 0 : (max - min) / max;
+    if (sat < 0.3 || max < 50) return;
+    const key = [r, gg, b].map((v) => Math.min(255, Math.round(v / 8) * 8)).join(",");
+    score.set(key, (score.get(key) ?? 0) + w * (0.5 + sat));
+  };
+  for (const el of Array.from(document.querySelectorAll("a,button,[class*=btn],[class*=button],[class*=cta],header,nav,h1,h2,h3,[class*=logo]")).slice(0, 1500)) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 8 || r.height < 8 || r.top > 3000) continue;
+    const s = getComputedStyle(el);
+    add(s.backgroundColor, 2 + Math.min(r.width * r.height, 40000) / 10000);
+    add(s.color, 1);
+    add(s.borderTopColor, 0.3);
+  }
+  const hue = (k: string) => { const [r, gg, b] = k.split(",").map(Number); const max = Math.max(r, gg, b), min = Math.min(r, gg, b), d = max - min || 1; return (max === r ? ((gg - b) / d) % 6 : max === gg ? (b - r) / d + 2 : (r - gg) / d + 4) * 60; };
+  const hex = (k: string) => "#" + k.split(",").map((v) => Number(v).toString(16).padStart(2, "0")).join("");
+  const ranked = [...score.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const primary = ranked[0] ?? null;
+  const accent = primary ? ranked.find((k) => { const d = Math.abs(hue(k) - hue(primary)) % 360; return Math.min(d, 360 - d) > 35; }) ?? null : null;
+  const family = getComputedStyle(document.body).fontFamily.toLowerCase();
+  const first = family.split(",")[0];
+  const font = /mono|courier/.test(first) ? "mono" : /serif/.test(first) && !/sans/.test(first) || /georgia|times|garamond|playfair|merriweather|lora/.test(first) ? "serif" : "sans";
+  return { primary: primary ? hex(primary) : null, accent: accent ? hex(accent) : null, font };
+}
 
 export async function captureScreenshot(target: URL, opts: { allow?: Allow; acceptLanguage?: string } = {}): Promise<Buffer | null> {
   if (process.env.SCREENSHOTS === "0") return null;
@@ -60,6 +101,8 @@ export async function captureScreenshot(target: URL, opts: { allow?: Allow; acce
     await page.goto(target.toString(), { waitUntil: "networkidle2", timeout: 12_000 }).catch(() => {});
     await new Promise((r) => setTimeout(r, 400));
     const shot = await page.screenshot({ type: "jpeg", quality: 72, clip: { x: 0, y: 0, width: 1280, height: 800 } });
+    const brand = await page.evaluate(readBrand).catch(() => null);
+    if (brand) (g.__opBrands ??= new Map()).set(target.toString(), brand);
     return Buffer.from(shot);
   })();
   try {

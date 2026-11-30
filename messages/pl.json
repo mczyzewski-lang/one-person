@@ -87,7 +87,13 @@
     "waitlistDone": "Jesteś na liście. Napiszemy do ciebie raz — w dniu startu.",
     "waitlistDemoNote": "Tryb demo: twój e-mail zostaje w tej przeglądarce i na razie nie jest nigdzie wysyłany.",
     "waitlistInvalid": "Podaj poprawny adres e-mail.",
-    "builtFor": "Dla kogo"
+    "builtFor": "Dla kogo",
+    "financeName": "Jednoosobowy zespół finansów",
+    "financeDesc": "Faktury, płynność i raporty.",
+    "supportName": "Jednoosobowy zespół obsługi klienta",
+    "supportDesc": "Odpowiedzi, follow-upy i zadowoleni klienci.",
+    "opsName": "Jednoosobowy zespół operacyjny",
+    "opsDesc": "Administracja, dokumenty i kalendarz."
   },
   "smt": {
     "eyebrow": "Twój zespół AI do social mediów",
@@ -1129,7 +1135,8 @@
       "micLevel": "Poziom mikrofonu",
       "tapToScroll": "Przeciągnij tekst, żeby go przesunąć",
       "landscape": "Ustaw telefon pionowo, żeby nagrać pionowe wideo.",
-      "noCredits": "Za mało kredytów AI na Voice Follow, więc prompter przełączył się na tryb: {mode}. Nagranie trwa bez zmian."
+      "noCredits": "Za mało kredytów AI na Voice Follow, więc prompter przełączył się na tryb: {mode}. Nagranie trwa bez zmian.",
+      "tapWord": "Zgubiony wątek? Dotknij słowa, na którym jesteś."
     },
     "placeholder": {
       "researchTitle": "Research",
@@ -1203,6 +1210,16 @@
       "homeTitle": "Masz pomysły w głowie?",
       "homeBody": "Podyktuj je. Twój zespół AI zamieni je w scenariusze.",
       "sourceThoughts": "Z twoich myśli"
+    },
+    "teams": {
+      "label": "Twój zespół",
+      "smt": "Zespół Social Media",
+      "marketing": "Zespół marketingu",
+      "video": "Zespół montażu wideo",
+      "sales": "Zespół sprzedaży",
+      "finance": "Zespół finansów",
+      "support": "Zespół obsługi klienta",
+      "ops": "Zespół operacyjny"
     }
   },
   "admin": {

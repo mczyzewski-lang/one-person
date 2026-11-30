@@ -87,7 +87,13 @@
     "waitlistDone": "Ya estás en la lista. Te escribiremos una sola vez, cuando se lance.",
     "waitlistDemoNote": "Modo demo: tu correo se queda en este navegador y todavía no se envía a ningún sitio.",
     "waitlistInvalid": "Introduce un correo electrónico válido.",
-    "builtFor": "Pensado para"
+    "builtFor": "Pensado para",
+    "financeName": "El equipo de finanzas de una sola persona",
+    "financeDesc": "Facturas, flujo de caja e informes.",
+    "supportName": "El equipo de atención al cliente de una sola persona",
+    "supportDesc": "Respuestas, seguimiento y clientes satisfechos.",
+    "opsName": "El equipo de operaciones de una sola persona",
+    "opsDesc": "Administración, documentos y agenda."
   },
   "smt": {
     "eyebrow": "Tu equipo de redes sociales con IA",
@@ -1129,7 +1135,8 @@
       "micLevel": "Nivel del micrófono",
       "tapToScroll": "Arrastra el texto para moverlo",
       "landscape": "Pon el teléfono en vertical para grabar video vertical.",
-      "noCredits": "No hay suficientes créditos de IA para Voice Follow, así que el teleprompter cambió a {mode}. Tu grabación no se ve afectada."
+      "noCredits": "No hay suficientes créditos de IA para Voice Follow, así que el teleprompter cambió a {mode}. Tu grabación no se ve afectada.",
+      "tapWord": "¿Te has perdido? Toca la palabra por la que vas."
     },
     "placeholder": {
       "researchTitle": "Investigación",
@@ -1203,6 +1210,16 @@
       "homeTitle": "¿Tienes ideas en la cabeza?",
       "homeBody": "Díctalas. Tu equipo de IA las convierte en guiones.",
       "sourceThoughts": "De tus ideas"
+    },
+    "teams": {
+      "label": "Tu equipo",
+      "smt": "Equipo de redes sociales",
+      "marketing": "Equipo de marketing",
+      "video": "Equipo de edición de video",
+      "sales": "Equipo de ventas",
+      "finance": "Equipo de finanzas",
+      "support": "Equipo de atención al cliente",
+      "ops": "Equipo de operaciones"
     }
   },
   "admin": {
