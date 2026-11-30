@@ -90,7 +90,7 @@
   },
   "smt": {
     "eyebrow": "Your AI-powered social media team",
-    "h1": "One person. An entire social media team.",
+    "h1": "The One-Person Social Media Team",
     "sub": "Research, create, record, edit and publish content. Your AI team handles everything around the camera.",
     "blueprintH2": "Meet your new social media team.",
     "blueprintSub": "Eight departments working in one loop. Tap any of them to see what it does for you.",
@@ -182,7 +182,9 @@
     "faqH2": "Questions, answered.",
     "finalH2a": "Stop trying to be an entire team.",
     "finalH2b": "Be one person with one.",
-    "stickyCta": "Start free trial"
+    "stickyCta": "Start free trial",
+    "h1a": "The One-Person",
+    "h1b": "Social Media Team"
   },
   "faq": {
     "q1": "Do I need video editing experience?",

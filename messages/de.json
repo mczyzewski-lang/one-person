@@ -90,7 +90,7 @@
   },
   "smt": {
     "eyebrow": "Dein Social-Media-Team mit KI",
-    "h1": "Eine Person. Ein ganzes Social-Media-Team.",
+    "h1": "The One-Person Social Media Team",
     "sub": "Recherchieren, erstellen, aufnehmen, schneiden und veröffentlichen. Dein KI-Team übernimmt alles rund um die Kamera.",
     "blueprintH2": "Lern dein neues Social-Media-Team kennen.",
     "blueprintSub": "Acht Abteilungen, ein Kreislauf. Tippe eine an und sieh, was sie für dich erledigt.",
@@ -182,7 +182,9 @@
     "faqH2": "Fragen? Antworten.",
     "finalH2a": "Hör auf, ein ganzes Team sein zu wollen.",
     "finalH2b": "Sei eine Person, die eins hat.",
-    "stickyCta": "Kostenlos testen"
+    "stickyCta": "Kostenlos testen",
+    "h1a": "The One-Person",
+    "h1b": "Social Media Team"
   },
   "faq": {
     "q1": "Brauche ich Erfahrung im Videoschnitt?",
@@ -215,7 +217,7 @@
     "a14": "Die Daten in deinem Workspace sind von anderen Kunden getrennt und werden nicht mit ihnen geteilt. Aufnahmen und Audio gehen nur an KI-Anbieter, um die Funktion auszuführen, die du gestartet hast. Deine Daten und dein Konto kannst du löschen."
   },
   "blueprint": {
-    "title": "Das One-Person Social Media Team",
+    "title": "The One-Person Social Media Team",
     "loopLabel": "Der Wachstumskreislauf",
     "loopBack": "Fließt zurück in: {name}",
     "input": "Input",
@@ -232,7 +234,7 @@
     "exitFullscreen": "Diagramm schließen",
     "selectHint": "Wähle eine Abteilung und sieh, was sie macht.",
     "stepOf": "{current} von {total}",
-    "pageH1": "Das One-Person Social Media Team",
+    "pageH1": "The One-Person Social Media Team",
     "pageSub": "Das ist das ganze System. Acht KI-Abteilungen, verbunden in einem Kreislauf, gebaut um eine Person: dich.",
     "pageCtaTitle": "Bau dir dein eigenes KI-Social-Media-Team",
     "pageCtaBody": "Erzähl uns von deinem Business und erhalte diesen Blueprint – angepasst an deine Branche, deine Zielgruppe und deine Sprache.",

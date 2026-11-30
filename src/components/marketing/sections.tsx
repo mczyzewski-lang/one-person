@@ -1,4 +1,5 @@
 import { ArrowRight, BarChart3, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, Scissors, Video } from "lucide-react";
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -18,7 +19,7 @@ async function offerValues() {
   return { credits: formatCreditsValue(locale), days: trialOffer.durationDays };
 }
 
-export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h1: string; sub: string; blueprint: ResolvedBlueprint }) {
+export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h1: ReactNode; sub: string; blueprint: ResolvedBlueprint }) {
   const t = await getTranslations();
   const v = await offerValues();
   return (
@@ -26,7 +27,7 @@ export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{eyebrow}</p>
-          <h1 className="text-[40px] font-semibold leading-[1.03] sm:text-6xl lg:text-[68px]">{h1}</h1>
+          <h1 className="text-[36px] font-semibold leading-[1.03] sm:text-6xl lg:text-[68px]">{h1}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/signup" size="lg">{t("common.startTrialCredits", v)}</ButtonLink>

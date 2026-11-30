@@ -20,7 +20,7 @@ export default async function SocialMediaTeamPage({ params }: PageProps<"/[local
   return (
     <>
       <TrackView event="Product Selected" props={{ product: "smt" }} />
-      <Hero eyebrow={t("smt.eyebrow")} h1={t("smt.h1")} sub={t("smt.sub")} blueprint={blueprint} />
+      <Hero eyebrow={t("smt.eyebrow")} h1={<><span className="block">{t("smt.h1a")}</span><span className="block text-brand-ink">{t("smt.h1b")}</span></>} sub={t("smt.sub")} blueprint={blueprint} />
       <BlueprintSection blueprint={blueprint} title={t("smt.blueprintH2")} sub={t("smt.blueprintSub")} />
       <VideoSection />
       <HowItWorks />

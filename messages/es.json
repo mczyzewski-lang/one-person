@@ -90,7 +90,7 @@
   },
   "smt": {
     "eyebrow": "Tu equipo de redes sociales con IA",
-    "h1": "Una persona. Un equipo entero de redes sociales.",
+    "h1": "The One-Person Social Media Team",
     "sub": "Investiga, crea, graba, edita y publica contenido. Tu equipo de IA se ocupa de todo lo que rodea a la cámara.",
     "blueprintH2": "Conoce a tu nuevo equipo de redes sociales.",
     "blueprintSub": "Ocho departamentos que trabajan en un mismo ciclo. Toca cualquiera para ver qué hace por ti.",
@@ -182,7 +182,9 @@
     "faqH2": "Tus preguntas, respondidas.",
     "finalH2a": "Deja de intentar ser un equipo entero.",
     "finalH2b": "Sé una sola persona que tiene uno.",
-    "stickyCta": "Empezar prueba gratis"
+    "stickyCta": "Empezar prueba gratis",
+    "h1a": "The One-Person",
+    "h1b": "Social Media Team"
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",
@@ -215,7 +217,7 @@
     "a14": "Los datos de tu espacio de trabajo están aislados de los de otros clientes y no se comparten con ellos. Las grabaciones y el audio se envían a proveedores de IA únicamente para ofrecerte la función que has iniciado, y puedes eliminar tus datos y tu cuenta."
   },
   "blueprint": {
-    "title": "El One-Person Social Media Team",
+    "title": "The One-Person Social Media Team",
     "loopLabel": "El ciclo de crecimiento",
     "loopBack": "Vuelve a alimentar a {name}",
     "input": "Entrada",
@@ -232,7 +234,7 @@
     "exitFullscreen": "Cerrar el diagrama",
     "selectHint": "Selecciona un departamento para ver qué hace.",
     "stepOf": "{current} de {total}",
-    "pageH1": "El One-Person Social Media Team",
+    "pageH1": "The One-Person Social Media Team",
     "pageSub": "Este es el sistema completo. Ocho departamentos de IA, conectados en un ciclo y construidos en torno a una persona: tú.",
     "pageCtaTitle": "Crea tu propio equipo de redes sociales con IA",
     "pageCtaBody": "Cuéntanos sobre tu negocio y recibe este plano adaptado a tu sector, tu audiencia y tu idioma.",
