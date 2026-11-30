@@ -22,6 +22,10 @@ export interface TakeMeta {
   /** Script alignment metadata for the future editing pipeline. */
   alignment: { events: number; reachedWord: number; totalWords: number; reconnects: number } | null;
   stored: boolean;
+  /** [ms on the recording clock, word index] pairs from Voice Follow; used to time captions. */
+  timeline?: [number, number][];
+  /** True for a video rendered by the editor (the original take is kept). */
+  edited?: boolean;
 }
 
 export interface ContentItem {
@@ -35,6 +39,17 @@ export interface ContentItem {
   source: "sample" | "own" | "comment" | "thoughts" | "ai";
   createdAt: string;
   takes: TakeMeta[];
+  edit?: EditSettings;
+}
+
+export interface EditSettings {
+  trimStart: number;
+  trimEnd: number;
+  hookOn: boolean;
+  hookText: string;
+  captionsOn: boolean;
+  captionStyle: BrandKit["captionStyle"];
+  captions: string[];
 }
 
 export interface BusinessProfile {

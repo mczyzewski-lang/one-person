@@ -74,6 +74,15 @@ remove provider-side data; rate limits are per server instance; the richer `supa
 (normalized tables + RLS) is the target once the app outgrows the JSON document.
 **Not tested:** the `pg` driver path against a real hosted PostgreSQL.
 
+## Editor v1, brand from site, studio fixes (iteration 1f)
+- **Video editor** (`/app/edit?id=…`, phone and desktop): trim, hook title, captions in the brand style with editable text, real export to 720×1280. Preview and export share one canvas renderer (`src/lib/studio/render.ts`); export plays the video once and records the canvas with the original audio. The original take is kept. Captions are timed from the Voice Follow timeline when the take has one, otherwise spread evenly. **Not automatic editing**: no pause removal, B-roll or AI cuts yet; no multi-track timeline. Verified in Chromium at phone and desktop sizes; not yet on iOS Safari.
+- **Brand Kit from the website**: colours actually used on buttons, links and headings plus the body font are read from the rendered page during the screenshot.
+- **Desktop recording** is cropped to the 9:16 frame shown in the preview (canvas capture), so review and file match.
+- **Teleprompter**: one line of context above the line being read, current word underlined, tap a word to re-anchor, hint when the engine lost the speaker. Root cause of the reported drifting is not yet identified — needs the provider shown in the studio and a description of when it happens.
+- **Landing**: website field accepts addresses without `https://`; a public, rate-limited screenshot preview appears while typing. Teleprompter section shows two AI-generated clips (front-camera and side view), labelled as an illustration.
+- **App**: team switcher under the logo, six more teams on the homepage as coming soon, credits pill fixed for languages with plural forms.
+- Upload-Post connect page: the name shown as the inviter is now "One-Person AI". The layout and the data-use notice on that page belong to Upload-Post and cannot be moved from our side.
+
 ## Conversion pass (iteration 1e)
 - **Landing:** hero with a website field (carried into signup and onboarding), three proof bullets, "Eight roles. Zero hires." pattern interrupt, the system as three modules + brain (each ending with an outcome) with an honest status line, stacked offer with risk reversal. The interactive blueprint stays on desktop and on its own page; phones get the modules view. The video placeholder and the concept-preview grid were removed from the landing.
 - **Industry pages:** headline pattern "The One-Person Social Media Team for <audience>" (localized), short addresses such as `/en/lawyer`, `/en/estate-agent`, `/en/coach` redirecting to the full pages.

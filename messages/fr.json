@@ -1220,6 +1220,32 @@
       "finance": "Équipe finance",
       "support": "Équipe support client",
       "ops": "Équipe opérations"
+    },
+    "editor": {
+      "title": "Modifier la vidéo",
+      "edit": "Modifier",
+      "trim": "Rogner",
+      "start": "Début",
+      "end": "Fin",
+      "hook": "Accroche d’ouverture",
+      "hookOn": "Afficher une accroche au début",
+      "hookText": "Texte de l’accroche",
+      "captions": "Sous-titres",
+      "captionsOn": "Afficher les sous-titres",
+      "style": "Style",
+      "captionsHint": "Touchez un sous-titre pour corriger le texte.",
+      "timed": "Synchronisés avec votre enregistrement.",
+      "even": "Répartis uniformément, car cette prise a été enregistrée sans Voice Follow.",
+      "render": "Générer la vidéo",
+      "rendering": "Rendu en cours… {percent} %",
+      "renderNote": "Le rendu lit la vidéo une fois en temps réel. Gardez cet onglet ouvert.",
+      "rendered": "Votre vidéo est prête.",
+      "approve": "Approuver",
+      "noTake": "Cet élément n’a pas encore d’enregistrement.",
+      "play": "Lire",
+      "pause": "Pause",
+      "back": "Retour au contenu",
+      "edited": "Modifié"
     }
   },
   "admin": {

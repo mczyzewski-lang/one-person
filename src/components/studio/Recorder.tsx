@@ -333,7 +333,9 @@ export function Recorder() {
     const id = uid();
     let stored = true;
     try { await saveTake(id, pending.blob); } catch { stored = false; }
-    const take: TakeMeta = { id, createdAt: new Date().toISOString(), durationMs: pending.durationMs, mimeType: pending.mimeType, sizeBytes: pending.blob.size, mode: pending.mode, sttProvider: pending.provider, alignment: pending.meta, stored };
+    // Keep where the speaker was in the script over time: the editor times captions with it.
+    const timeline = (alignerRef.current?.events ?? []).filter((e) => e.kind !== "reset").map((e) => [Math.round(e.tMs), e.wordIndex] as [number, number]).slice(0, 900);
+    const take: TakeMeta = { timeline: pending.meta && timeline.length > 3 ? timeline : undefined, id, createdAt: new Date().toISOString(), durationMs: pending.durationMs, mimeType: pending.mimeType, sizeBytes: pending.blob.size, mode: pending.mode, sttProvider: pending.provider, alignment: pending.meta, stored };
     const firstEver = !getWorkspace()?.items.some((i) => i.takes.length);
     updateWorkspace((w) => ({ ...w, items: w.items.map((i) => (i.id === item.id ? { ...i, status: "recorded", takes: [...i.takes, take] } : i)) }));
     if (firstEver) track("First Video Recorded", { mode: pending.mode, provider: pending.provider });

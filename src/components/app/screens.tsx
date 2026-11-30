@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Plus, Search, Trash2, Video } from "lucide-react";
+import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Plus, Scissors, Search, Trash2, Video } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { targetMarkets } from "@/lib/config/site";
@@ -119,7 +119,7 @@ export function ContentScreen() {
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone={it.status === "recorded" ? "ok" : "brand"}>{t(`status.${it.status}`)}</Badge>
+                        <Badge tone={it.status === "recorded" || it.status === "approved" ? "ok" : "brand"}>{t(`status.${it.status}`)}</Badge>
                         <Badge>{it.format === "qa" ? t("content.formatQa") : t("content.formatHook")}</Badge>
                         {it.source === "sample" && <Badge tone="warn">{t("content.sourceSample")}</Badge>}
                         {it.source === "thoughts" && <Badge>{t("thoughts.sourceThoughts")}</Badge>}
@@ -130,6 +130,7 @@ export function ContentScreen() {
                       <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-muted">{it.script}</p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         <Link href={recordHref([it.id])} className={buttonClass(it.status === "readyToRecord" ? "primary" : "secondary", "md")}><Video size={18} aria-hidden="true" />{it.takes.length ? t("studio.retake") : t("content.record")}</Link>
+                        {it.takes.some((x) => x.stored) && <Link href={`/app/edit?id=${it.id}`} className={buttonClass("primary", "md")}><Scissors size={18} aria-hidden="true" />{t("editor.edit")}</Link>}
                         {it.takes.some((x) => x.stored) && <Button variant="secondary" onClick={() => download(it)}><Download size={18} aria-hidden="true" />{t("content.download")}</Button>}
                         <Button variant="ghost" onClick={() => remove(it)} aria-label={`${t("content.select")}: ${it.title} ×`}><Trash2 size={18} aria-hidden="true" /></Button>
                       </div>

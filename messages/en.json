@@ -1220,6 +1220,32 @@
       "finance": "Finance Team",
       "support": "Customer Support Team",
       "ops": "Operations Team"
+    },
+    "editor": {
+      "title": "Edit video",
+      "edit": "Edit",
+      "trim": "Trim",
+      "start": "Start",
+      "end": "End",
+      "hook": "Hook title",
+      "hookOn": "Show a hook at the start",
+      "hookText": "Hook text",
+      "captions": "Captions",
+      "captionsOn": "Show captions",
+      "style": "Style",
+      "captionsHint": "Tap a caption to fix its text.",
+      "timed": "Timed from your recording.",
+      "even": "Spread evenly across the video, because this take was recorded without Voice Follow.",
+      "render": "Render video",
+      "rendering": "Rendering… {percent}%",
+      "renderNote": "Rendering plays the video once in real time. Keep this tab open.",
+      "rendered": "Your video is ready.",
+      "approve": "Approve",
+      "noTake": "This item has no recording yet.",
+      "play": "Play",
+      "pause": "Pause",
+      "back": "Back to content",
+      "edited": "Edited"
     }
   },
   "admin": {

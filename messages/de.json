@@ -1220,6 +1220,32 @@
       "finance": "Finanzteam",
       "support": "Kundenservice-Team",
       "ops": "Operations-Team"
+    },
+    "editor": {
+      "title": "Video bearbeiten",
+      "edit": "Bearbeiten",
+      "trim": "Zuschneiden",
+      "start": "Anfang",
+      "end": "Ende",
+      "hook": "Hook am Anfang",
+      "hookOn": "Hook am Anfang zeigen",
+      "hookText": "Hook-Text",
+      "captions": "Untertitel",
+      "captionsOn": "Untertitel zeigen",
+      "style": "Stil",
+      "captionsHint": "Tippe auf einen Untertitel, um den Text zu korrigieren.",
+      "timed": "Mit deiner Aufnahme synchronisiert.",
+      "even": "Gleichmäßig über das Video verteilt, weil dieser Take ohne Voice Follow aufgenommen wurde.",
+      "render": "Video rendern",
+      "rendering": "Rendere … {percent}%",
+      "renderNote": "Beim Rendern läuft das Video einmal in Echtzeit ab. Lass diesen Tab geöffnet.",
+      "rendered": "Dein Video ist fertig.",
+      "approve": "Freigeben",
+      "noTake": "Dieser Eintrag hat noch keine Aufnahme.",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "back": "Zurück zum Content",
+      "edited": "Bearbeitet"
     }
   },
   "admin": {

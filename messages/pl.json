@@ -1220,6 +1220,32 @@
       "finance": "Zespół finansów",
       "support": "Zespół obsługi klienta",
       "ops": "Zespół operacyjny"
+    },
+    "editor": {
+      "title": "Edycja wideo",
+      "edit": "Edytuj",
+      "trim": "Przycinanie",
+      "start": "Początek",
+      "end": "Koniec",
+      "hook": "Hook na początku",
+      "hookOn": "Pokaż hook na początku",
+      "hookText": "Tekst hooka",
+      "captions": "Napisy",
+      "captionsOn": "Pokaż napisy",
+      "style": "Styl",
+      "captionsHint": "Dotknij napisu, żeby poprawić tekst.",
+      "timed": "Zsynchronizowane z twoim nagraniem.",
+      "even": "Rozłożone równo na całe wideo, bo to ujęcie nagrano bez Voice Follow.",
+      "render": "Renderuj wideo",
+      "rendering": "Renderuję… {percent}%",
+      "renderNote": "Renderowanie odtwarza film raz w czasie rzeczywistym. Nie zamykaj tej karty.",
+      "rendered": "Twoje wideo jest gotowe.",
+      "approve": "Zatwierdź",
+      "noTake": "Ten materiał nie ma jeszcze nagrania.",
+      "play": "Odtwórz",
+      "pause": "Pauza",
+      "back": "Wróć do treści",
+      "edited": "Po edycji"
     }
   },
   "admin": {
