@@ -12,6 +12,11 @@ export const dynamic = "force-dynamic";
 
 /** Sample b-roll clips shipped with the demo. Tags follow the BrollClip model in docs/shorts-studio/PLAN.md. */
 const CLIPS = [
+  { id: "desk-gesture", action: "react_to_camera", framing: "medium", gaze: "camera", energy: 2 },
+  { id: "desk-headhands", action: "thinking", framing: "over_shoulder", gaze: "screen", energy: 2 },
+  { id: "desk-typing", action: "typing_keyboard", framing: "medium", gaze: "screen", energy: 2 },
+  { id: "desk-point", action: "point_at_screen", framing: "over_shoulder", gaze: "screen", energy: 2 },
+  { id: "desk-laptop", action: "custom", framing: "medium", gaze: "screen", energy: 1 },
   { id: "thumbs", action: "thumbs_up", framing: "medium", gaze: "camera", energy: 3 },
   { id: "approve", action: "approve_on_phone", framing: "medium", gaze: "phone", energy: 2 },
   { id: "coffee", action: "coffee_relax_notifications", framing: "medium", gaze: "side", energy: 1 },
@@ -42,7 +47,7 @@ export default async function ShortsStudioPage({ params }: PageProps<"/[locale]/
           <h2 className="mb-3 text-xl font-semibold">{t("demoH")}</h2>
           <ShortsDemo
             nodes={blueprint.nodes.map((n) => ({ id: n.id, icon: n.icon, name: n.name, summary: n.summary, output: n.output }))}
-            roles={en.raw("roles") as string[]} clips={clips} labels={{ play: t("play"), pause: t("pause"), output: blueprint.labels.output }}
+            roles={en.raw("roles") as string[]} clips={clips.slice(0, 3)} labels={{ play: t("play"), pause: t("pause"), output: blueprint.labels.output }}
           />
           <p className="mt-3 text-sm leading-relaxed text-muted">{t("demoNote")}</p>
         </section>
@@ -50,7 +55,7 @@ export default async function ShortsStudioPage({ params }: PageProps<"/[locale]/
         <section>
           <h2 className="mb-1 text-xl font-semibold">{t("brollH")}</h2>
           <p className="mb-4 text-[15px] text-muted">{t("brollNote")}</p>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
             {clips.map((c) => (
               <li key={c.id}>
                 <Card className="overflow-hidden !p-0">

@@ -73,7 +73,7 @@ export function ShortsDemo({ nodes, roles, clips, labels }: { nodes: DemoNode[];
   const struck = t < T_INTRO ? 0 : Math.min(roles.length, Math.floor(roleP * (roles.length + 1.5)));
   const showRoles = t >= T_INTRO && t < T_ROLES;
   const outro = t >= T_OUT;
-  const caption = t < 1.4 ? "I built a full" : t < T_INTRO ? "social media team" : t < T_ROLES - 1 ? "for one person" : t < T_B1 ? "Zero employees" : slot === 1 ? "You approve first" : focus >= 0 ? nodes[focus].name : t < T_B3 ? "Every round gets better" : t < T_CTA ? "One person" : "Comment TEAM";
+  const caption = t < 1.4 ? "I built a full" : t < T_INTRO ? "social media team" : t < T_ROLES - 1 ? "for one person," : t < T_B1 ? "zero employees." : slot === 1 ? "until you approve." : focus >= 0 ? nodes[focus].name : t < T_B3 ? "Every round gets better." : t < T_CTA ? "One person," : "comment TEAM.";
 
   // A pulse travels from the brain into the department the narration is on.
   const pulse = (i: number, phase: number) => <circle key={`${i}-${phase}`} r={9} fill={C.brand} cx={lerp(BRAIN.x, pos(i).x, phase)} cy={lerp(BRAIN.y + 55, pos(i).y - NH / 2, phase)} opacity={Math.sin(Math.PI * phase)} />;
@@ -180,7 +180,7 @@ export function ShortsDemo({ nodes, roles, clips, labels }: { nodes: DemoNode[];
           <video key={c.id} ref={(el) => { videos.current[i] = el; }} src={c.src} poster={c.poster} muted playsInline preload="auto" className={`absolute inset-0 size-full object-cover transition-opacity duration-150 ${SLOTS[slot]?.clip === i ? "opacity-100" : "pointer-events-none opacity-0"}`} />
         ))}
         {/* burned-in caption, in the safe zone above the platform UI */}
-        <p className="pointer-events-none absolute inset-x-3 top-[69%] text-center text-[25px] font-extrabold uppercase leading-none tracking-wide text-white" style={{ WebkitTextStroke: "5px #000", paintOrder: "stroke fill" }}>{caption}</p>
+        <p className="pointer-events-none absolute inset-x-3 top-[71%] text-center text-[25px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "5px #000", paintOrder: "stroke fill" }}>{caption}</p>
       </div>
       <div className="mx-auto mt-3 flex w-full max-w-[360px] items-center gap-3">
         <button type="button" onClick={() => setPlaying((x) => !x)} aria-label={playing ? labels.pause : labels.play} className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-bg">{playing ? <Pause size={20} /> : <Play size={20} />}</button>

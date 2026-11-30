@@ -1446,7 +1446,7 @@
       "demoH": "Demo del vídeo",
       "demoNote": "El mapa se dibuja a partir del esquema real del producto (ocho departamentos y el cerebro). Los textos del vídeo están en inglés y son un borrador. Los insertos vienen de la biblioteca de al lado.",
       "brollH": "Biblioteca de b-roll",
-      "brollNote": "Tres clips de ejemplo generados en ElevenLabs, sin habla, para que encajen en cualquier versión de idioma. Aquí irán tus propias grabaciones.",
+      "brollNote": "Clips de ejemplo generados en ElevenLabs, sin habla, para que encajen en cualquier versión de idioma: un conjunto «en el escritorio» al estilo de la referencia y tres anteriores. Aquí irán tus propias grabaciones.",
       "framing": "Encuadre",
       "gaze": "Mirada",
       "energy": "Energía",
