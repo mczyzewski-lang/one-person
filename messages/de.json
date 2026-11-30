@@ -1155,7 +1155,8 @@
     "keyModelUse": "Modell für den Gedanken-Dump. Standard: gpt-4o-mini.",
     "keyVoiceUse": "Stimme des KI-Interviewers in Frage-Antwort-Videos.",
     "dbWarningTitle": "Die Datenbank ist nicht dauerhaft.",
-    "dbWarning": "DATABASE_URL ist nicht gesetzt. Konten und gespeicherte Schlüssel liegen deshalb auf dem temporären Datenträger des Servers und gehen beim nächsten Deployment verloren. Öffne in Railway deinen App-Service → Variables und füge DATABASE_URL mit dem Wert $'{{'Postgres.DATABASE_URL'}}' hinzu."
+    "dbWarning": "DATABASE_URL ist nicht gesetzt. Konten und gespeicherte Schlüssel liegen deshalb auf dem temporären Datenträger des Servers und gehen beim nächsten Deployment verloren. Öffne in Railway deinen App-Service → Variables und füge DATABASE_URL mit dem Wert $'{{'Postgres.DATABASE_URL'}}' hinzu.",
+    "keyUploadPostUse": "Veröffentlichen auf Social-Media-Plattformen, Planung, Kommentare."
   },
   "legal": {
     "draftNotice": "Entwurf. Dieser Text ist ein Platzhalter und wurde nicht anwaltlich geprüft. Er muss vor dem öffentlichen Start ersetzt werden.",

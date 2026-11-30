@@ -12,9 +12,9 @@ import { getDb } from "./db";
  * local database — from a random file in `.data/`. A copy of the database alone
  * therefore does not reveal the keys.
  */
-export const SETTING_NAMES = ["ELEVENLABS_API_KEY", "OPENAI_API_KEY", "OPENAI_MODEL", "ELEVENLABS_TTS_VOICE_ID"] as const;
+export const SETTING_NAMES = ["ELEVENLABS_API_KEY", "OPENAI_API_KEY", "UPLOAD_POST_API_KEY", "OPENAI_MODEL", "ELEVENLABS_TTS_VOICE_ID"] as const;
 export type SettingName = (typeof SETTING_NAMES)[number];
-const SECRET_NAMES: SettingName[] = ["ELEVENLABS_API_KEY", "OPENAI_API_KEY"];
+const SECRET_NAMES: SettingName[] = ["ELEVENLABS_API_KEY", "OPENAI_API_KEY", "UPLOAD_POST_API_KEY"];
 
 function encryptionKey(): Buffer {
   let secret = process.env.APP_SECRET ?? process.env.DATABASE_URL;

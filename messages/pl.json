@@ -1155,7 +1155,8 @@
     "keyModelUse": "Model używany przez Zrzut myśli. Domyślnie: gpt-4o-mini.",
     "keyVoiceUse": "Głos AI zadający pytania w filmach Pytanie + odpowiedź.",
     "dbWarningTitle": "Baza danych nie jest trwała.",
-    "dbWarning": "Zmienna DATABASE_URL nie jest ustawiona, więc konta i zapisane klucze leżą na tymczasowym dysku serwera i znikną przy następnym wdrożeniu. W Railway otwórz usługę aplikacji → Variables i dodaj DATABASE_URL o wartości $'{{'Postgres.DATABASE_URL'}}'."
+    "dbWarning": "Zmienna DATABASE_URL nie jest ustawiona, więc konta i zapisane klucze leżą na tymczasowym dysku serwera i znikną przy następnym wdrożeniu. W Railway otwórz usługę aplikacji → Variables i dodaj DATABASE_URL o wartości $'{{'Postgres.DATABASE_URL'}}'.",
+    "keyUploadPostUse": "Publikacja w mediach społecznościowych, harmonogram, komentarze."
   },
   "legal": {
     "draftNotice": "Wersja robocza. Ten tekst jest tymczasową strukturą i nie został sprawdzony przez prawnika. Trzeba go zastąpić przed publicznym uruchomieniem.",

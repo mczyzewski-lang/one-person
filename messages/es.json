@@ -1155,7 +1155,8 @@
     "keyModelUse": "Modelo usado por el Volcado de ideas. Por defecto: gpt-4o-mini.",
     "keyVoiceUse": "Voz del entrevistador de IA en los videos de Pregunta + Respuesta.",
     "dbWarningTitle": "La base de datos no es permanente.",
-    "dbWarning": "DATABASE_URL no está definida, así que las cuentas y las claves guardadas están en el disco temporal del servidor y se perderán en el próximo despliegue. En Railway abre el servicio de tu aplicación → Variables y añade DATABASE_URL con el valor $'{{'Postgres.DATABASE_URL'}}'."
+    "dbWarning": "DATABASE_URL no está definida, así que las cuentas y las claves guardadas están en el disco temporal del servidor y se perderán en el próximo despliegue. En Railway abre el servicio de tu aplicación → Variables y añade DATABASE_URL con el valor $'{{'Postgres.DATABASE_URL'}}'.",
+    "keyUploadPostUse": "Publicación en redes sociales, programación y comentarios."
   },
   "legal": {
     "draftNotice": "Borrador. Este texto es una estructura provisional y no ha sido revisado por un abogado. Debe sustituirse antes del lanzamiento público.",

@@ -52,16 +52,17 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
   const meta: Record<string, { title: string; use: string; where: string; optional: boolean }> = {
     ELEVENLABS_API_KEY: { title: "ElevenLabs", use: t("keyElevenUse"), where: "elevenlabs.io → Developers → API Keys", optional: false },
     OPENAI_API_KEY: { title: "OpenAI", use: t("keyOpenaiUse"), where: "platform.openai.com → API keys", optional: false },
+    UPLOAD_POST_API_KEY: { title: "Upload-Post", use: t("keyUploadPostUse"), where: "app.upload-post.com → API Keys", optional: false },
     OPENAI_MODEL: { title: "OpenAI model", use: t("keyModelUse"), where: "", optional: true },
     ELEVENLABS_TTS_VOICE_ID: { title: "ElevenLabs voice ID", use: t("keyVoiceUse"), where: "", optional: true },
   };
   const keys: KeyRow[] = statuses.map((st) => ({ ...st, ...meta[st.name] }));
   const persistent = !!process.env.DATABASE_URL;
   const providers = [
-    ["ElevenLabs (Scribe v2 Realtime, TTS)", statuses[0].source !== "none"],
-    ["Upload-Post", !!process.env.UPLOAD_POST_API_KEY],
+    ["ElevenLabs (Scribe v2 Realtime, TTS)", statuses.find((x) => x.name === "ELEVENLABS_API_KEY")?.source !== "none"],
+    ["Upload-Post", statuses.find((x) => x.name === "UPLOAD_POST_API_KEY")?.source !== "none"],
     ["Anthropic", !!process.env.ANTHROPIC_API_KEY],
-    ["OpenAI", statuses[1].source !== "none"],
+    ["OpenAI", statuses.find((x) => x.name === "OPENAI_API_KEY")?.source !== "none"],
     ["PostgreSQL (DATABASE_URL)", !!process.env.DATABASE_URL],
     ["Stripe", !!process.env.STRIPE_SECRET_KEY],
     ["PostHog", !!process.env.NEXT_PUBLIC_POSTHOG_KEY],

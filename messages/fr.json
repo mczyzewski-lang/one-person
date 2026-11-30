@@ -1155,7 +1155,8 @@
     "keyModelUse": "Modèle utilisé par le Vide-idées. Par défaut : gpt-4o-mini.",
     "keyVoiceUse": "Voix de l’intervieweur IA dans les vidéos Question + Réponse.",
     "dbWarningTitle": "La base de données n’est pas permanente.",
-    "dbWarning": "DATABASE_URL n’est pas définie : les comptes et les clés enregistrées se trouvent sur le disque temporaire du serveur et seront perdus au prochain déploiement. Dans Railway, ouvrez le service de votre application → Variables et ajoutez DATABASE_URL avec la valeur $'{{'Postgres.DATABASE_URL'}}'."
+    "dbWarning": "DATABASE_URL n’est pas définie : les comptes et les clés enregistrées se trouvent sur le disque temporaire du serveur et seront perdus au prochain déploiement. Dans Railway, ouvrez le service de votre application → Variables et ajoutez DATABASE_URL avec la valeur $'{{'Postgres.DATABASE_URL'}}'.",
+    "keyUploadPostUse": "Publication sur les réseaux sociaux, planification, commentaires."
   },
   "legal": {
     "draftNotice": "Brouillon. Ce texte est une structure provisoire et n’a pas été relu par un avocat. Il doit être remplacé avant le lancement public.",

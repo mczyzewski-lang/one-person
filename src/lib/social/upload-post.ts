@@ -9,6 +9,7 @@
  * See docs/PROVIDERS.md.
  */
 import "server-only";
+import { getSetting } from "@/lib/server/settings";
 import {
   NO_CAPABILITIES, type ConnectedAccount, type ConnectLink, type PublishRequest, type PublishResult,
   type SocialCapabilities, type SocialComment, type SocialPlatform, type SocialProvider,
@@ -139,7 +140,8 @@ export class UploadPostProvider implements SocialProvider {
   }
 }
 
-export function getSocialProvider(): SocialProvider | null {
-  const key = process.env.UPLOAD_POST_API_KEY;
+/** Key comes from the environment or from the admin panel (encrypted in the database). */
+export async function getSocialProvider(): Promise<SocialProvider | null> {
+  const key = await getSetting("UPLOAD_POST_API_KEY");
   return key ? new UploadPostProvider(key) : null;
 }
