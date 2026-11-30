@@ -1,0 +1,37 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { Logo } from "@/components/brand/Logo";
+import { ButtonLink } from "@/components/ui/Button";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+
+export async function SiteHeader() {
+  const t = await getTranslations();
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
+        {t("common.skipToContent")}
+      </a>
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6">
+        <Link href="/" className="mr-auto flex min-h-11 items-center" aria-label="OnePerson AI">
+          <Logo size={28} />
+        </Link>
+        <nav aria-label={t("nav.menu")} className="hidden items-center gap-1 md:flex">
+          {[
+            ["/social-media-team", t("nav.product")],
+            ["/social-media-team/blueprint", t("nav.blueprint")],
+            ["/pricing", t("nav.pricing")],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="rounded-control px-3 py-2 text-[15px] font-medium text-muted hover:text-ink">
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <LanguageSwitcher />
+        <Link href="/login" className="hidden rounded-control px-3 py-2 text-[15px] font-medium text-muted hover:text-ink sm:block">
+          {t("nav.login")}
+        </Link>
+        <ButtonLink href="/signup" className="!min-h-10 !px-3.5 text-sm">{t("common.startTrial")}</ButtonLink>
+      </div>
+    </header>
+  );
+}

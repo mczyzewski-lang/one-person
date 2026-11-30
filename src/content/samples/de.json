@@ -1,0 +1,137 @@
+{
+  "realEstate": {
+    "profile": {
+      "icp": "Menschen, die in deiner Region eine Immobilie kaufen oder verkaufen, oft zum ersten Mal.",
+      "services": "Unterstützung beim Kauf, Verkauf und bei der Bewertung von Wohnimmobilien.",
+      "usp": "Ortskenntnis und ehrliche Begleitung bei jedem Schritt des Geschäfts.",
+      "problems": ["Sie haben Angst, zu viel zu bezahlen oder zu billig zu verkaufen.", "Sie verstehen den Ablauf und die Nebenkosten nicht.", "Sie wissen nicht, welchem Makler sie vertrauen können."],
+      "tone": "Klar, ruhig und praktisch, wie ein Nachbar, der sich auskennt.",
+      "pillars": ["Ratgeber für Käufer", "Tipps für Verkäufer", "Markt vor Ort", "Irrtümer und Fehler"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Drei Checks vor dem Wohnungskauf", "text": "Kaufen Sie nie eine Wohnung, bevor Sie diese drei Dinge geprüft haben. Erstens: Schauen Sie in den Bebauungsplan. Der ruhige Ausblick von heute kann nächstes Jahr eine Baustelle sein. Zweitens: Fragen Sie nach der Instandhaltungsrücklage des Hauses. Ist die Kasse leer, kommen hohe Rechnungen auf Sie zu. Drittens: Kommen Sie auch abends vorbei, nicht nur mittags. Lärm, Parkplätze und Beleuchtung sehen im Dunkeln ganz anders aus. Sie möchten eine komplette Checkliste für Ihre nächste Besichtigung? Schreiben Sie mir einfach."},
+      {"format": "hook", "title": "Die Kosten, über die niemand spricht", "text": "Der Preis in der Anzeige ist nicht das, was Sie am Ende zahlen. Diese Kosten vergessen die meisten Käufer. Zuerst kommen Steuern und die Kosten für Notar oder Anwalt. Dann die Finanzierung, das Wertgutachten und die Versicherung. Und zum Schluss: Umzug, kleine Reparaturen und Möbel. Rechnen Sie alles zusammen, bevor Sie ein Angebot abgeben. Eine gute Regel: Planen Sie zusätzlich zum Kaufpreis eine Reserve ein. Dann erleben Sie bei der Schlüsselübergabe keine Überraschung."},
+      {"format": "qa", "title": "Der größte Fehler beim ersten Kauf", "question": "Was ist der größte Fehler beim ersten Immobilienkauf?", "text": "Man verliebt sich in die erste Wohnung, die man sieht. Und wenn das Gefühl entscheidet, lässt man die wichtigen Prüfungen aus. Man vergleicht keine Preise in der Gegend, liest die Unterlagen nicht und verhandelt schlecht. Mein Rat ist einfach. Schauen Sie sich mindestens fünf Objekte an, bevor Sie sich entscheiden. Und notieren Sie nach jeder Besichtigung, was Ihnen gefallen hat und was Ihnen Sorgen macht. Wer in Ruhe entscheidet, macht fast immer das bessere Geschäft."}
+    ]
+  },
+  "freelancers": {
+    "profile": {
+      "icp": "Kleine Unternehmen und Teams, die für ein konkretes Projekt einen verlässlichen Spezialisten brauchen.",
+      "services": "Projektbezogene Dienstleistungen, erbracht von einer erfahrenen Person.",
+      "usp": "Direkter Kontakt zu der Person, die die Arbeit macht, und ein klarer Ablauf vom Briefing bis zur Übergabe.",
+      "problems": ["Sie haben mit billigen, unzuverlässigen Dienstleistern schlechte Erfahrungen gemacht.", "Sie wissen nicht, wie man ein Projekt brieft.", "Sie sind unsicher, was ein fairer Preis ist."],
+      "tone": "Freundlich, direkt und selbstbewusst.",
+      "pillars": ["So arbeite ich", "Typische Kundenfehler", "Preise erklärt", "Hinter den Kulissen"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Eine Frage vor dem Auftrag", "text": "Bevor du einen Freelancer beauftragst, stell diese eine Frage. Was passiert, wenn etwas schiefgeht? Ein Profi hat darauf sofort eine Antwort. Er sagt dir, wie er mit Verzögerungen, Änderungen und Feedback umgeht. Wer darüber nie nachgedacht hat, verspricht dir, dass nie etwas schiefgeht. Und genau dann geht etwas schief. Ein klarer Ablauf ist mehr wert als ein niedriger Preis. Stell die Frage, und hör bei der Antwort genau hin."},
+      {"format": "hook", "title": "Warum das billigste Angebot am teuersten ist", "text": "Darum ist das billigste Angebot am Ende meistens das teuerste. Ein niedriger Preis heißt oft: Da fehlt etwas. Vielleicht ist keine Zeit für Recherche eingeplant. Vielleicht sind keine Korrekturschleifen dabei. Vielleicht läuft dein Auftrag neben drei anderen Projekten mit. Dann platzt der Termin, das Ergebnis ist schwach, und du bezahlst jemand anderen fürs Nachbessern. Vergleich also, was im Angebot drin ist, und nicht nur die Zahl ganz unten. So findest du echten Wert."},
+      {"format": "qa", "title": "Was in ein gutes Briefing gehört", "question": "Was gehört in ein gutes Projektbriefing?", "text": "Drei Dinge. Erstens: das Ziel. Sag mir, was anders sein soll, wenn das Projekt fertig ist. Zweitens: die Zielgruppe. Für wen ist das, und was sollen diese Leute verstehen? Drittens: der Rahmen. Dein Budget, dein Termin und alles, was sich nicht ändern darf. Mit diesen drei Punkten bekommst du von mir ein genaues Angebot und einen realistischen Plan. Ohne sie raten wir beide. Und Raten wird teuer."}
+    ]
+  },
+  "lawyers": {
+    "profile": {
+      "icp": "Privatpersonen und kleine Unternehmen, die zum ersten Mal vor einer rechtlichen Frage stehen.",
+      "services": "Rechtsberatung und Vertretung in alltäglichen zivil- und wirtschaftsrechtlichen Angelegenheiten.",
+      "usp": "Verständliche Erklärungen und ein klarer Plan ab der Erstberatung.",
+      "problems": ["Sie wissen nicht, ob sie überhaupt einen Anwalt brauchen.", "Sie haben Angst vor den Kosten.", "Sie verstehen die juristischen Schreiben nicht, die sie bekommen."],
+      "tone": "Ruhig, präzise und beruhigend. Allgemeine Information, nie Beratung im Einzelfall.",
+      "pillars": ["Ihre Rechte erklärt", "Vor der Unterschrift", "Was Sie erwartet", "Häufige Irrtümer"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Vor der Unterschrift unter den Mietvertrag", "text": "Unterschreiben Sie keinen Mietvertrag, bevor Sie diese drei Klauseln geprüft haben. Erstens: die Kündigungsfrist. Wie schnell kann jede Seite den Vertrag beenden? Zweitens: die Kaution. Wann genau bekommen Sie sie zurück, und was darf abgezogen werden? Drittens: Reparaturen. Wer zahlt, wenn etwas kaputtgeht? Um diese drei Punkte drehen sich die meisten Streitigkeiten zwischen Mietern und Vermietern. Das sind allgemeine Informationen und keine Rechtsberatung für Ihren konkreten Fall. Wenn in Ihrem Vertrag etwas unklar ist, fragen Sie einen Anwalt, bevor Sie unterschreiben."},
+      {"format": "hook", "title": "Post vom Gericht", "text": "Sie haben Post vom Gericht bekommen. Das sollten Sie jetzt als Erstes tun. Ignorieren Sie das Schreiben nicht. Die Fristen in solchen Schreiben sind kurz, und sie laufen ab dem Tag der Zustellung. Lesen Sie, wozu das Schreiben Sie auffordert, und notieren Sie sich das Datum. Sammeln Sie alle Unterlagen, die mit der Sache zu tun haben. Und lassen Sie sich beraten, bevor Sie antworten. Das sind nur allgemeine Informationen, und die Regeln sind von Land zu Land verschieden. Eine kurze Beratung zu Beginn kann später ein ernstes Problem verhindern."},
+      {"format": "qa", "title": "Vorbereitung auf die Erstberatung", "question": "Was sollte ich zum ersten Termin beim Anwalt mitbringen?", "text": "Bringen Sie alles mit, was Sie schriftlich haben. Verträge, Briefe, E-Mails, Nachrichten und Rechnungen, die mit Ihrer Sache zu tun haben. Ordnen Sie alles nach Datum, denn der zeitliche Ablauf ist oft das Wichtigste. Schreiben Sie Ihre Fragen vor dem Termin auf, und überlegen Sie, welches Ergebnis Sie sich wünschen. Je besser Sie vorbereitet sind, desto mehr schaffen wir in der ersten Stunde. Und denken Sie daran: Was Sie Ihrem Anwalt sagen, bleibt vertraulich."}
+    ]
+  },
+  "therapists": {
+    "profile": {
+      "icp": "Erwachsene, die zum ersten Mal über eine Therapie nachdenken und nicht wissen, was sie erwartet.",
+      "services": "Einzelpsychotherapie und psychologische Beratung.",
+      "usp": "Ein geschützter, respektvoller Raum und eine klare Erklärung, wie der Prozess abläuft.",
+      "problems": ["Sie sind unsicher, ob ihr Problem ernst genug ist.", "Sie haben Angst, verurteilt zu werden.", "Sie wissen nicht, wie Therapie funktioniert."],
+      "tone": "Warm, behutsam und wertfrei. Informativ, nie diagnostisch.",
+      "pillars": ["Was Therapie ist", "Wohlbefinden im Alltag", "Mythen über Therapie", "Für andere da sein"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Ihre erste Therapiesitzung", "text": "So läuft Ihre erste Therapiesitzung wirklich ab. Niemand bittet Sie, sich auf eine Couch zu legen. Wir reden einfach. Ich frage Sie, was Sie zu mir führt und was Sie gern verändern möchten. Sie entscheiden, wie viel Sie erzählen. Wir klären auch praktische Dinge, zum Beispiel, wie oft wir uns sehen. Sie müssen nichts vorbereiten, und es gibt keine falschen Antworten. Die erste Sitzung ist dazu da, dass Sie spüren, ob sich die Zusammenarbeit für Sie richtig anfühlt."},
+      {"format": "hook", "title": "Es braucht keine Krise", "text": "Sie brauchen keine Krise, um eine Therapie zu beginnen. Viele warten, bis es nicht mehr auszuhalten ist. Aber Therapie ist auch dafür da, sich selbst besser zu verstehen. Oder für Schwierigkeiten in Beziehungen, die immer wiederkehren. Oder für das Gefühl, dass etwas nicht ganz stimmt. Wenn ein Gedanke Sie nicht loslässt, ist das Grund genug, darüber zu sprechen. Dieses Video ist eine allgemeine Information und ersetzt kein persönliches Gespräch. Wenn Sie in akuter Gefahr sind, wählen Sie bitte den Notruf."},
+      {"format": "qa", "title": "Was, wenn mir nichts einfällt?", "question": "Was, wenn ich in der Therapie nicht weiß, worüber ich reden soll?", "text": "Das passiert öfter, als Sie denken, und es ist völlig in Ordnung. Schweigen gehört dazu, und Sie müssen es nicht füllen. Wir können damit anfangen, wie Ihre Woche war. Oder damit, was Sie auf dem Weg hierher gefühlt haben. Oft zeigen sich die wichtigsten Themen von selbst, wenn sie Raum bekommen. Meine Aufgabe ist es, Ihnen zu helfen, die Worte zu finden. Sie müssen nur kommen."}
+    ]
+  },
+  "coaches": {
+    "profile": {
+      "icp": "Ehrgeizige Berufstätige, die feststecken und sich Struktur und Verbindlichkeit wünschen.",
+      "services": "Einzelcoachings und Gruppenworkshops.",
+      "usp": "Eine praktische Methode, die auf kleine, regelmäßige Schritte setzt.",
+      "problems": ["Sie starten stark und verlieren dann den Schwung.", "Sie haben zu viele Ziele auf einmal.", "Sie wissen nicht, was sie zurückhält."],
+      "tone": "Energiegeladen, ermutigend und ehrlich.",
+      "pillars": ["Gewohnheiten", "Fokus", "Mindset", "Wochenroutinen"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Hör auf, dir so Ziele zu setzen", "text": "Hör auf, dir so Ziele zu setzen. Die meisten schreiben ein Ergebnis auf. Zehn Kilo abnehmen. Oder: mein Einkommen verdoppeln. Und dann warten sie auf Motivation. Aber ein Ergebnis ist kein Plan. Such dir stattdessen eine Sache, die du jeden Tag wiederholen kannst. Und mach sie so klein, dass du sie kaum auslassen kannst. Zehn Minuten spazieren gehen. Ein Verkaufsgespräch. Eine Seite. Ergebnisse kommen von dem, was du wiederholst, nicht von dem, was du dir wünschst. Probier es eine Woche lang aus und schau, was sich ändert."},
+      {"format": "hook", "title": "Warum du immer wieder von vorne anfängst", "text": "Darum fängst du immer wieder von vorne an. Du planst für deine besten Tage. Du stellst dir vor, wie du früh aufstehst, voller Energie, und nichts kommt dazwischen. Dann kommt ein ganz normaler Tag, der Plan platzt, und du fühlst dich wie ein Versager. Plan stattdessen für deinen schlechtesten Tag. Frag dich: Was ist das Minimum, das ich schaffe, wenn alles schiefläuft? Und dieses Minimum machst du jedes Mal. Beständigkeit entsteht an schlechten Tagen, nicht an perfekten."},
+      {"format": "qa", "title": "Wo anfangen, wenn alles dringend ist", "question": "Wo fange ich an, wenn sich alles dringend anfühlt?", "text": "Schreib erst einmal alles auf. Wirklich alles, auf eine Seite. Solange die Aufgaben nur in deinem Kopf sind, fühlen sich alle gleich groß an. Dann markier die eine Sache, die alle anderen leichter oder überflüssig macht. Das ist deine Priorität für heute. Nicht drei Sachen. Eine. Wenn sie erledigt ist, such dir die nächste. Du brauchst kein perfektes System. Du brauchst einen klaren nächsten Schritt."}
+    ]
+  },
+  "consultants": {
+    "profile": {
+      "icp": "Gründer und Führungskräfte wachsender Unternehmen, die vor einem Problem stehen, das sie noch nie gelöst haben.",
+      "services": "Beratungsprojekte, Audits und Workshops.",
+      "usp": "Erfahrung aus vielen Unternehmen, übersetzt in einen klaren Plan für eines.",
+      "problems": ["Sie sind nicht sicher, wo das eigentliche Problem liegt.", "Sie fürchten, für einen Bericht zu zahlen, den niemand nutzt.", "Sie wissen nicht, wie sie Erfolg messen sollen."],
+      "tone": "Pointiert, strukturiert und pragmatisch.",
+      "pillars": ["Diagnose", "Entscheidungshilfen", "Typische Fehler", "Arbeiten mit Beratern"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Die meisten Unternehmen messen das Falsche", "text": "Die meisten Unternehmen messen das Falsche. Sie verfolgen, was sich leicht zählen lässt. Umsatz, Besucher oder die Zahl der Termine. Aber diese Zahlen zeigen nur, was schon passiert ist. Sie zeigen nicht, was als Nächstes passiert. Suchen Sie die Zahl, die sich zuerst bewegt. Zum Beispiel: Wie viele qualifizierte Gespräche hat Ihr Team diese Woche begonnen? Sinkt diese Zahl, folgt der Umsatz ein paar Monate später. Finden Sie Ihr Frühsignal, und schauen Sie es sich jede Woche an."},
+      {"format": "hook", "title": "Bevor Sie einen Berater beauftragen", "text": "Bevor Sie einen Berater beauftragen, tun Sie zuerst das. Schreiben Sie die Entscheidung auf, die Sie treffen müssen. Nicht das Problem. Die Entscheidung. Zum Beispiel: Gehen wir in diesen Markt? Oder: Ändern wir unsere Preise? Wenn Sie die Entscheidung nicht benennen können, sind Sie noch nicht bereit für einen Berater. Dann bezahlen Sie einen langen Bericht und wissen immer noch nicht, was zu tun ist. Eine klare Frage macht das Projekt kürzer, günstiger und deutlich nützlicher."},
+      {"format": "qa", "title": "Messen, ob ein Projekt erfolgreich war", "question": "Wie messen wir, ob ein Beratungsprojekt erfolgreich war?", "text": "Legen Sie das fest, bevor das Projekt beginnt. Wählen Sie ein oder zwei Zahlen, die sich verändern sollen, und halten Sie fest, wo sie heute stehen. Dann bestimmen Sie, wann Sie wieder nachschauen. Ein gutes Projekt hinterlässt außerdem etwas. Ihr Team sollte ohne mich weitermachen können. Wenn die Leute nur sagen, der Workshop war interessant, ist das kein Ergebnis. Ein Ergebnis ist eine getroffene Entscheidung und eine Zahl, die sich bewegt hat."}
+    ]
+  },
+  "localBusinesses": {
+    "profile": {
+      "icp": "Menschen, die in der Nähe wohnen oder arbeiten und ein Geschäft vor Ort suchen, dem sie vertrauen können.",
+      "services": "Produkte und Leistungen direkt vor Ort, mit persönlicher Beratung.",
+      "usp": "Persönlicher Service, echte Fachkenntnis und ein bekanntes Gesicht hinter der Theke.",
+      "problems": ["Sie wissen nicht, dass es dein Geschäft gibt.", "Sie sind unsicher, welche Option für sie die richtige ist.", "Sie greifen aus Gewohnheit zu größeren Marken."],
+      "tone": "Freundlich, bodenständig und einladend.",
+      "pillars": ["Tipps von der Theke", "Hinter den Kulissen", "Kundenfragen", "Neu bei uns"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Vor dem Kauf: eine Sache prüfen", "text": "Bevor du das kaufst, prüf eine Sache. Frag dich, wofür du es wirklich brauchst. Die meisten entscheiden nach Preis oder nach Aussehen. Dann merken sie, dass es gar nicht zu ihnen passt, und kommen zum Umtauschen wieder. Sag uns einfach, was du damit vorhast. Dann zeigen wir dir zwei, drei Möglichkeiten, die wirklich Sinn ergeben. Das dauert fünf Minuten und spart dir Geld. Genau dafür gibt es den Laden um die Ecke."},
+      {"format": "hook", "title": "Was passiert, bevor wir aufmachen", "text": "Das passiert bei uns, bevor wir aufmachen. Unser Tag beginnt lange, bevor der erste Kunde reinkommt. Wir prüfen jede Lieferung, richten alles her und sorgen dafür, dass alles frisch ist und an seinem Platz steht. Diesen Teil der Arbeit sieht niemand. Aber er ist der Grund, warum du dich jedes Mal auf dieselbe Qualität verlassen kannst. Komm diese Woche vorbei und sag Hallo. Wir zeigen dir gern alles."},
+      {"format": "qa", "title": "Brauche ich einen Termin?", "question": "Muss ich vorher einen Termin machen?", "text": "Meistens nicht. Du kannst während der Öffnungszeiten einfach vorbeikommen. Wenn du mehr Zeit oder eine persönliche Beratung brauchst, lohnt sich ein Termin. Dann können wir uns vorbereiten und sind ganz für dich da. Am einfachsten schreibst du uns oder rufst kurz an. Und wenn du nicht sicher bist, ob du einen Termin brauchst: Frag einfach. Wir sagen es dir ehrlich."}
+    ]
+  },
+  "soloFounders": {
+    "profile": {
+      "icp": "Early Adopter, die das Problem, das dein Produkt löst, jede Woche spüren.",
+      "services": "Ein Softwareprodukt, das vom Gründer selbst gebaut und betreut wird.",
+      "usp": "Eine fokussierte Lösung für ein einziges Problem, direkt geprägt vom Feedback der Nutzer.",
+      "problems": ["Bestehende Tools sind zu komplex für das, was sie brauchen.", "Sie vertrauen einem neuen, unbekannten Produkt noch nicht.", "Sie sind nicht sicher, ob die Lösung des Problems Geld wert ist."],
+      "tone": "Ehrlich, neugierig und transparent.",
+      "pillars": ["Das Problem", "Öffentlich bauen", "Was ich gelernt habe", "Das Produkt erklärt"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Das Problem, das ich löse", "text": "Ich habe meinen Job gekündigt, um dieses eine Problem zu lösen. Jahrelang habe ich zugesehen, wie talentierte Leute jede Woche Stunden verlieren. Mit Arbeit, die nichts mit ihrem eigentlichen Können zu tun hat. Die Tools, die helfen sollten, waren für große Teams gebaut. Mit großem Budget und viel Zeit zum Einarbeiten. Also habe ich angefangen, etwas Einfacheres zu bauen. Eine Aufgabe, gut gelöst, für eine Person. Ich teile alles, was ich unterwegs lerne. Folg mir, wenn dir das bekannt vorkommt."},
+      {"format": "hook", "title": "Fast das falsche Produkt gebaut", "text": "Wir hätten fast das falsche Produkt gebaut. Ich war sicher, dass ich weiß, was die Nutzer wollen. Also habe ich wochenlang an einem Feature gearbeitet, das ich geliebt habe. Dann habe ich endlich mit zehn Leuten gesprochen. Niemand hat danach gefragt. Stattdessen haben alle dasselbe kleine, langweilige Problem beschrieben. Ich habe das Feature gelöscht und das Langweilige gebaut. Heute ist es der Grund, warum die Leute bleiben. Sprich mit deinen Nutzern, bevor du den Code schreibst, nicht danach."},
+      {"format": "qa", "title": "Für wen ist dieses Produkt?", "question": "Für wen ist dein Produkt?", "text": "Für Menschen, die allein arbeiten und trotzdem die Ergebnisse eines Teams brauchen. Sie sind Experten in ihrem Fach. Und sie haben keine Zeit, auch noch Experten für zehn verschiedene Tools zu werden. Wenn du schon mal gedacht hast: Ich weiß, dass das wichtig ist, ich komme nur nicht dazu. Dann baue ich genau für dich. Und wenn du nicht sicher bist: Probier es aus und sag mir, was fehlt."}
+    ]
+  },
+  "other": {
+    "profile": {
+      "icp": "Menschen, die vor einer Entscheidung einen vertrauenswürdigen Experten suchen.",
+      "services": "Dienstleistungen auf Basis deiner Erfahrung und deines Wissens.",
+      "usp": "Persönliche Betreuung und klare Kommunikation.",
+      "problems": ["Sie wissen nicht, wem sie vertrauen können.", "Sie verstehen ihre Möglichkeiten nicht.", "Sie schieben die Entscheidung auf."],
+      "tone": "Klar, hilfsbereit und nahbar.",
+      "pillars": ["Grundlagen erklärt", "Häufige Fehler", "Kundenfragen", "Hinter den Kulissen"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Die Frage, die ich jede Woche höre", "text": "Diese Frage höre ich wirklich jede Woche. Wo fange ich überhaupt an? Eine gute Frage. Und die Antwort ist einfacher, als die meisten denken. Fang mit dem an, was du erreichen willst, und nicht mit den Möglichkeiten, die vor dir liegen. Wenn das Ziel klar ist, ergeben sich die meisten Entscheidungen von selbst. Schreib dein Ziel in einem Satz auf. Wenn das nicht geht, ist das das Erste, woran wir gemeinsam arbeiten sollten."},
+      {"format": "hook", "title": "Drei Fehler, die du vermeiden solltest", "text": "Diese drei Fehler sehe ich ständig. Erstens: nur nach dem Preis entscheiden. Das Billigste kostet am Ende oft mehr. Zweitens: zu lange warten. Kleine Probleme wachsen, wenn sich niemand darum kümmert. Drittens: keine Fragen stellen. Ein guter Profi erklärt gern. Wenn du diese drei Fehler vermeidest, bist du den meisten schon einen Schritt voraus. Und wenn du eine Frage hast, schreib sie in die Kommentare."},
+      {"format": "qa", "title": "So findest du den richtigen Experten", "question": "Wie finde ich den richtigen Experten für mein Anliegen?", "text": "Achte auf drei Dinge. Erstens: Erklärt er so, dass du es verstehst? Zweitens: Fragt er nach deiner Situation, bevor er eine Lösung anbietet? Drittens: Sagt er klar, was es kostet und was im Preis drin ist? Wenn du dreimal mit Ja antworten kannst, bist du in guten Händen. Und vertrau deinem Eindruck aus dem ersten Gespräch. Der stimmt meistens."}
+    ]
+  }
+}

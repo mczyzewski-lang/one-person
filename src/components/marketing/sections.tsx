@@ -1,0 +1,245 @@
+import { ArrowRight, BarChart3, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, Scissors, Video } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { industries } from "@/lib/config/site";
+import { formatCreditsValue, trialOffer } from "@/lib/config/offer";
+import { explainerVideos } from "@/lib/config/explainer";
+import type { ResolvedBlueprint } from "@/lib/blueprint/types";
+import { BlueprintExplorer } from "@/components/blueprint/BlueprintExplorer";
+import { BlueprintMini } from "@/components/blueprint/BlueprintMini";
+import { ButtonLink } from "@/components/ui/Button";
+import { Badge, Section, SectionHeading } from "@/components/ui/primitives";
+import { PrompterDemo } from "./PrompterDemo";
+import { VideoExplainer } from "./VideoExplainer";
+
+async function offerValues() {
+  const locale = await getLocale();
+  return { credits: formatCreditsValue(locale), days: trialOffer.durationDays };
+}
+
+export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h1: string; sub: string; blueprint: ResolvedBlueprint }) {
+  const t = await getTranslations();
+  const v = await offerValues();
+  return (
+    <section id="hero" className="px-4 pb-12 pt-8 sm:px-6 sm:pb-20 sm:pt-16">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{eyebrow}</p>
+          <h1 className="text-[40px] font-semibold leading-[1.03] sm:text-6xl lg:text-[68px]">{h1}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/signup" size="lg">{t("common.startTrialCredits", v)}</ButtonLink>
+            <ButtonLink href="/social-media-team/blueprint" size="lg" variant="secondary">{t("common.exploreBlueprint")}</ButtonLink>
+          </div>
+          <p className="mt-3 text-sm text-muted">{t("common.trialMicrocopy", v)}</p>
+        </div>
+        <Link href="/social-media-team/blueprint" aria-label={t("common.exploreBlueprint")} className="block">
+          <BlueprintMini blueprint={blueprint} label={t("home.previewLabel")} />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export async function BlueprintSection({ blueprint, title, sub }: { blueprint: ResolvedBlueprint; title: string; sub?: string }) {
+  return (
+    <Section id="blueprint" className="bg-bg">
+      <SectionHeading title={title} sub={sub} />
+      <BlueprintExplorer blueprint={blueprint} />
+    </Section>
+  );
+}
+
+export async function VideoSection() {
+  const t = await getTranslations("smt");
+  const locale = (await getLocale()) as Locale;
+  return (
+    <Section className="bg-subtle">
+      <SectionHeading title={t("videoH2")} sub={t("videoSub")} center />
+      <VideoExplainer
+        video={explainerVideos[locale]} locale={locale} pendingTitle={t("videoPending")} pendingBody={t("videoPendingBody")}
+        chaptersLabel={t("videoChapters")} chapters={[1, 2, 3, 4, 5, 6, 7, 8].map((i) => t(`videoChapter${i}`))}
+      />
+    </Section>
+  );
+}
+
+export async function HowItWorks() {
+  const t = await getTranslations("smt");
+  return (
+    <Section>
+      <SectionHeading title={t("howH2")} />
+      <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <li key={i} className="border-t-2 border-line pt-4">
+            <span className="font-mono text-sm font-semibold text-brand-ink">{String(i).padStart(2, "0")}</span>
+            <h3 className="mt-2 text-xl font-semibold leading-tight">{t(`how${i}Title`)}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">{t(`how${i}Body`)}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+export async function BeforeAfter() {
+  const t = await getTranslations("smt");
+  const before = t.raw("before") as string[];
+  return (
+    <Section className="bg-subtle">
+      <SectionHeading title={t("beforeAfterH2")} />
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+          <h3 className="text-[15px] font-semibold text-muted">{t("beforeTitle")}</h3>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {before.map((b) => (
+              <li key={b} className="rounded-full border border-line bg-subtle px-3.5 py-1.5 text-[15px] text-muted">{b}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-card bg-grad-brand p-6 text-white sm:p-8">
+          <h3 className="text-[15px] font-semibold text-white/80">{t("afterTitle")}</h3>
+          <ol className="mt-5 space-y-4">
+            {[1, 2, 3].map((i) => (
+              <li key={i}>
+                <p className="text-3xl font-semibold leading-none sm:text-4xl">{t(`after${i}`)}</p>
+                <p className="mt-1.5 text-[15px] text-white/85">{t(`after${i}Body`)}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 border-t border-white/25 pt-4 text-[15px] text-white/85">{t("afterNote")}</p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+export async function PrompterSection() {
+  const t = await getTranslations("smt");
+  return (
+    <Section>
+      <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <SectionHeading eyebrow={t("prompterEyebrow")} title={t("prompterH2")} sub={t("prompterSub")} />
+          <ul className="-mt-4 space-y-3">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <li key={i} className="flex gap-3 text-lg"><Check size={22} className="mt-0.5 shrink-0 text-brand-ink" aria-hidden="true" />{t(`prompterPoint${i}`)}</li>
+            ))}
+          </ul>
+        </div>
+        <PrompterDemo script={t("prompterDemoScript")} label={t("prompterDemoLabel")} listening={t("prompterListening")} />
+      </div>
+    </Section>
+  );
+}
+
+export async function WhoFor({ exclude }: { exclude?: string }) {
+  const t = await getTranslations();
+  return (
+    <Section className="bg-subtle">
+      <SectionHeading title={t("smt.whoH2")} sub={t("smt.whoSub")} />
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {industries.filter((i) => i.slug !== exclude).map((i) => (
+          <li key={i.slug}>
+            <Link href={`/social-media-team/${i.slug}`} className="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors hover:border-brand">
+              <h3 className="text-lg font-semibold leading-tight">{t(`industries.${i.key}.name`)}</h3>
+              <p className="mt-2 flex-1 text-[15px] leading-snug text-muted">{t(`industries.${i.key}.h1`)}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-ink">
+                {t("industries.cardCta")}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+const previewMeta = [
+  { icon: Lightbulb, live: false }, { icon: KanbanSquare, live: true }, { icon: Video, live: true }, { icon: Mic, live: true },
+  { icon: Scissors, live: false }, { icon: CalendarDays, live: false }, { icon: Inbox, live: false }, { icon: BarChart3, live: false },
+];
+
+export async function ProductPreviews() {
+  const t = await getTranslations("smt");
+  return (
+    <Section>
+      <SectionHeading title={t("previewsH2")} sub={t("previewsSub")} />
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {previewMeta.map(({ icon: Icon, live }, idx) => (
+          <li key={idx} className="rounded-card border border-line bg-surface p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand-ink"><Icon size={20} aria-hidden="true" /></span>
+              <Badge tone={live ? "ok" : "neutral"}>{live ? t("statusLive") : t("statusBuilding")}</Badge>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold leading-tight">{t(`preview${idx + 1}`)}</h3>
+            <p className="mt-1.5 text-[15px] leading-snug text-muted">{t(`preview${idx + 1}Body`)}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export async function TrialSection() {
+  const t = await getTranslations();
+  const v = await offerValues();
+  return (
+    <Section id="trial" className="bg-subtle">
+      <div className="mx-auto max-w-2xl rounded-card border border-line-strong bg-surface p-6 text-center shadow-card sm:p-12">
+        <h2 className="text-[32px] font-semibold leading-[1.1] sm:text-5xl">{t("smt.trialH2")}</h2>
+        <p className="mt-4 text-xl font-medium text-brand-ink sm:text-2xl">{t("smt.trialOffer", v)}</p>
+        <ul className="mx-auto mt-6 max-w-sm space-y-2.5 text-left">
+          {[1, 2, 3, 4].map((i) => (
+            <li key={i} className="flex gap-3 text-[17px]"><Check size={22} className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />{t(`smt.trialPoint${i}`, v)}</li>
+          ))}
+        </ul>
+        <ButtonLink href="/signup" size="lg" className="mt-8 w-full sm:w-auto">{t("common.startMyTrial")}</ButtonLink>
+        <p className="mt-4 text-sm text-muted">{t("smt.trialFinePrint")}</p>
+      </div>
+    </Section>
+  );
+}
+
+export async function Faq() {
+  const t = await getTranslations();
+  const items = Array.from({ length: 14 }, (_, i) => ({ q: t(`faq.q${i + 1}`), a: t(`faq.a${i + 1}`) }));
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  };
+  return (
+    <Section>
+      <SectionHeading title={t("smt.faqH2")} />
+      <div className="max-w-3xl divide-y divide-line border-y border-line">
+        {items.map((i) => (
+          <details key={i.q} className="group">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
+              {i.q}<ChevronDown size={20} aria-hidden="true" className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="pb-5 pr-8 text-[17px] leading-relaxed text-muted">{i.a}</p>
+          </details>
+        ))}
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    </Section>
+  );
+}
+
+export async function FinalCta() {
+  const t = await getTranslations();
+  const v = await offerValues();
+  return (
+    <section id="final-cta" className="px-4 pb-20 sm:px-6 sm:pb-28">
+      <div className="mx-auto w-full max-w-6xl rounded-card bg-grad-brand px-6 py-14 text-center text-white sm:py-20">
+        <h2 className="text-[32px] font-semibold leading-[1.1] sm:text-6xl">
+          <span className="block text-white/75">{t("smt.finalH2a")}</span>
+          <span className="block">{t("smt.finalH2b")}</span>
+        </h2>
+        <ButtonLink href="/signup" size="lg" variant="secondary" className="mt-9 !border-transparent !bg-white !text-[#12122b]">{t("common.startTrial")}</ButtonLink>
+        <p className="mt-3 text-sm text-white/80">{t("common.trialMicrocopy", v)}</p>
+      </div>
+    </section>
+  );
+}

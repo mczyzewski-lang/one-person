@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/*
+ * OnePerson AI design tokens. Source of truth: docs/DESIGN_SYSTEM.md.
+ * Colors are derived from the monogram (violet → indigo, deep navy, white).
+ */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f7f6fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --line: #e6e4f0;
+  --line-strong: #cfcbe0;
+  --ink: #12122b;
+  --muted: #5b5b76;
+  --brand: #5b2ee5;
+  --brand-strong: #4a22c8;
+  --brand-ink: #5b2ee5;
+  --brand-soft: #efeafe;
+  --on-brand: #ffffff;
+  --accent-warm: #f59e6b;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #a16207;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --shadow-card: 0 1px 2px rgb(18 18 43 / 0.04), 0 8px 24px rgb(18 18 43 / 0.06);
+  --grad-brand: linear-gradient(160deg, #8257f5 0%, #5b2ee5 55%, #4420c4 100%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0a12;
+    --bg-subtle: #0f0f19;
+    --surface: #13131d;
+    --surface-raised: #191926;
+    --line: #262636;
+    --line-strong: #3a3a50;
+    --ink: #f4f4fa;
+    --muted: #a3a3b8;
+    --brand: #6540ee;
+    --brand-strong: #7551f5;
+    --brand-ink: #a990ff;
+    --brand-soft: #1c1538;
+    --on-brand: #ffffff;
+    --ok: #4ade80;
+    --ok-soft: #10301c;
+    --warn: #facc15;
+    --warn-soft: #33290a;
+    --danger: #f87171;
+    --danger-soft: #3a1414;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a12;
+  --bg-subtle: #0f0f19;
+  --surface: #13131d;
+  --surface-raised: #191926;
+  --line: #262636;
+  --line-strong: #3a3a50;
+  --ink: #f4f4fa;
+  --muted: #a3a3b8;
+  --brand: #6540ee;
+  --brand-strong: #7551f5;
+  --brand-ink: #a990ff;
+  --brand-soft: #1c1538;
+  --on-brand: #ffffff;
+  --ok: #4ade80;
+  --ok-soft: #10301c;
+  --warn: #facc15;
+  --warn-soft: #33290a;
+  --danger: #f87171;
+  --danger-soft: #3a1414;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-warm: var(--accent-warm);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --shadow-card: var(--shadow-card);
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-flow: flow 1.2s linear infinite;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes flow {
+    to { stroke-dashoffset: -24; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.bg-grad-brand { background-image: var(--grad-brand); }
+
+/* Subtle dotted "blueprint paper" used behind diagrams only. */
+.bg-blueprint-grid {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

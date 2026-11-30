@@ -1,0 +1,37 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+import { getResolvedBlueprint } from "@/lib/blueprint/server";
+import { formatCreditsValue, trialOffer } from "@/lib/config/offer";
+import { BeforeAfter, BlueprintSection, Faq, FinalCta, Hero, HowItWorks, ProductPreviews, PrompterSection, TrialSection, VideoSection, WhoFor } from "@/components/marketing/sections";
+import { StickyCta } from "@/components/marketing/StickyCta";
+import { TrackView } from "@/components/marketing/TrackView";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/social-media-team">) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return pageMetadata(locale, "/social-media-team", t("smtTitle"), t("smtDescription"));
+}
+
+export default async function SocialMediaTeamPage({ params }: PageProps<"/[locale]/social-media-team">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+  const blueprint = await getResolvedBlueprint(locale);
+  return (
+    <>
+      <TrackView event="Product Selected" props={{ product: "smt" }} />
+      <Hero eyebrow={t("smt.eyebrow")} h1={t("smt.h1")} sub={t("smt.sub")} blueprint={blueprint} />
+      <BlueprintSection blueprint={blueprint} title={t("smt.blueprintH2")} sub={t("smt.blueprintSub")} />
+      <VideoSection />
+      <HowItWorks />
+      <BeforeAfter />
+      <PrompterSection />
+      <WhoFor />
+      <ProductPreviews />
+      <TrialSection />
+      <Faq />
+      <FinalCta />
+      <StickyCta label={t("smt.stickyCta")} note={t("common.trialMicrocopy", { credits: formatCreditsValue(locale), days: trialOffer.durationDays })} />
+    </>
+  );
+}

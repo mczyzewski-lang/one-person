@@ -1,0 +1,137 @@
+{
+  "realEstate": {
+    "profile": {
+      "icp": "Osoby, które kupują lub sprzedają mieszkanie albo dom w twojej okolicy, często po raz pierwszy.",
+      "services": "Pomoc w kupnie, sprzedaży i wycenie nieruchomości mieszkaniowych.",
+      "usp": "Znajomość lokalnego rynku i uczciwe doradztwo na każdym etapie transakcji.",
+      "problems": ["Boją się przepłacić albo sprzedać za tanio.", "Nie rozumieją procesu ani dodatkowych kosztów.", "Nie wiedzą, któremu agentowi zaufać."],
+      "tone": "Jasny, spokojny i praktyczny — jak sąsiad, który zna się na rzeczy.",
+      "pillars": ["Poradniki dla kupujących", "Wskazówki dla sprzedających", "Lokalny rynek", "Mity i błędy"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Trzy rzeczy do sprawdzenia przed zakupem mieszkania", "text": "Nie kupuj mieszkania, zanim nie sprawdzisz tych trzech rzeczy. Po pierwsze, zajrzyj do planu zagospodarowania okolicy. Spokojny widok z okna za rok może być placem budowy. Po drugie, zapytaj o fundusz remontowy budynku. Pusty fundusz oznacza, że czekają cię spore rachunki. Po trzecie, przyjedź tam wieczorem, nie tylko w południe. Hałas, parkowanie i oświetlenie po zmroku wyglądają zupełnie inaczej. Chcesz pełną listę kontrolną przed kolejnym oglądaniem? Napisz do mnie."},
+      {"format": "hook", "title": "Koszty, o których nikt nie mówi", "text": "Cena z ogłoszenia to nie jest kwota, którą zapłacisz. Oto koszty, o których większość kupujących zapomina. Najpierw podatki oraz opłaty notarialne lub prawne. Potem uruchomienie kredytu, wycena i ubezpieczenie. A na koniec przeprowadzka, drobne naprawy i meble. Zsumuj to wszystko, zanim złożysz ofertę. Dobra zasada: miej rezerwę ponad cenę. Wtedy nic cię nie zaskoczy w dniu odbioru kluczy."},
+      {"format": "qa", "title": "Największy błąd przy pierwszym mieszkaniu", "question": "Jaki jest największy błąd osób kupujących pierwsze mieszkanie?", "text": "Zakochują się w pierwszym mieszkaniu, które zobaczą. Kiedy decydują emocje, ludzie pomijają to, co naprawdę ważne. Nie porównują cen w okolicy, nie czytają dokumentów i słabo negocjują. Moja rada jest prosta. Obejrzyj co najmniej pięć nieruchomości, zanim podejmiesz decyzję. Po każdej wizycie zapisz, co ci się spodobało, a co cię zaniepokoiło. Spokojna decyzja to prawie zawsze lepsza transakcja."}
+    ]
+  },
+  "freelancers": {
+    "profile": {
+      "icp": "Właściciele małych firm i zespoły, które potrzebują rzetelnego specjalisty do konkretnego projektu.",
+      "services": "Profesjonalne usługi projektowe realizowane przez jedną doświadczoną osobę.",
+      "usp": "Bezpośredni kontakt z osobą, która wykonuje pracę, i jasny proces od briefu do oddania projektu.",
+      "problems": ["Sparzyli się na tanich, niesolidnych wykonawcach.", "Nie wiedzą, jak napisać brief projektu.", "Nie mają pewności, jaka cena jest uczciwa."],
+      "tone": "Przyjazny, bezpośredni i pewny siebie.",
+      "pillars": ["Jak pracuję", "Błędy klientów", "Ceny bez tajemnic", "Za kulisami"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Jedno pytanie przed zatrudnieniem", "text": "Zanim zatrudnisz freelancera, zadaj to jedno pytanie. Co się stanie, jeśli coś pójdzie nie tak? Profesjonalista ma gotową odpowiedź. Powie ci, co robi przy opóźnieniach, zmianach i uwagach. Ktoś, kto nigdy się nad tym nie zastanawiał, obieca, że nic nie pójdzie źle. I właśnie wtedy coś idzie źle. Jasny proces jest wart więcej niż niska cena. Zadaj to pytanie i uważnie posłuchaj odpowiedzi."},
+      {"format": "hook", "title": "Dlaczego najtańsza wycena kosztuje najwięcej", "text": "Dlatego najtańsza wycena zwykle kosztuje najwięcej. Niska cena często oznacza, że czegoś brakuje. Może nie ma czasu na research. Może poprawki nie są wliczone. Może praca będzie robiona między trzema innymi projektami. Potem termin się przesuwa, efekt jest słaby, a ty płacisz komuś innemu za poprawki. Porównuj to, co jest w cenie, a nie tylko kwotę na dole. Tak znajdziesz prawdziwą wartość."},
+      {"format": "qa", "title": "Co zawiera dobry brief", "question": "Co powinien zawierać dobry brief projektu?", "text": "Trzy rzeczy. Po pierwsze, cel. Powiedz mi, co ma się zmienić, kiedy projekt będzie gotowy. Po drugie, odbiorcy. Dla kogo to jest i co ci ludzie mają zrozumieć? Po trzecie, ograniczenia. Budżet, termin i wszystko, czego nie można zmienić. Mając te trzy rzeczy, przygotuję dokładną wycenę i realny plan. Bez nich oboje zgadujemy. A zgadywanie jest drogie."}
+    ]
+  },
+  "lawyers": {
+    "profile": {
+      "icp": "Osoby prywatne i właściciele małych firm, którzy po raz pierwszy mierzą się z problemem prawnym.",
+      "services": "Porady prawne i reprezentacja w codziennych sprawach cywilnych i gospodarczych.",
+      "usp": "Wyjaśnienia prostym językiem i jasny plan już od pierwszej konsultacji.",
+      "problems": ["Nie wiedzą, czy w ogóle potrzebują prawnika.", "Boją się kosztów.", "Nie rozumieją pism i dokumentów prawnych, które dostają."],
+      "tone": "Spokojny, precyzyjny i budzący zaufanie. Ogólna edukacja, nigdy indywidualna porada.",
+      "pillars": ["Twoje prawa prostym językiem", "Zanim podpiszesz", "Czego się spodziewać", "Popularne mity"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Zanim podpiszesz umowę najmu", "text": "Nie podpisuj umowy najmu, zanim nie sprawdzisz tych trzech zapisów. Po pierwsze, okres wypowiedzenia. Jak szybko każda ze stron może zakończyć umowę? Po drugie, kaucja. Kiedy dokładnie do ciebie wraca i co można z niej potrącić? Po trzecie, naprawy. Kto płaci, kiedy coś się zepsuje? Te trzy punkty są źródłem większości sporów między najemcami a wynajmującymi. To informacje ogólne, a nie porada prawna w twojej sprawie. Jeśli coś w umowie jest niejasne, zapytaj prawnika, zanim podpiszesz."},
+      {"format": "hook", "title": "Przyszło pismo z sądu", "text": "Przyszło do ciebie pismo z sądu. Oto, co zrobić najpierw. Nie ignoruj go. Terminy w pismach sądowych są krótkie i biegną od dnia doręczenia. Przeczytaj, czego pismo od ciebie wymaga, i zapisz datę. Zbierz wszystkie dokumenty związane ze sprawą. A zanim odpowiesz, zasięgnij porady. To wyłącznie informacje ogólne, a przepisy różnią się w zależności od kraju. Krótka konsultacja na początku może zapobiec poważnemu problemowi później."},
+      {"format": "qa", "title": "Jak przygotować się do pierwszej konsultacji", "question": "Co zabrać na pierwsze spotkanie z prawnikiem?", "text": "Zabierz wszystko, co masz na piśmie. Umowy, pisma, e-maile, wiadomości i faktury związane ze sprawą. Ułóż je według dat, bo kolejność zdarzeń często jest najważniejsza. Przed spotkaniem zapisz swoje pytania i zastanów się, jaki wynik by cię zadowolił. Im lepiej się przygotujesz, tym więcej zrobimy w pierwszej godzinie. I pamiętaj: to, co mówisz swojemu prawnikowi, pozostaje poufne."}
+    ]
+  },
+  "therapists": {
+    "profile": {
+      "icp": "Dorośli, którzy po raz pierwszy rozważają terapię i nie wiedzą, czego się spodziewać.",
+      "services": "Psychoterapia indywidualna i konsultacje psychologiczne.",
+      "usp": "Bezpieczna, pełna szacunku przestrzeń i jasne wyjaśnienie, jak wygląda proces.",
+      "problems": ["Nie są pewni, czy ich problem jest wystarczająco poważny.", "Boją się oceny.", "Nie wiedzą, jak działa terapia."],
+      "tone": "Ciepły, łagodny i nieoceniający. Edukacyjny, nigdy diagnostyczny.",
+      "pillars": ["Czym jest terapia", "Dobrostan na co dzień", "Mity o terapii", "Wspieranie innych"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Twoja pierwsza sesja terapii", "text": "Tak naprawdę wygląda pierwsza sesja terapii. Nikt nie każe ci kłaść się na kozetce. Po prostu rozmawiamy. Zapytam, co cię sprowadza i co chcesz zmienić. To ty decydujesz, ile chcesz o sobie powiedzieć. Ustalamy też sprawy praktyczne, na przykład jak często się spotykamy. Nie musisz niczego przygotowywać i nie ma tu złych odpowiedzi. Pierwsza sesja to okazja, żeby sprawdzić, czy dobrze czujesz się w tej współpracy."},
+      {"format": "hook", "title": "Nie potrzebujesz kryzysu", "text": "Nie potrzebujesz kryzysu, żeby zacząć terapię. Wiele osób czeka, aż zrobi się nie do zniesienia. A terapia jest też po to, żeby lepiej zrozumieć siebie. Pomaga przy trudnościach, które wracają w relacjach. Albo wtedy, gdy masz poczucie, że coś jest nie do końca w porządku. Jeśli jakaś myśl ciągle do ciebie wraca, to wystarczający powód, żeby o niej porozmawiać. Ten film to informacje ogólne i nie zastępuje indywidualnej konsultacji. Jeśli grozi ci bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy."},
+      {"format": "qa", "title": "A jeśli nie wiem, co powiedzieć?", "question": "Co, jeśli nie wiem, o czym mówić na terapii?", "text": "To zdarza się częściej, niż myślisz, i jest zupełnie w porządku. Cisza jest częścią procesu i nie musisz jej wypełniać. Możemy zacząć od tego, jak minął ci tydzień. Albo od tego, co czujesz w drodze na spotkanie. Często najważniejsze tematy pojawiają się same, kiedy jest na nie miejsce. Moim zadaniem jest pomóc ci znaleźć słowa. Ty musisz tylko przyjść."}
+    ]
+  },
+  "coaches": {
+    "profile": {
+      "icp": "Ambitni profesjonaliści, którzy czują, że utknęli, i potrzebują struktury oraz kogoś, kto pomoże im trzymać kurs.",
+      "services": "Indywidualne programy coachingowe i warsztaty grupowe.",
+      "usp": "Praktyczna metoda oparta na małych, regularnych działaniach.",
+      "problems": ["Zaczynają z impetem i tracą rozpęd.", "Mają zbyt wiele celów naraz.", "Nie wiedzą, co ich blokuje."],
+      "tone": "Energiczny, wspierający i szczery.",
+      "pillars": ["Nawyki", "Koncentracja", "Nastawienie", "Cotygodniowe praktyki"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Przestań wyznaczać cele w ten sposób", "text": "Przestań wyznaczać cele w ten sposób. Większość ludzi zapisuje wynik. Na przykład: schudnąć dziesięć kilo albo podwoić dochody. A potem czeka na motywację. Wynik to nie plan. Zamiast tego wybierz jedno działanie, które możesz powtarzać codziennie. Niech będzie tak małe, że aż głupio je odpuścić. Dziesięć minut spaceru. Jeden telefon do klienta. Jedna strona. Efekty biorą się z tego, co powtarzasz, a nie z tego, czego sobie życzysz. Spróbuj przez tydzień i zobacz, co się zmieni."},
+      {"format": "hook", "title": "Dlaczego ciągle zaczynasz od nowa", "text": "Dlatego ciągle zaczynasz od nowa. Planujesz pod swoje najlepsze dni. Wyobrażasz sobie wczesną pobudkę, pełnię energii i zero przeszkód. Potem przychodzi zwykły dzień, plan się sypie, a ty masz poczucie porażki. Zaplanuj zamiast tego swój najgorszy dzień. Zadaj sobie pytanie: jakie minimum dam radę zrobić, kiedy wszystko idzie nie tak? I rób to minimum za każdym razem. Regularność buduje się w złe dni, nie w te idealne."},
+      {"format": "qa", "title": "Od czego zacząć, gdy wszystko jest pilne", "question": "Od czego zacząć, gdy wszystko wydaje się pilne?", "text": "Zacznij od zapisania wszystkiego. Naprawdę wszystkiego, na jednej kartce. Kiedy zadania siedzą w głowie, wszystkie wydają się równie wielkie. Potem zaznacz tę jedną rzecz, dzięki której pozostałe staną się łatwiejsze albo zbędne. To twój priorytet na dziś. Nie trzy rzeczy. Jedna. Kiedy ją skończysz, wybierz następną. Nie potrzebujesz idealnego systemu. Potrzebujesz jednego jasnego kolejnego kroku."}
+    ]
+  },
+  "consultants": {
+    "profile": {
+      "icp": "Założyciele i menedżerowie rosnących firm, którzy stoją przed problemem, jakiego jeszcze nie rozwiązywali.",
+      "services": "Projekty doradcze, audyty i warsztaty.",
+      "usp": "Doświadczenie z wielu firm przełożone na jasny plan dla jednej.",
+      "problems": ["Nie są pewni, gdzie leży prawdziwy problem.", "Boją się zapłacić za raport, z którego nikt nie skorzysta.", "Nie wiedzą, jak mierzyć sukces."],
+      "tone": "Konkretny, uporządkowany i pragmatyczny.",
+      "pillars": ["Diagnoza", "Modele podejmowania decyzji", "Typowe porażki", "Współpraca z doradcami"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Większość firm mierzy nie to, co trzeba", "text": "Większość firm mierzy nie to, co trzeba. Śledzą to, co łatwo policzyć. Przychody, wizyty na stronie, liczbę spotkań. Ale te liczby mówią o tym, co już się wydarzyło. Nie mówią, co wydarzy się za chwilę. Poszukaj liczby, która rusza się pierwsza. Na przykład: ile wartościowych rozmów sprzedażowych twój zespół zaczął w tym tygodniu. Kiedy ta liczba spada, kilka miesięcy później spadają przychody. Znajdź swój wczesny sygnał i sprawdzaj go co tydzień."},
+      {"format": "hook", "title": "Zanim zatrudnisz konsultanta", "text": "Zanim zatrudnisz konsultanta, zrób najpierw to. Zapisz decyzję, którą musisz podjąć. Nie problem. Decyzję. Na przykład: czy wchodzimy na ten rynek? Albo: czy zmieniamy cennik? Jeśli nie potrafisz nazwać decyzji, to jeszcze nie pora na konsultanta. Zapłacisz za długi raport i dalej nie będziesz wiedzieć, co robić. Jasne pytanie sprawia, że projekt jest krótszy, tańszy i o wiele bardziej przydatny."},
+      {"format": "qa", "title": "Jak zmierzyć, czy projekt się udał", "question": "Jak zmierzyć, czy projekt doradczy się udał?", "text": "Ustalcie to, zanim projekt się zacznie. Wybierzcie jedną lub dwie liczby, które mają się zmienić, i zapiszcie, ile wynoszą dziś. Potem ustalcie, kiedy sprawdzicie je ponownie. Dobry projekt coś po sobie zostawia. Wasz zespół powinien poradzić sobie dalej beze mnie. Jeśli ludzie mówią tylko, że warsztat był ciekawy, to nie jest wynik. Wynik to podjęta decyzja i liczba, która drgnęła."}
+    ]
+  },
+  "localBusinesses": {
+    "profile": {
+      "icp": "Osoby, które mieszkają lub pracują w pobliżu i szukają zaufanego miejsca w okolicy.",
+      "services": "Produkty i usługi dostępne na miejscu, z indywidualnym doradztwem.",
+      "usp": "Osobista obsługa, prawdziwa fachowość i znajoma twarz za ladą.",
+      "problems": ["Nie wiedzą, że twoja firma istnieje.", "Nie są pewni, która opcja jest dla nich odpowiednia.", "Z przyzwyczajenia wybierają większe marki."],
+      "tone": "Przyjazny, swojski i gościnny.",
+      "pillars": ["Porady zza lady", "Za kulisami", "Pytania klientów", "Nowości"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Zanim kupisz, sprawdź jedną rzecz", "text": "Zanim to kupisz, sprawdź jedną rzecz. Zastanów się, do czego naprawdę będzie ci to potrzebne. Większość ludzi wybiera po cenie albo po wyglądzie. Potem okazuje się, że to nie to, i wracają na wymianę. Powiedz nam, jak chcesz z tego korzystać, a pokażemy ci dwie lub trzy opcje, które mają sens. To zajmuje pięć minut i oszczędza ci pieniądze. Od tego jest sklep za rogiem."},
+      {"format": "hook", "title": "Co się dzieje, zanim otworzymy", "text": "Tak wygląda nasz dzień, zanim otworzymy drzwi. Zaczynamy na długo przed wejściem pierwszego klienta. Sprawdzamy każdą dostawę, przygotowujemy lokal i pilnujemy, żeby wszystko było świeże i na swoim miejscu. Tej części pracy nikt nie widzi. A to dzięki niej za każdym razem możesz liczyć na tę samą jakość. Wpadnij w tym tygodniu i się przywitaj. Chętnie cię oprowadzimy."},
+      {"format": "qa", "title": "Czy trzeba się umawiać?", "question": "Czy trzeba się wcześniej umawiać?", "text": "W większości przypadków nie. Możesz po prostu przyjść w godzinach otwarcia. Jeśli potrzebujesz więcej czasu albo indywidualnej porady, warto się umówić. Wtedy możemy się przygotować i poświęcić ci całą uwagę. Najprościej napisać do nas wiadomość albo zadzwonić. A jeśli nie masz pewności, czy potrzebujesz terminu, po prostu zapytaj. Odpowiemy szczerze."}
+    ]
+  },
+  "soloFounders": {
+    "profile": {
+      "icp": "Wcześni użytkownicy, którzy co tydzień odczuwają problem rozwiązywany przez twój produkt.",
+      "services": "Oprogramowanie tworzone i wspierane przez jego założyciela.",
+      "usp": "Skupione rozwiązanie jednego problemu, kształtowane bezpośrednio przez opinie użytkowników.",
+      "problems": ["Istniejące narzędzia są zbyt skomplikowane jak na ich potrzeby.", "Nie ufają jeszcze nowemu, nieznanemu produktowi.", "Nie są pewni, czy rozwiązanie tego problemu jest warte pieniędzy."],
+      "tone": "Szczery, ciekawy i transparentny.",
+      "pillars": ["Problem", "Budowanie publicznie", "Wyciągnięte wnioski", "Produkt bez tajemnic"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Problem, który rozwiązuję", "text": "Rzucam etat, żeby rozwiązać ten jeden problem. Od lat widzę, jak zdolni ludzie co tydzień tracą godziny na pracę, która nie ma nic wspólnego z ich prawdziwymi umiejętnościami. Narzędzia, które miały pomagać, powstały dla dużych zespołów. Z dużym budżetem i mnóstwem czasu na naukę. Dlatego buduję coś prostszego. Jedno zadanie, zrobione dobrze, dla jednej osoby. Będę dzielić się wszystkim, czego nauczę się po drodze. Obserwuj, jeśli brzmi to znajomo."},
+      {"format": "hook", "title": "O mały włos, a powstałby nie ten produkt", "text": "O mały włos, a powstałby nie ten produkt. Wydawało mi się, że wiem, czego chcą użytkownicy. Kilka tygodni poszło na funkcję, którą uwielbiam. Potem w końcu przyszedł czas na rozmowy z dziesięcioma osobami. Nikt o nią nie prosił. Wszyscy opisywali ten sam mały, nudny problem. Funkcja poszła do kosza, a w jej miejsce powstała ta nudna rzecz. Dziś to dla niej ludzie zostają. Rozmawiaj z użytkownikami, zanim napiszesz kod, a nie po fakcie."},
+      {"format": "qa", "title": "Dla kogo jest ten produkt?", "question": "Dla kogo jest twój produkt?", "text": "Dla ludzi, którzy pracują sami, a potrzebują efektów całego zespołu. Są ekspertami w tym, co robią. I nie mają czasu, żeby zostać ekspertami od dziesięciu różnych narzędzi. Jeśli zdarza ci się myśleć: wiem, że to ważne, tylko nie mam kiedy się za to zabrać, to buduję to właśnie dla ciebie. A jeśli nie masz pewności, wypróbuj i powiedz mi, czego brakuje."}
+    ]
+  },
+  "other": {
+    "profile": {
+      "icp": "Osoby, które przed podjęciem decyzji szukają godnego zaufania eksperta.",
+      "services": "Profesjonalne usługi oparte na twoim doświadczeniu i wiedzy.",
+      "usp": "Indywidualne podejście i jasna komunikacja.",
+      "problems": ["Nie wiedzą, komu zaufać.", "Nie rozumieją, jakie mają możliwości.", "Odkładają decyzję."],
+      "tone": "Jasny, pomocny i przystępny.",
+      "pillars": ["Podstawy prostym językiem", "Częste błędy", "Pytania klientów", "Za kulisami"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Pytanie, które słyszę co tydzień", "text": "To pytanie słyszę dosłownie co tydzień. Od czego w ogóle zacząć? To dobre pytanie, a odpowiedź jest prostsza, niż większość ludzi się spodziewa. Zacznij od tego, co chcesz osiągnąć, a nie od opcji, które masz przed sobą. Kiedy cel jest jasny, większość wyborów dokonuje się sama. Zapisz swój cel w jednym zdaniu. Jeśli się nie da, to pierwsza rzecz, nad którą warto razem popracować."},
+      {"format": "hook", "title": "Trzy błędy, których warto uniknąć", "text": "Oto trzy błędy, które widzę bez przerwy. Pierwszy: wybór wyłącznie po cenie. Najtańsza opcja często na końcu kosztuje więcej. Drugi: zbyt długie czekanie. Małe problemy rosną, kiedy nikt się nimi nie zajmuje. Trzeci: niezadawanie pytań. Dobry fachowiec chętnie wszystko wyjaśni. Jeśli unikniesz tych trzech błędów, już wyprzedzasz większość ludzi. A jeśli masz pytanie, napisz je w komentarzu."},
+      {"format": "qa", "title": "Jak wybrać właściwego eksperta", "question": "Jak wybrać eksperta odpowiedniego do moich potrzeb?", "text": "Zwróć uwagę na trzy rzeczy. Po pierwsze, czy tłumaczy tak, że rozumiesz? Po drugie, czy pyta o twoją sytuację, zanim zaproponuje rozwiązanie? Po trzecie, czy jasno mówi o cenie i o tym, co ona obejmuje? Jeśli trzy razy odpowiadasz „tak”, jesteś w dobrych rękach. I zaufaj wrażeniu z pierwszej rozmowy. Zwykle jest trafne."}
+    ]
+  }
+}

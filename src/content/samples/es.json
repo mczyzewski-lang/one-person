@@ -1,0 +1,137 @@
+{
+  "realEstate": {
+    "profile": {
+      "icp": "Personas que compran o venden una vivienda en tu zona, muchas veces por primera vez.",
+      "services": "Acompañamiento en la compra, la venta y la valoración de inmuebles residenciales.",
+      "usp": "Conocimiento de la zona y orientación honesta en cada paso de la operación.",
+      "problems": ["Temen pagar de más o vender demasiado barato.", "No entienden el proceso ni los gastos adicionales.", "No saben en qué agente confiar."],
+      "tone": "Claro, tranquilo y práctico, como un vecino que sabe del tema.",
+      "pillars": ["Guías de compra", "Consejos para vender", "Mercado local", "Mitos y errores"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Tres comprobaciones antes de comprar una vivienda", "text": "Nunca compres una vivienda sin revisar antes estas tres cosas. Primero, mira el plan urbanístico de la zona. Una vista tranquila hoy puede ser una obra el año que viene. Segundo, pregunta por el fondo de reserva del edificio. Si está vacío, vienen gastos importantes. Tercero, visítala de noche, no solo al mediodía. El ruido, el estacionamiento y la iluminación cambian mucho cuando oscurece. Si quieres la lista completa antes de tu próxima visita, escríbeme."},
+      {"format": "hook", "title": "Los gastos que nadie menciona", "text": "El precio del anuncio no es lo que vas a pagar. Estos son los gastos que casi todos los compradores olvidan. Primero, los impuestos y los gastos de notaría o legales. Después, la apertura de la hipoteca, la tasación y el seguro. Y por último, la mudanza, los pequeños arreglos y los muebles. Súmalo todo antes de hacer una oferta. Una buena regla es guardar una reserva además del precio. Así nada te sorprende el día que te entregan las llaves."},
+      {"format": "qa", "title": "El mayor error al comprar por primera vez", "question": "¿Cuál es el mayor error de quienes compran su primera vivienda?", "text": "Enamorarse de la primera que ven. Cuando deciden las emociones, la gente se salta las comprobaciones que importan. No compara precios en la zona, no lee los documentos y negocia mal. Mi consejo es sencillo. Visita al menos cinco viviendas antes de decidir. Y después de cada visita, apunta qué te gustó y qué te preocupó. Una decisión tranquila casi siempre es una compra mejor."}
+    ]
+  },
+  "freelancers": {
+    "profile": {
+      "icp": "Dueños de pequeños negocios y equipos que necesitan un especialista fiable para un proyecto concreto.",
+      "services": "Servicios profesionales por proyecto, a cargo de una sola persona con experiencia.",
+      "usp": "Trato directo con la persona que hace el trabajo y un proceso claro, del briefing a la entrega.",
+      "problems": ["Han tenido malas experiencias con proveedores baratos y poco fiables.", "No saben cómo plantear el briefing de un proyecto.", "No tienen claro cuál es un precio justo."],
+      "tone": "Cercano, directo y seguro.",
+      "pillars": ["Cómo trabajo", "Errores de los clientes", "Los precios, explicados", "Entre bastidores"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Una pregunta antes de contratar", "text": "Antes de contratar a un freelancer, haz esta pregunta. ¿Qué pasa si algo sale mal? Un profesional tiene la respuesta preparada. Te explica cómo gestiona los retrasos, los cambios y tus comentarios. Quien nunca lo ha pensado te promete que nunca sale nada mal. Y justo ahí es cuando las cosas salen mal. Un proceso claro vale más que un precio bajo. Haz la pregunta y escucha bien la respuesta."},
+      {"format": "hook", "title": "Por qué lo más barato sale más caro", "text": "Por esto el presupuesto más barato suele ser el que sale más caro. Un precio bajo muchas veces significa que falta algo. Quizá no hay tiempo para investigar. Quizá las revisiones no están incluidas. Quizá el trabajo se hace entre otros tres proyectos. Entonces el plazo se retrasa, el resultado es flojo y acabas pagando a otra persona para arreglarlo. Compara lo que incluye, no solo la cifra del final. Así se encuentra el valor de verdad."},
+      {"format": "qa", "title": "Qué incluye un buen briefing", "question": "¿Qué debe incluir un buen briefing de proyecto?", "text": "Tres cosas. Primero, el objetivo. Dime qué debería cambiar cuando el proyecto esté terminado. Segundo, el público. ¿Para quién es y qué necesita entender? Tercero, los límites. Tu presupuesto, tu plazo y todo lo que no se puede cambiar. Con esas tres cosas puedo darte un presupuesto preciso y un plan realista. Sin ellas, los dos estamos adivinando. Y adivinar sale caro."}
+    ]
+  },
+  "lawyers": {
+    "profile": {
+      "icp": "Particulares y dueños de pequeños negocios que se enfrentan por primera vez a una cuestión legal.",
+      "services": "Asesoramiento jurídico y representación en asuntos civiles y mercantiles del día a día.",
+      "usp": "Explicaciones en lenguaje claro y un plan definido desde la primera consulta.",
+      "problems": ["No saben si de verdad necesitan un abogado.", "Les preocupa el coste.", "No entienden los documentos legales que reciben."],
+      "tone": "Sereno, preciso y tranquilizador. Divulgación general, nunca asesoramiento individual.",
+      "pillars": ["Tus derechos, explicados", "Antes de firmar", "Qué esperar", "Mitos frecuentes"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Antes de firmar un contrato de alquiler", "text": "No firmes un contrato de alquiler sin haber revisado estas tres cláusulas. Primero, el preaviso. ¿Con cuánta antelación puede cada parte terminar el contrato? Segundo, la fianza o depósito. ¿Cuándo te lo devuelven exactamente y qué te pueden descontar? Tercero, las reparaciones. ¿Quién paga cuando algo se rompe? Estos tres puntos causan la mayoría de los conflictos entre inquilinos y propietarios. Esto es información general, no asesoramiento jurídico para tu caso. Si algo de tu contrato no está claro, consulta a un abogado antes de firmar."},
+      {"format": "hook", "title": "Has recibido una notificación judicial", "text": "Has recibido una carta de un juzgado. Esto es lo primero que debes hacer. No la ignores. Los plazos de las notificaciones judiciales son cortos y empiezan a contar el día en que la recibes. Lee qué te pide la carta y apunta la fecha. Reúne todos los documentos relacionados con el caso. Y busca asesoramiento antes de responder. Esto es solo información general, y las normas cambian de un país a otro. Una consulta breve a tiempo puede evitar un problema serio después."},
+      {"format": "qa", "title": "Cómo preparar la primera consulta", "question": "¿Qué debo llevar a mi primera reunión con un abogado?", "text": "Trae todo lo que tengas por escrito. Contratos, cartas, correos, mensajes y facturas relacionados con tu asunto. Ordénalos por fecha, porque la cronología suele ser lo más importante. Apunta tus preguntas antes de la reunión y piensa qué resultado te gustaría conseguir. Cuanto mejor te prepares, más podremos avanzar en la primera hora. Y recuerda que lo que le cuentas a tu abogado es confidencial."}
+    ]
+  },
+  "therapists": {
+    "profile": {
+      "icp": "Adultos que se plantean ir a terapia por primera vez y no saben bien qué esperar.",
+      "services": "Psicoterapia individual y consultas psicológicas.",
+      "usp": "Un espacio seguro y respetuoso, y una explicación clara de cómo funciona el proceso.",
+      "problems": ["No están seguros de que su problema sea lo bastante serio.", "Temen que los juzguen.", "No saben cómo funciona la terapia."],
+      "tone": "Cálido, cuidadoso y sin juicios. Educativo, nunca diagnóstico.",
+      "pillars": ["Qué es la terapia", "Bienestar en el día a día", "Mitos sobre la terapia", "Cómo apoyar a otros"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Tu primera sesión de terapia", "text": "Así es de verdad tu primera sesión de terapia. Nadie te va a pedir que te recuestes en un diván. Simplemente hablamos. Te pregunto qué te trae aquí y qué te gustaría cambiar. Tú decides cuánto quieres contar. También acordamos cosas prácticas, como cada cuánto nos vemos. No tienes que preparar nada, y no hay respuestas incorrectas. La primera sesión sirve para ver si te sientes a gusto trabajando conmigo."},
+      {"format": "hook", "title": "No hace falta una crisis", "text": "No hace falta una crisis para empezar terapia. Mucha gente espera hasta que la situación se vuelve insoportable. Pero la terapia también sirve para entenderte mejor, para dificultades que se repiten en tus relaciones o para esa sensación de que algo no va del todo bien. Si un pensamiento vuelve una y otra vez, ya es motivo suficiente para hablarlo. Este video es información general y no sustituye una consulta individual. Si estás en peligro inmediato, llama al número de emergencias de tu país."},
+      {"format": "qa", "title": "¿Y si no sé qué decir?", "question": "¿Y si no sé de qué hablar en terapia?", "text": "Pasa más a menudo de lo que crees, y no hay ningún problema. El silencio forma parte del proceso, y no te corresponde a ti llenarlo. Podemos empezar por cómo ha ido tu semana, o por lo que sentías de camino aquí. Muchas veces los temas más importantes aparecen solos, cuando hay espacio para ellos. Mi trabajo es ayudarte a encontrar las palabras. Tú solo tienes que venir."}
+    ]
+  },
+  "coaches": {
+    "profile": {
+      "icp": "Profesionales ambiciosos que se sienten estancados y buscan estructura y compromiso.",
+      "services": "Programas de coaching individual y talleres en grupo.",
+      "usp": "Un método práctico centrado en acciones pequeñas y constantes.",
+      "problems": ["Empiezan con fuerza y pierden el impulso.", "Tienen demasiados objetivos a la vez.", "No saben qué los está frenando."],
+      "tone": "Enérgico, motivador y honesto.",
+      "pillars": ["Hábitos", "Enfoque", "Mentalidad", "Prácticas semanales"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Deja de ponerte objetivos así", "text": "Deja de ponerte objetivos así. La mayoría de la gente apunta un resultado, como perder diez kilos o duplicar mis ingresos. Y luego espera a que llegue la motivación. Un resultado no es un plan. En su lugar, elige una acción que puedas repetir cada día. Y hazla tan pequeña que cueste saltársela. Diez minutos caminando. Una llamada de ventas. Una página. Los resultados vienen de lo que repites, no de lo que deseas. Pruébalo una semana y mira qué cambia."},
+      {"format": "hook", "title": "Por qué siempre empiezas de cero", "text": "Por esto siempre acabas empezando de cero. Planificas para tus mejores días. Te imaginas madrugando, con energía y sin nada que se interponga. Luego llega un día normal, el plan se rompe y sientes que has fallado. Mejor planifica para tu peor día. Pregúntate cuál es el mínimo que puedes hacer cuando todo sale mal. Y haz ese mínimo siempre. La constancia se construye en los días malos, no en los perfectos."},
+      {"format": "qa", "title": "Por dónde empezar cuando todo es urgente", "question": "¿Por dónde empiezo si todo parece urgente?", "text": "Empieza por escribirlo todo. Todo, en una sola página. Cuando las tareas están en tu cabeza, todas parecen igual de grandes. Después, marca la que haría las demás más fáciles o innecesarias. Esa es tu prioridad de hoy. No tres cosas. Una. Cuando la termines, elige la siguiente. No necesitas un sistema perfecto. Necesitas un siguiente paso claro."}
+    ]
+  },
+  "consultants": {
+    "profile": {
+      "icp": "Fundadores y directivos de empresas en crecimiento que se enfrentan a un problema que nunca han resuelto.",
+      "services": "Proyectos de asesoría, auditorías y talleres.",
+      "usp": "La experiencia de muchas empresas, convertida en un plan claro para una sola.",
+      "problems": ["No tienen claro dónde está el problema real.", "Temen pagar por un informe que nadie va a usar.", "No saben cómo medir el éxito."],
+      "tone": "Directo, estructurado y pragmático.",
+      "pillars": ["Diagnóstico", "Marcos de decisión", "Errores frecuentes", "Trabajar con asesores"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "La mayoría de las empresas mide lo que no debe", "text": "La mayoría de las empresas mide lo que no debe. Siguen lo que es fácil de contar, como los ingresos, las visitas o el número de reuniones. Pero esas cifras te dicen lo que ya pasó. No te dicen lo que va a pasar. Busca la cifra que se mueve primero. Por ejemplo, cuántas conversaciones con clientes cualificados inició tu equipo esta semana. Cuando esa cifra baja, los ingresos bajan unos meses después. Encuentra tu señal temprana y revísala cada semana."},
+      {"format": "hook", "title": "Antes de contratar a un consultor", "text": "Antes de contratar a un consultor, haz esto primero. Escribe la decisión que tienes que tomar. No el problema. La decisión. Por ejemplo, ¿entramos en este mercado? ¿O cambiamos nuestros precios? Si no puedes nombrar la decisión, todavía no estás listo para un consultor. Vas a pagar por un informe largo y seguirás sin saber qué hacer. Una pregunta clara hace el proyecto más corto, más barato y mucho más útil."},
+      {"format": "qa", "title": "Cómo medir si un proyecto ha funcionado", "question": "¿Cómo medimos si un proyecto de consultoría ha funcionado?", "text": "Hay que acordarlo antes de que empiece el proyecto. Elijamos una o dos cifras que deberían cambiar y apuntemos dónde están hoy. Después, decidamos cuándo las vamos a revisar otra vez. Un buen proyecto también deja algo. Tu equipo tiene que poder seguir sin mí. Si la gente solo dice que el taller fue interesante, eso no es un resultado. Un resultado es una decisión tomada y una cifra que se ha movido."}
+    ]
+  },
+  "localBusinesses": {
+    "profile": {
+      "icp": "Personas que viven o trabajan cerca y buscan un sitio de confianza en su zona.",
+      "services": "Productos y servicios en el propio local, con asesoramiento personal.",
+      "usp": "Atención personal, conocimiento real y una cara conocida detrás del mostrador.",
+      "problems": ["No saben que tu negocio existe.", "No tienen claro qué opción les conviene.", "Eligen marcas más grandes por costumbre."],
+      "tone": "Cercano, sencillo y acogedor.",
+      "pillars": ["Consejos desde el mostrador", "Entre bastidores", "Preguntas de los clientes", "Novedades"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Antes de comprar, revisa una cosa", "text": "Antes de comprar esto, revisa una cosa. Pregúntate para qué lo vas a usar de verdad. La mayoría de la gente elige por el precio o por el aspecto. Luego resulta que no encaja con lo que necesita y vuelve a cambiarlo. Cuéntanos cómo piensas usarlo y te enseñamos dos o tres opciones que tengan sentido. Son cinco minutos y te ahorran dinero. Para eso está una tienda de barrio."},
+      {"format": "hook", "title": "Lo que pasa antes de abrir", "text": "Esto es lo que pasa antes de abrir. Nuestro día empieza mucho antes de que entre el primer cliente. Revisamos cada entrega, preparamos el local y nos aseguramos de que todo esté fresco y en su sitio. Es la parte del trabajo que nadie ve. Y es la razón por la que puedes contar siempre con la misma calidad. Pásate esta semana a saludar. Te lo enseñamos todo encantados."},
+      {"format": "qa", "title": "¿Tengo que reservar?", "question": "¿Tengo que reservar con antelación?", "text": "Para casi todo, no. Puedes venir sin más dentro de nuestro horario. Si necesitas más tiempo o un asesoramiento personal, sí vale la pena reservar. Así podemos prepararnos y dedicarte toda nuestra atención. Lo más fácil es escribirnos un mensaje o llamarnos. Y si no sabes si necesitas cita, pregúntanos. Te lo diremos con sinceridad."}
+    ]
+  },
+  "soloFounders": {
+    "profile": {
+      "icp": "Usuarios pioneros que sufren cada semana el problema que resuelve tu producto.",
+      "services": "Un producto de software creado y atendido por su fundador.",
+      "usp": "Una solución centrada en un solo problema, moldeada directamente por las opiniones de los usuarios.",
+      "problems": ["Las herramientas actuales son demasiado complejas para lo que necesitan.", "Todavía no confían en un producto nuevo y desconocido.", "No están seguros de que valga la pena pagar por resolver el problema."],
+      "tone": "Honesto, curioso y transparente.",
+      "pillars": ["El problema", "Construir en público", "Lecciones aprendidas", "El producto, explicado"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "El problema que resuelvo", "text": "Dejé mi trabajo para resolver este único problema. Durante años vi a gente con mucho talento perder horas cada semana en tareas que no tenían nada que ver con lo que de verdad sabe hacer. Las herramientas que debían ayudar estaban hechas para equipos grandes, con grandes presupuestos y mucho tiempo para aprender a usarlas. Así que empecé a construir algo más sencillo. Una sola tarea, bien hecha, para una sola persona. Voy a compartir todo lo que aprenda por el camino. Sígueme si esto te suena."},
+      {"format": "hook", "title": "Casi construimos el producto equivocado", "text": "Estuvimos a punto de construir el producto equivocado. Estaba seguro de saber lo que querían los usuarios, así que dediqué semanas a una función que me encantaba. Hasta que por fin hablé con diez personas. Nadie la pidió. Todas me describieron el mismo problema, pequeño y aburrido. Borré la función y construí lo aburrido. Hoy es la razón por la que la gente se queda. Habla con tus usuarios antes de escribir el código, no después."},
+      {"format": "qa", "title": "¿Para quién es este producto?", "question": "¿Para quién es tu producto?", "text": "Es para quienes trabajan solos y aun así necesitan los resultados de un equipo. Son expertos en lo suyo y no tienen tiempo para hacerse expertos en diez herramientas distintas. Si alguna vez has pensado: sé que esto es importante, pero no llego, entonces estoy construyendo esto justo para ti. Y si no lo tienes claro, pruébalo y dime qué le falta."}
+    ]
+  },
+  "other": {
+    "profile": {
+      "icp": "Personas que buscan un experto de confianza antes de tomar una decisión.",
+      "services": "Servicios profesionales basados en tu experiencia y tus conocimientos.",
+      "usp": "Trato personal y comunicación clara.",
+      "problems": ["No saben en quién confiar.", "No entienden qué opciones tienen.", "Aplazan la decisión."],
+      "tone": "Claro, útil y cercano.",
+      "pillars": ["Lo básico, explicado", "Errores frecuentes", "Preguntas de los clientes", "Entre bastidores"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "La pregunta que oigo cada semana", "text": "Esta es la pregunta que oigo todas las semanas. ¿Por dónde empiezo? Es una buena pregunta, y la respuesta es más sencilla de lo que casi todos esperan. Empieza por lo que quieres conseguir, no por las opciones que tienes delante. Cuando el objetivo está claro, la mayoría de las decisiones se toman solas. Escribe tu objetivo en una frase. Si no puedes, eso es lo primero en lo que deberíamos trabajar juntos."},
+      {"format": "hook", "title": "Tres errores que evitar", "text": "Estos son tres errores que veo constantemente. Primero, elegir solo por el precio. La opción más barata muchas veces acaba saliendo más cara. Segundo, esperar demasiado. Los problemas pequeños crecen cuando nadie se ocupa de ellos. Tercero, no preguntar. Un buen profesional explica las cosas con gusto. Si evitas estos tres, ya vas por delante de la mayoría. Y si tienes una pregunta, déjala en los comentarios."},
+      {"format": "qa", "title": "Cómo elegir al experto adecuado", "question": "¿Cómo elijo al experto adecuado para lo que necesito?", "text": "Fíjate en tres cosas. Primero, ¿te explica las cosas de una forma que entiendes? Segundo, ¿te pregunta por tu situación antes de proponerte una solución? Tercero, ¿es claro con el precio y con lo que incluye? Si la respuesta a las tres es sí, estás en buenas manos. Y confía en la impresión que te dejó la primera conversación. Casi siempre acierta."}
+    ]
+  }
+}

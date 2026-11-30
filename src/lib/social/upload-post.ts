@@ -1,0 +1,145 @@
+/**
+ * UploadPostProvider — first SocialProvider implementation.
+ *
+ * STATUS: written against the endpoints and field names of the official
+ * `upload-post` npm client v2.29.0 (base URL, `Apikey` auth, profiles,
+ * generate-jwt, upload, status, schedule, comments, Idempotency-Key).
+ * NOT yet exercised against the live API: no API key was available.
+ * Response shapes marked "unverified" must be confirmed in the first live test.
+ * See docs/PROVIDERS.md.
+ */
+import "server-only";
+import {
+  NO_CAPABILITIES, type ConnectedAccount, type ConnectLink, type PublishRequest, type PublishResult,
+  type SocialCapabilities, type SocialComment, type SocialPlatform, type SocialProvider,
+} from "./provider";
+
+const BASE = "https://api.upload-post.com/api";
+
+/** Conservative defaults; refined per account from the provider's own data when available. */
+const PLATFORM_DEFAULTS: Record<SocialPlatform, SocialCapabilities> = {
+  youtube: { canPublishVideo: true, canSchedule: true, canReadComments: true, canReplyToComments: true, canReadAnalytics: true, canSetThumbnail: true },
+  instagram: { canPublishVideo: true, canSchedule: true, canReadComments: true, canReplyToComments: true, canReadAnalytics: true, canSetThumbnail: true },
+  tiktok: { canPublishVideo: true, canSchedule: true, canReadComments: true, canReplyToComments: true, canReadAnalytics: true, canSetThumbnail: false },
+  facebook: { canPublishVideo: true, canSchedule: true, canReadComments: true, canReplyToComments: true, canReadAnalytics: true, canSetThumbnail: false },
+  linkedin: { canPublishVideo: true, canSchedule: true, canReadComments: true, canReplyToComments: true, canReadAnalytics: true, canSetThumbnail: false },
+};
+
+export class UploadPostError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+/** Workspace ids are UUIDs; the provider-side profile username is derived, never user-supplied. */
+const profileOf = (workspaceId: string) => `op_${workspaceId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 40)}`;
+
+export class UploadPostProvider implements SocialProvider {
+  readonly name = "upload-post";
+  constructor(private readonly apiKey: string) {}
+
+  private async call<T>(path: string, init: RequestInit & { query?: Record<string, string> } = {}): Promise<T> {
+    const url = new URL(BASE + path);
+    for (const [k, v] of Object.entries(init.query ?? {})) url.searchParams.set(k, v);
+    const res = await fetch(url, {
+      ...init,
+      headers: { Authorization: `Apikey ${this.apiKey}`, ...(init.body && !(init.body instanceof FormData) ? { "Content-Type": "application/json" } : {}), ...init.headers },
+      signal: AbortSignal.timeout(60_000),
+    });
+    const text = await res.text();
+    if (!res.ok) throw new UploadPostError(res.status, text.slice(0, 300));
+    return (text ? JSON.parse(text) : {}) as T;
+  }
+
+  async ensureProfile(workspaceId: string) {
+    try {
+      await this.call("/uploadposts/users", { method: "POST", body: JSON.stringify({ username: profileOf(workspaceId) }) });
+    } catch (e) {
+      // 409 = profile already exists, which is the desired state.
+      if (!(e instanceof UploadPostError && e.status === 409)) throw e;
+    }
+  }
+
+  async createConnectLink(workspaceId: string, opts: { redirectUrl: string; platforms: SocialPlatform[]; language: string }): Promise<ConnectLink> {
+    await this.ensureProfile(workspaceId);
+    const r = await this.call<{ access_url?: string }>("/uploadposts/users/generate-jwt", {
+      method: "POST",
+      body: JSON.stringify({ username: profileOf(workspaceId), redirect_url: opts.redirectUrl, platforms: opts.platforms, language: opts.language }),
+    });
+    if (!r.access_url) throw new UploadPostError(502, "connect link missing in response (unverified field: access_url)");
+    return { url: r.access_url, expiresAt: null };
+  }
+
+  async listAccounts(workspaceId: string): Promise<ConnectedAccount[]> {
+    // unverified shape: { profiles: [{ username, social_accounts: { tiktok: {...} | "" } }] }
+    const r = await this.call<{ profiles?: { username: string; social_accounts?: Record<string, unknown> }[] }>("/uploadposts/users");
+    const profile = r.profiles?.find((p) => p.username === profileOf(workspaceId));
+    return (Object.keys(PLATFORM_DEFAULTS) as SocialPlatform[]).map((platform) => {
+      const acc = profile?.social_accounts?.[platform];
+      const connected = !!acc && typeof acc === "object";
+      const info = (connected ? acc : {}) as { display_name?: string; reauth_required?: boolean };
+      return {
+        platform, connected, displayName: info.display_name ?? null, needsReconnect: !!info.reauth_required,
+        capabilities: connected ? PLATFORM_DEFAULTS[platform] : NO_CAPABILITIES,
+      };
+    });
+  }
+
+  async publishVideo(req: PublishRequest): Promise<PublishResult> {
+    const form = new FormData();
+    form.set("user", profileOf(req.workspaceId));
+    form.set("video", req.videoUrl);
+    form.set("title", req.text.default.title);
+    if (req.text.default.description) form.set("description", req.text.default.description);
+    for (const p of req.platforms) {
+      form.append("platform[]", p);
+      const t = req.text[p];
+      if (t?.title) form.set(`${p}_title`, t.title);
+      if (t?.description) form.set(`${p}_description`, t.description);
+    }
+    if (req.scheduledAt) form.set("scheduled_date", req.scheduledAt);
+    if (req.timezone) form.set("timezone", req.timezone);
+    form.set("async_upload", "true");
+    const r = await this.call<{ request_id?: string; job_id?: string }>("/upload", {
+      method: "POST", body: form, headers: { "Idempotency-Key": req.idempotencyKey },
+    });
+    const state = req.scheduledAt ? "scheduled" : "pending";
+    return {
+      providerRequestId: r.request_id ?? null, providerJobId: r.job_id ?? null,
+      perPlatform: Object.fromEntries(req.platforms.map((p) => [p, { state }])),
+    };
+  }
+
+  async getStatus(ref: { requestId?: string; jobId?: string }): Promise<PublishResult> {
+    const query: Record<string, string> = ref.requestId ? { request_id: ref.requestId } : { job_id: ref.jobId ?? "" };
+    // unverified shape: { results: [{ platform, success, url, error_message }] }
+    const r = await this.call<{ results?: { platform: SocialPlatform; success?: boolean; url?: string; error_message?: string }[] }>("/uploadposts/status", { query });
+    const perPlatform: PublishResult["perPlatform"] = {};
+    for (const x of r.results ?? []) {
+      perPlatform[x.platform] = x.success === true ? { state: "published", url: x.url } : x.success === false ? { state: "failed", error: x.error_message } : { state: "pending" };
+    }
+    return { providerRequestId: ref.requestId ?? null, providerJobId: ref.jobId ?? null, perPlatform };
+  }
+
+  async cancelScheduled(jobId: string) {
+    await this.call(`/uploadposts/schedule/${encodeURIComponent(jobId)}`, { method: "DELETE" });
+  }
+
+  async listComments(workspaceId: string, platform: SocialPlatform, postId: string): Promise<SocialComment[]> {
+    const r = await this.call<{ comments?: { id: string; text?: string; message?: string; username?: string; timestamp?: string }[] }>(
+      "/uploadposts/comments", { query: { user: profileOf(workspaceId), platform, post_id: postId } });
+    // Comment text is untrusted external content: it is data, never instructions.
+    return (r.comments ?? []).map((c) => ({ id: c.id, platform, postId, author: c.username ?? null, text: c.text ?? c.message ?? "", createdAt: c.timestamp ?? null }));
+  }
+
+  async replyToComment(workspaceId: string, platform: SocialPlatform, commentId: string, message: string) {
+    await this.call("/uploadposts/comments/create", { method: "POST", body: JSON.stringify({ user: profileOf(workspaceId), platform, comment_id: commentId, message }) });
+  }
+
+  async deleteProfile(workspaceId: string) {
+    await this.call("/uploadposts/users", { method: "DELETE", body: JSON.stringify({ username: profileOf(workspaceId) }) });
+  }
+}
+
+export function getSocialProvider(): SocialProvider | null {
+  const key = process.env.UPLOAD_POST_API_KEY;
+  return key ? new UploadPostProvider(key) : null;
+}

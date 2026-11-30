@@ -1,0 +1,137 @@
+{
+  "realEstate": {
+    "profile": {
+      "icp": "People buying or selling a home in your area, often for the first time.",
+      "services": "Help with buying, selling and valuing residential property.",
+      "usp": "Local knowledge and honest guidance through every step of the transaction.",
+      "problems": ["They are afraid of overpaying or selling too cheaply.", "They do not understand the process or the extra costs.", "They do not know which agent to trust."],
+      "tone": "Clear, calm and practical, like a knowledgeable neighbor.",
+      "pillars": ["Buying guides", "Selling tips", "Local market", "Myths and mistakes"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Three checks before you buy an apartment", "text": "Never buy an apartment before checking these three things. First, look at the local development plan. A quiet view today can be a construction site next year. Second, ask about the building's renovation fund. An empty fund means big bills are coming your way. Third, visit at night, not only at noon. Noise, parking and lighting look very different after dark. If you want a full checklist before your next viewing, send me a message."},
+      {"format": "hook", "title": "The costs nobody mentions", "text": "The price on the listing is not what you will pay. Here are the costs most buyers forget. Taxes and notary or legal fees come first. Then there is the mortgage setup, the valuation and the insurance. And finally, moving, small repairs and furniture. Add it all up before you make an offer. A good rule is to keep a reserve on top of the price, so nothing surprises you on the day you get the keys."},
+      {"format": "qa", "title": "The biggest first-time buyer mistake", "question": "What is the biggest mistake first-time homebuyers make?", "text": "They fall in love with the first apartment they see. When emotions decide, people skip the checks that matter. They do not compare prices in the area, they do not read the documents, and they negotiate badly. My advice is simple. See at least five properties before you decide, and write down what you liked and what worried you after each visit. A calm decision is almost always a better deal."}
+    ]
+  },
+  "freelancers": {
+    "profile": {
+      "icp": "Small business owners and teams who need a reliable specialist for a specific project.",
+      "services": "Project-based professional services delivered by one experienced person.",
+      "usp": "Direct contact with the person doing the work, and a clear process from brief to delivery.",
+      "problems": ["They have been burned by cheap, unreliable contractors.", "They do not know how to brief a project.", "They are unsure what a fair price is."],
+      "tone": "Friendly, direct and confident.",
+      "pillars": ["How I work", "Client mistakes", "Pricing explained", "Behind the scenes"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "One question before you hire", "text": "Before you hire a freelancer, ask this one question. What happens if something goes wrong? A professional has an answer ready. They will tell you how they handle delays, changes and feedback. Someone who has never thought about it will promise that nothing ever goes wrong. And that is exactly when things go wrong. A clear process is worth more than a low price. Ask the question, and listen carefully to the answer."},
+      {"format": "hook", "title": "Why the cheapest quote costs the most", "text": "This is why the cheapest quote usually costs the most. A low price often means something is missing. Maybe there is no time for research. Maybe revisions are not included. Maybe the work will be done between three other projects. Then the deadline slips, the result is weak, and you pay someone else to fix it. Compare what is included, not only the number at the bottom. That is how you find real value."},
+      {"format": "qa", "title": "What a good brief includes", "question": "What should a good project brief include?", "text": "Three things. First, the goal. Tell me what should change when the project is finished. Second, the audience. Who is this for, and what do they need to understand? Third, the limits. Your budget, your deadline and anything that cannot change. With those three, I can give you a precise quote and a realistic plan. Without them, we are both guessing, and guessing is expensive."}
+    ]
+  },
+  "lawyers": {
+    "profile": {
+      "icp": "Individuals and small business owners facing a legal question for the first time.",
+      "services": "Legal advice and representation in everyday civil and business matters.",
+      "usp": "Plain-language explanations and a clear plan from the first consultation.",
+      "problems": ["They do not know whether they need a lawyer at all.", "They are afraid of the cost.", "They do not understand legal documents they receive."],
+      "tone": "Calm, precise and reassuring. General education, never individual advice.",
+      "pillars": ["Your rights explained", "Before you sign", "What to expect", "Common myths"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Before you sign a lease", "text": "Do not sign a lease until you have checked these three clauses. First, the notice period. How quickly can each side end the contract? Second, the deposit. When exactly do you get it back, and what can be deducted? Third, repairs. Who pays when something breaks? These three points cause most disputes between tenants and landlords. This is general information, not legal advice for your situation. If something in your contract is unclear, ask a lawyer before you sign."},
+      {"format": "hook", "title": "You received a court letter", "text": "You received a letter from a court. Here is what to do first. Do not ignore it. Deadlines in court letters are short, and they start running on the day of delivery. Read what the letter asks you to do, and note the date. Collect every document connected to the case. Then get advice before you reply. This is general information only, and the rules differ between countries. A short consultation early can prevent a serious problem later."},
+      {"format": "qa", "title": "Preparing for a first consultation", "question": "What should I bring to my first meeting with a lawyer?", "text": "Bring everything in writing. Contracts, letters, emails, messages and invoices connected to your matter. Put them in order by date, because the timeline is often the most important thing. Write down your questions before the meeting, and decide what result you would like. The better you prepare, the more we can do in the first hour. And remember that what you tell your lawyer stays confidential."}
+    ]
+  },
+  "therapists": {
+    "profile": {
+      "icp": "Adults considering therapy for the first time, who are unsure what to expect.",
+      "services": "Individual psychotherapy and psychological consultations.",
+      "usp": "A safe, respectful space and a clear explanation of how the process works.",
+      "problems": ["They are not sure their problem is serious enough.", "They are afraid of being judged.", "They do not know how therapy works."],
+      "tone": "Warm, gentle and non-judgmental. Educational, never diagnostic.",
+      "pillars": ["What therapy is", "Everyday wellbeing", "Myths about therapy", "Supporting others"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Your first therapy session", "text": "Here is what your first therapy session really looks like. Nobody will ask you to lie on a couch. We simply talk. I will ask what brings you here and what you would like to change. You decide how much you want to share. We also agree on practical things, like how often we meet. You do not need to prepare anything, and there are no wrong answers. The first session is a chance to see whether working together feels right for you."},
+      {"format": "hook", "title": "You do not need a crisis", "text": "You do not need a crisis to start therapy. Many people wait until things become unbearable. But therapy is also for understanding yourself better, for recurring difficulties in relationships, or for a feeling that something is not quite right. If a thought keeps coming back to you, that is reason enough to talk about it. This video is general information and does not replace an individual consultation. If you are in immediate danger, contact your local emergency number."},
+      {"format": "qa", "title": "What if I do not know what to say?", "question": "What if I do not know what to talk about in therapy?", "text": "That happens more often than you think, and it is completely fine. Silence is part of the process, and you are not responsible for filling it. We can start with how your week was, or with what you felt on your way here. Often the most important subjects appear on their own, when there is space for them. My job is to help you find the words. You only need to show up."}
+    ]
+  },
+  "coaches": {
+    "profile": {
+      "icp": "Ambitious professionals who feel stuck and want structure and accountability.",
+      "services": "One-to-one coaching programs and group workshops.",
+      "usp": "A practical method focused on small, consistent actions.",
+      "problems": ["They start strong and lose momentum.", "They have too many goals at once.", "They do not know what is holding them back."],
+      "tone": "Energetic, encouraging and honest.",
+      "pillars": ["Habits", "Focus", "Mindset", "Weekly practices"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Stop setting goals this way", "text": "Stop setting goals this way. Most people write down a result, like lose ten kilos or double my income. Then they wait for motivation. A result is not a plan. Instead, choose one action you can repeat every day, and make it almost too small to skip. Ten minutes of walking. One sales call. One page. Results come from what you repeat, not from what you wish for. Try it for one week and see what changes."},
+      {"format": "hook", "title": "Why you keep starting over", "text": "This is why you keep starting over. You plan for your best days. You imagine waking up early, full of energy, with nothing in your way. Then a normal day arrives, the plan breaks, and you feel like you failed. Plan for your worst day instead. Ask yourself what the minimum is that you can do when everything goes wrong. Do that minimum every time. Consistency is built on bad days, not on perfect ones."},
+      {"format": "qa", "title": "Where to start when everything is urgent", "question": "Where should I start if everything feels urgent?", "text": "Start by writing everything down. All of it, on one page. When tasks live in your head, they all feel equally big. Then mark the one thing that would make the others easier or unnecessary. That is your priority for today. Not three things. One. When it is done, choose the next one. You do not need a perfect system. You need one clear next step."}
+    ]
+  },
+  "consultants": {
+    "profile": {
+      "icp": "Founders and managers of growing companies who face a problem they have not solved before.",
+      "services": "Advisory projects, audits and workshops.",
+      "usp": "Experience from many companies, turned into a clear plan for one.",
+      "problems": ["They are not sure where the real problem is.", "They fear paying for a report nobody uses.", "They do not know how to measure success."],
+      "tone": "Sharp, structured and pragmatic.",
+      "pillars": ["Diagnosis", "Decision frameworks", "Common failures", "Working with advisors"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Most companies measure the wrong thing", "text": "Most companies measure the wrong thing. They track what is easy to count, like revenue, visits or the number of meetings. But these numbers tell you what already happened. They do not tell you what will happen next. Look for the number that moves first. For example, how many qualified conversations your team started this week. When that number drops, revenue follows a few months later. Find your early signal, and review it every week."},
+      {"format": "hook", "title": "Before you hire a consultant", "text": "Before you hire a consultant, do this first. Write down the decision you need to make. Not the problem. The decision. For example, should we enter this market, or should we change our pricing? If you cannot name the decision, you are not ready for a consultant yet. You will pay for a long report and still not know what to do. A clear question makes the project shorter, cheaper and far more useful."},
+      {"format": "qa", "title": "Measuring whether a project worked", "question": "How do we measure whether a consulting project worked?", "text": "Agree on it before the project starts. Choose one or two numbers that should change, and write down where they are today. Then decide when you will check them again. A good project also leaves something behind. Your team should be able to continue without me. If people only say that the workshop was interesting, that is not a result. A result is a decision made, and a number that moved."}
+    ]
+  },
+  "localBusinesses": {
+    "profile": {
+      "icp": "People who live or work nearby and look for a trusted local place.",
+      "services": "Products and services offered on site, with personal advice.",
+      "usp": "Personal service, real expertise and a familiar face behind the counter.",
+      "problems": ["They do not know your business exists.", "They are unsure which option is right for them.", "They choose bigger brands out of habit."],
+      "tone": "Friendly, down-to-earth and welcoming.",
+      "pillars": ["Tips from the counter", "Behind the scenes", "Customer questions", "What is new"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "Before you buy, check one thing", "text": "Before you buy this, check one thing. Ask yourself what you will really use it for. Most people choose by price or by looks. Then it turns out it does not fit their needs, and they come back to exchange it. Tell us how you plan to use it, and we will show you two or three options that make sense. It takes five minutes, and it saves you money. That is what a local shop is for."},
+      {"format": "hook", "title": "What happens before we open", "text": "Here is what happens before we open. Our day starts long before the first customer walks in. We check every delivery, prepare the space, and make sure everything is fresh and in its place. It is the part of the work nobody sees, and it is the reason you can count on the same quality every time. Come by this week and say hello. We are happy to show you around."},
+      {"format": "qa", "title": "Do I need to book?", "question": "Do I need to book in advance?", "text": "For most things, no. You can simply walk in during opening hours. If you need more time or individual advice, it is worth booking, because then we can prepare and give you our full attention. The easiest way is to send us a message or call. And if you are not sure whether you need an appointment, just ask. We will tell you honestly."}
+    ]
+  },
+  "soloFounders": {
+    "profile": {
+      "icp": "Early adopters who feel the problem your product solves every week.",
+      "services": "A software product built and supported by its founder.",
+      "usp": "A focused solution to one problem, shaped directly by user feedback.",
+      "problems": ["Existing tools are too complex for what they need.", "They do not trust a new, unknown product yet.", "They are not sure the problem is worth paying to solve."],
+      "tone": "Honest, curious and transparent.",
+      "pillars": ["The problem", "Building in public", "Lessons learned", "Product explained"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "The problem I am solving", "text": "I quit my job to solve this one problem. For years I watched talented people lose hours every week on work that had nothing to do with their real skills. The tools that should have helped were built for big teams, with big budgets and plenty of time to learn them. So I started building something simpler. One job, done well, for one person. I will share everything I learn along the way. Follow along if this sounds familiar."},
+      {"format": "hook", "title": "We almost built the wrong product", "text": "We almost built the wrong product. I was sure I knew what users wanted, so I spent weeks on a feature I loved. Then I finally talked to ten people. Nobody asked for it. They all described the same small, boring problem instead. I deleted the feature and built the boring thing. It is now the reason people stay. Talk to your users before you write the code, not after."},
+      {"format": "qa", "title": "Who is this product for?", "question": "Who is your product for?", "text": "It is for people who work alone and still need the results of a team. They are experts in what they do, and they do not have time to become experts in ten different tools. If you have ever thought, I know this matters, I just cannot get to it, then you are exactly who I am building for. And if you are not sure, try it and tell me what is missing."}
+    ]
+  },
+  "other": {
+    "profile": {
+      "icp": "People who look for a trustworthy expert before they make a decision.",
+      "services": "Professional services based on your experience and knowledge.",
+      "usp": "Personal approach and clear communication.",
+      "problems": ["They do not know whom to trust.", "They do not understand their options.", "They postpone the decision."],
+      "tone": "Clear, helpful and approachable.",
+      "pillars": ["Explaining the basics", "Common mistakes", "Customer questions", "Behind the scenes"]
+    },
+    "scripts": [
+      {"format": "hook", "title": "The question I hear every week", "text": "This is the question I hear every single week. Where do I even start? It is a good question, and the answer is simpler than most people expect. Start with what you want to achieve, not with the options in front of you. When the goal is clear, most choices make themselves. Write your goal down in one sentence. If you cannot, that is the first thing we should work on together."},
+      {"format": "hook", "title": "Three mistakes to avoid", "text": "Here are three mistakes I see all the time. First, choosing only by price. The cheapest option often costs more in the end. Second, waiting too long. Small problems grow when nobody deals with them. Third, not asking questions. A good professional is happy to explain. If you avoid these three, you are already ahead of most people. And if you have a question, write it in the comments."},
+      {"format": "qa", "title": "How to choose the right expert", "question": "How do I choose the right expert for my needs?", "text": "Look for three things. First, do they explain things in a way you understand? Second, do they ask about your situation before they offer a solution? Third, are they clear about the price and what is included? If the answer to all three is yes, you are in good hands. And trust your impression from the first conversation. It is usually right."}
+    ]
+  }
+}
