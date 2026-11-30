@@ -1,4 +1,4 @@
-import type { BrandKit, EditSettings, TakeMeta } from "@/lib/store/workspace";
+import type { BrandKit, EditSettings, TakeMeta, TextOverlay, ZoomClip } from "@/lib/store/workspace";
 
 /** Shared drawing code: the preview and the exported file use exactly the same frames. */
 export const OUT_W = 720;
@@ -66,18 +66,55 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
+/** Video scale at time t: eased between the two ends of the active zoom clip. */
+export function zoomAt(zooms: ZoomClip[] | undefined, t: number): number {
+  const z = zooms?.find((x) => t >= x.start && t < x.end);
+  if (!z) return 1;
+  const p = Math.min(1, Math.max(0, (t - z.start) / Math.max(0.01, z.end - z.start)));
+  return z.from + (z.to - z.from) * (p * p * (3 - 2 * p));
+}
+
+function drawText(ctx: CanvasRenderingContext2D, o: TextOverlay, t: number, brand: BrandKit, font: string) {
+  const size = { headline: 50, text: 44, label: 32, number: 104 }[o.kind];
+  const text = o.kind === "headline" || o.kind === "label" ? o.text.trim().toUpperCase() : o.text.trim();
+  ctx.save();
+  // Quick fade at both ends; never fully transparent, so a paused first frame still shows the text.
+  ctx.globalAlpha = Math.max(0.35, Math.min(1, (t - o.start) / 0.18, (o.end - t) / 0.18));
+  ctx.font = `${o.kind === "text" ? 600 : 800} ${size}px ${font}`;
+  const lines = wrap(ctx, text, OUT_W - 150);
+  const lh = size * 1.22, block = lines.length * lh, top = OUT_H * o.y - block / 2;
+  const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  if (o.kind === "headline" || o.kind === "label") {
+    const padX = o.kind === "headline" ? 34 : 20, padY = o.kind === "headline" ? 22 : 10;
+    ctx.fillStyle = o.kind === "headline" ? brand.primary : brand.accent;
+    roundRect(ctx, (OUT_W - widest) / 2 - padX, top - padY, widest + padX * 2, block + padY * 2, o.kind === "headline" ? 24 : 12); ctx.fill();
+    ctx.fillStyle = o.kind === "headline" ? "#fff" : "#111";
+    lines.forEach((l, i) => ctx.fillText(l, OUT_W / 2, top + lh / 2 + i * lh + 2));
+  } else {
+    ctx.lineJoin = "round";
+    ctx.lineWidth = o.kind === "number" ? 14 : 8;
+    ctx.strokeStyle = "rgba(0,0,0,0.85)";
+    ctx.fillStyle = o.kind === "number" ? brand.accent : "#fff";
+    lines.forEach((l, i) => { const y = top + lh / 2 + i * lh; ctx.strokeText(l, OUT_W / 2, y); ctx.fillText(l, OUT_W / 2, y); });
+  }
+  ctx.restore();
+}
+
 export function drawFrame(ctx: CanvasRenderingContext2D, video: HTMLVideoElement, t: number, edit: EditSettings, captions: Caption[], brand: BrandKit) {
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, OUT_W, OUT_H);
   const vw = video.videoWidth, vh = video.videoHeight;
   if (vw && vh) {
-    const scale = Math.max(OUT_W / vw, OUT_H / vh);
-    ctx.drawImage(video, (OUT_W - vw * scale) / 2, (OUT_H - vh * scale) / 2, vw * scale, vh * scale);
+    const scale = Math.max(OUT_W / vw, OUT_H / vh) * zoomAt(edit.zooms, t);
+    // Zooms push in towards the face area (slightly above the middle), not the geometric centre.
+    ctx.drawImage(video, (OUT_W - vw * scale) / 2, OUT_H * 0.42 - vh * scale * 0.42, vw * scale, vh * scale);
   }
   const font = FONTS[brand.font];
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  if (edit.hookOn && edit.hookText.trim() && t - edit.trimStart < HOOK_SECONDS) {
+  if (edit.texts) {
+    for (const o of edit.texts) if (o.text.trim() && t >= o.start && t < o.end) drawText(ctx, o, t, brand, font);
+  } else if (edit.hookOn && edit.hookText.trim() && t - edit.trimStart < HOOK_SECONDS) {
     ctx.font = `800 52px ${font}`;
     const lines = wrap(ctx, edit.hookText.trim(), OUT_W - 150);
     const lh = 64, h = lines.length * lh + 44, w = Math.min(OUT_W - 70, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 70), y = 150;

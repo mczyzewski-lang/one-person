@@ -26,3 +26,10 @@ describe("captions", () => {
     expect(captions[2].end).toBeLessThanOrEqual(captions[3].start);
   });
 });
+
+import { zoomAt } from "./render";
+describe("zoomAt", () => {
+  const zooms = [{ id: "z", start: 2, end: 4, from: 1, to: 1.2 }];
+  it("is 1 outside any zoom clip", () => { expect(zoomAt(zooms, 1)).toBe(1); expect(zoomAt(undefined, 3)).toBe(1); expect(zoomAt(zooms, 4)).toBe(1); });
+  it("eases from the start scale to the end scale", () => { expect(zoomAt(zooms, 2)).toBe(1); expect(zoomAt(zooms, 3)).toBeCloseTo(1.1); expect(zoomAt(zooms, 3.999)).toBeCloseTo(1.2, 2); });
+});

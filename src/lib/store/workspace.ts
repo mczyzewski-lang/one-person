@@ -50,7 +50,13 @@ export interface EditSettings {
   captionsOn: boolean;
   captionStyle: BrandKit["captionStyle"];
   captions: string[];
+  /** Text overlays on the timeline. When present, the legacy hook fields are not drawn. */
+  texts?: TextOverlay[];
+  zooms?: ZoomClip[];
 }
+export interface TextOverlay { id: string; kind: "headline" | "text" | "label" | "number"; text: string; start: number; end: number; /** Vertical centre, 0 (top) to 1 (bottom). */ y: number }
+/** A slow push-in or pull-out on the video between two scale factors. */
+export interface ZoomClip { id: string; start: number; end: number; from: number; to: number }
 
 export interface BusinessProfile {
   icp: string; services: string; usp: string; problems: string[]; tone: string; pillars: string[];
