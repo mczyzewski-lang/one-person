@@ -148,7 +148,7 @@
     "prompterPoint3": "Faites une pause quand vous voulez. Le texte attend.",
     "prompterPoint4": "Le script s’affiche près de la caméra : vous regardez votre spectateur.",
     "prompterPoint5": "Enregistrement et prompteur réunis au même endroit.",
-    "prompterDemoLabel": "Illustration du Studio d’enregistrement sur mobile",
+    "prompterDemoLabel": "Illustration. La personne dans ces clips est générée par IA.",
     "prompterDemoScript": "N’achetez jamais un appartement sans avoir vérifié ces trois points. Un : consultez le plan d’urbanisme local. Deux : renseignez-vous sur le fonds de travaux de l’immeuble. Trois : revenez le soir, pas seulement à midi.",
     "prompterListening": "À l’écoute",
     "whoH2": "Pour qui ?",
@@ -231,7 +231,9 @@
     ],
     "offerCredits": "{credits} de crédits IA pendant {days} jours",
     "offerRisk": "Sans carte. Sans prélèvement automatique. Si vous ne faites rien, il ne se passe rien.",
-    "midCta": "Créer mon équipe d’une seule personne"
+    "midCta": "Créer mon équipe d’une seule personne",
+    "prompterFrontCaption": "Ce que vous voyez sur votre téléphone",
+    "prompterSideCaption": "Vu de côté"
   },
   "faq": {
     "q1": "Faut-il savoir faire du montage vidéo ?",

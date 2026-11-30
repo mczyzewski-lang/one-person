@@ -148,7 +148,7 @@
     "prompterPoint3": "Zrób pauzę, kiedy chcesz. Tekst poczeka.",
     "prompterPoint4": "Scenariusz jest tuż przy kamerze, więc patrzysz na widza.",
     "prompterPoint5": "Nagrywanie i prompter w jednym miejscu.",
-    "prompterDemoLabel": "Ilustracja mobilnego Studia nagrań",
+    "prompterDemoLabel": "Ilustracja. Osoba na nagraniach została wygenerowana przez AI.",
     "prompterDemoScript": "Nie kupuj mieszkania, zanim nie sprawdzisz tych trzech rzeczy. Po pierwsze, zajrzyj do planu zagospodarowania okolicy. Po drugie, zapytaj o fundusz remontowy budynku. Po trzecie, przyjedź tam wieczorem, nie tylko w południe.",
     "prompterListening": "Słucham",
     "whoH2": "Dla kogo to jest?",
@@ -231,7 +231,9 @@
     ],
     "offerCredits": "{credits} w kredytach AI na {days} dni",
     "offerRisk": "Bez karty. Bez automatycznych opłat. Jeśli nic nie zrobisz, nic się nie stanie.",
-    "midCta": "Zbuduj mój jednoosobowy zespół"
+    "midCta": "Zbuduj mój jednoosobowy zespół",
+    "prompterFrontCaption": "To widzisz w telefonie",
+    "prompterSideCaption": "Tak to wygląda z boku"
   },
   "faq": {
     "q1": "Czy muszę umieć montować wideo?",

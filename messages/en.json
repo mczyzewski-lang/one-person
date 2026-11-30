@@ -148,7 +148,7 @@
     "prompterPoint3": "Pause whenever you need. The text waits.",
     "prompterPoint4": "The script sits next to the camera, so you look at your viewer.",
     "prompterPoint5": "Recording and prompting happen in one place.",
-    "prompterDemoLabel": "Illustration of the mobile Recording Studio",
+    "prompterDemoLabel": "Illustration. The person in these clips is AI-generated.",
     "prompterDemoScript": "Never buy an apartment before checking these three things. First, look at the local development plan. Second, ask about the building's renovation fund. Third, visit at night, not only at noon.",
     "prompterListening": "Listening",
     "whoH2": "Who is it for?",
@@ -231,7 +231,9 @@
     ],
     "offerCredits": "{credits} in AI credits for {days} days",
     "offerRisk": "No card. No automatic charges. If you do nothing, nothing happens.",
-    "midCta": "Build my one-person team"
+    "midCta": "Build my one-person team",
+    "prompterFrontCaption": "What you see on your phone",
+    "prompterSideCaption": "What it looks like from the side"
   },
   "faq": {
     "q1": "Do I need video editing experience?",

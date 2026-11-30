@@ -148,7 +148,7 @@
     "prompterPoint3": "Haz una pausa cuando quieras. El texto te espera.",
     "prompterPoint4": "El guion queda junto a la cámara, así que miras a quien te ve.",
     "prompterPoint5": "Grabas y lees el guion en un mismo lugar.",
-    "prompterDemoLabel": "Ilustración del Estudio de grabación en el teléfono",
+    "prompterDemoLabel": "Ilustración. La persona de estos clips está generada por IA.",
     "prompterDemoScript": "Nunca compres una vivienda sin revisar antes estas tres cosas. Primero, mira el plan urbanístico de la zona. Segundo, pregunta por el fondo de reserva del edificio. Tercero, visítala de noche, no solo al mediodía.",
     "prompterListening": "Escuchando",
     "whoH2": "¿Para quién es?",
@@ -231,7 +231,9 @@
     ],
     "offerCredits": "{credits} en créditos de IA durante {days} días",
     "offerRisk": "Sin tarjeta. Sin cobros automáticos. Si no haces nada, no pasa nada.",
-    "midCta": "Crear mi equipo de una sola persona"
+    "midCta": "Crear mi equipo de una sola persona",
+    "prompterFrontCaption": "Lo que ves en tu móvil",
+    "prompterSideCaption": "Así se ve desde fuera"
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",

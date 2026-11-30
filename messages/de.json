@@ -148,7 +148,7 @@
     "prompterPoint3": "Mach Pause, wann du willst. Der Text wartet.",
     "prompterPoint4": "Das Skript steht direkt neben der Kamera. So schaust du dein Publikum an.",
     "prompterPoint5": "Aufnahme und Teleprompter an einem Ort.",
-    "prompterDemoLabel": "Illustration des mobilen Aufnahmestudios",
+    "prompterDemoLabel": "Illustration. Die Person in diesen Clips ist KI-generiert.",
     "prompterDemoScript": "Kaufen Sie nie eine Wohnung, bevor Sie diese drei Dinge geprüft haben. Erstens: Schauen Sie in den Bebauungsplan. Zweitens: Fragen Sie nach der Instandhaltungsrücklage des Hauses. Drittens: Kommen Sie auch abends vorbei, nicht nur mittags.",
     "prompterListening": "Hört zu",
     "whoH2": "Für wen ist das?",
@@ -231,7 +231,9 @@
     ],
     "offerCredits": "{credits} an KI-Credits für {days} Tage",
     "offerRisk": "Keine Karte. Keine automatischen Abbuchungen. Wenn du nichts tust, passiert nichts.",
-    "midCta": "Mein Ein-Personen-Team aufbauen"
+    "midCta": "Mein Ein-Personen-Team aufbauen",
+    "prompterFrontCaption": "Das siehst du auf dem Handy",
+    "prompterSideCaption": "So sieht es von der Seite aus"
   },
   "faq": {
     "q1": "Brauche ich Erfahrung im Videoschnitt?",
