@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-1">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-subtle p-4 lg:flex">
-        <Link href="/app" className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold"><LogoMark size={28} />OnePerson <span className="text-muted">AI</span></Link>
+        <Link href="/app" className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold"><LogoMark size={28} />One-Person <span className="text-muted">AI</span></Link>
         <nav className="flex-1 space-y-1">
           {NAV.map(({ href, key, icon: Icon }) => (
             <Link key={key} href={href} aria-current={isActive(href) ? "page" : undefined}

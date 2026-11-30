@@ -42,7 +42,7 @@ export function Logo({ size = 28, className = "" }: { size?: number; className?:
     <span className={`inline-flex items-center gap-2 whitespace-nowrap font-bold tracking-tight text-ink ${className}`}>
       <LogoMark size={size} />
       <span style={{ fontSize: size * 0.68 }}>
-        OnePerson <span className="font-semibold text-muted">AI</span>
+        One-Person <span className="font-semibold text-muted">AI</span>
       </span>
     </span>
   );
