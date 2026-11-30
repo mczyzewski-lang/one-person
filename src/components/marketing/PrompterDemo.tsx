@@ -39,10 +39,7 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
         {/* What the user sees: the script sits right under the camera */}
         <div>
           <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2.2rem] border-[6px] border-[#1b1b2a] bg-[#0d0d16] shadow-card">
-            {/* FRONT_CLIP: replaced by the vertical front-camera clip once it is rendered */}
-            <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_30%,#3b2a7a_0%,#17142b_55%,#0d0d16_100%)]" />
-            <div className="absolute left-1/2 top-[38%] size-20 -translate-x-1/2 rounded-full bg-white/10" />
-            <div className="absolute left-1/2 top-[52%] h-44 w-40 -translate-x-1/2 rounded-t-[5rem] bg-white/10" />
+            <video className={video} src="/media/prompter-front.mp4" poster="/media/prompter-front.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
             <div className="absolute left-1/2 top-2.5 size-3 -translate-x-1/2 rounded-full bg-black ring-2 ring-white/10" />
             <div className="absolute inset-x-2.5 top-7 rounded-2xl bg-black/55 p-2.5 backdrop-blur-sm">
               <div ref={box} className="h-[84px] overflow-hidden text-[14px] font-semibold leading-[1.45] sm:h-[108px] sm:text-[17px]">
@@ -67,8 +64,7 @@ export function PrompterDemo({ script, label, listening, frontCaption, sideCapti
         {/* The same moment from the side: phone in hand, eyes at the lens */}
         <div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-line bg-subtle shadow-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={video} src="/media/prompter-side.jpg" alt="" />
+            <video className={video} src="/media/prompter-side.mp4" poster="/media/prompter-side.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
           </div>
           <p className="mt-2 text-center text-sm font-medium">{sideCaption}</p>
         </div>
