@@ -61,3 +61,38 @@ Powtarzające się ujęcia:
 - Brakuje nam: przyciemniania mapy poza aktywnym modułem z kartami UI nad nim, kart wjeżdżających w perspektywie, scen „czysty schemat na białym tle”, kursora oraz dłuższych postojów na module zamiast przeskoków po pojedynczych kafelkach.
 - Napisy u nas są wersalikami; we wzorcu są zwykłym zapisem z interpunkcją.
 - Wstawki we wzorcu są ciemne i „biurkowe”. Nowy zestaw przykładowych klipów (`public/media/shorts/desk-*.mp4`) idzie w tę stronę, z fioletowym światłem marki.
+
+## Skrypt wzorca („The One-Person Social Media Team”) — szkielet
+
+Odczytany z napisów wypalonych w obrazie. Zapisuję kolejność i funkcję zdań, nie pełny tekst.
+
+| # | Funkcja | Jak to brzmi we wzorcu |
+|---|---|---|
+| 1 | Hook | „I built an AI social media team for a one-person company with zero employees.” |
+| 2 | Obietnica | daje dokładny schemat za darmo, „Let me show you.” |
+| 3 | Zakres | „It handles everything: research, content, posting and reporting” |
+| 4 | Obiekcja | „but nothing goes public until you sign off on it.” |
+| 5 | Moduł 1: Research | trendy tygodnia, posty konkurencji, pytania z komentarzy, hooki topowych filmów |
+| 6 | Moduł 2: Content | tydzień treści „in your voice”, kolejka akceptacji |
+| 7 | Moduł 3: Posting and community | publikacja na każdej platformie, odpowiedzi, DM-y, oznaczanie leadów |
+| 8 | Mózg | „it tracks the money, not just the likes”, poranne podsumowanie na jedną stronę |
+| 9 | Zamknięcie | „One person, zero employees, a full social media team.” + komentarz ze słowem-kluczem |
+
+## Nasz skrypt (wersja demo, EN)
+
+Ten sam szkielet, własne zdania i tylko to, co produkt faktycznie robi. Nie obiecujemy odpowiadania na DM-y, śledzenia przychodu ani porannego briefu, bo tego nie ma.
+
+1. I built an AI social media team for a one-person business. With zero employees.
+2. And today I'm showing you the whole system. Let me show you.
+3. It handles everything: research, scripts, recording, editing and publishing.
+4. But nothing goes public until you approve it.
+5. Module one: Research. It starts with your website and your own voice notes. Then it finds what your audience keeps asking, and marks every finding as a fact with a source, or as a suggestion.
+6. No made-up numbers.
+7. Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Then you add captions, titles and zooms in the editor.
+8. Module three: Publishing and community. You pick the platforms and the time. Paste a comment, and it drafts your reply, and turns a good question into your next video.
+9. And running the whole thing?
+10. One brain. It remembers your business, your notes and your results, so every round starts smarter than the last.
+11. One person, zero employees,
+12. a full social media team. Comment TEAM and I'll send you the link.
+
+Czas każdego zdania pochodzi z długości nagrania lektora (`src/lib/shorts/film.json`); obraz jest do nich przypięty, nic nie jest ustawione ręcznie w sekundach.

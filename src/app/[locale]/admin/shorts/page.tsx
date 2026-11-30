@@ -32,7 +32,6 @@ export default async function ShortsStudioPage({ params }: PageProps<"/[locale]/
   const me = await getSessionUser().catch(() => null);
   if (!me || me.role !== "admin") redirect(`/${locale}/login`);
   const t = await getTranslations({ locale, namespace: "admin.shorts" });
-  const en = await getTranslations({ locale: "en", namespace: "smt" });
   const blueprint = await getResolvedBlueprint("en");
   const clips = CLIPS.map((c) => ({ ...c, src: `/media/shorts/${c.id}.mp4`, poster: `/media/shorts/${c.id}.jpg` }));
   return (
@@ -47,7 +46,7 @@ export default async function ShortsStudioPage({ params }: PageProps<"/[locale]/
           <h2 className="mb-3 text-xl font-semibold">{t("demoH")}</h2>
           <ShortsDemo
             nodes={blueprint.nodes.map((n) => ({ id: n.id, icon: n.icon, name: n.name, summary: n.summary, output: n.output }))}
-            roles={en.raw("roles") as string[]} clips={clips.slice(0, 3)} labels={{ play: t("play"), pause: t("pause"), output: blueprint.labels.output }}
+            clips={clips.slice(0, 5)} labels={{ play: t("play"), pause: t("pause") }}
           />
           <p className="mt-3 text-sm leading-relaxed text-muted">{t("demoNote")}</p>
         </section>
