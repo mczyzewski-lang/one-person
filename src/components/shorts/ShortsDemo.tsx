@@ -10,14 +10,14 @@ export interface DemoClip { id: string; src: string; poster: string }
 
 /** Design tokens of the film (ours, shared by every scene). */
 const C = { bg: "#ffffff", ink: "#12122b", muted: "#6b6b80", line: "#dcdcea", brand: "#5b2ee5", soft: "#efeafe", ok: "#1f9d55" };
-const W = 1080, H = 1920, NW = 206, NH = 112, GW = 465, GH = 300;
+const W = 1080, H = 1920, NW = 206, NH = 112, GW = 465, GH = 322;
 const BRAIN = { x: 540, y: 590 };
 /** Group panels of the map; each holds the real departments (by index in the blueprint order). */
 const GROUPS = [
   { id: "research", label: "Research", x: 60, y: 700, nodes: [0, 1] },
   { id: "content", label: "Content Studio", x: 555, y: 700, nodes: [2, 3, 4] },
-  { id: "publishing", label: "Publishing & Community", x: 60, y: 1030, nodes: [5, 6] },
-  { id: "growth", label: "Growth", x: 555, y: 1030, nodes: [7] },
+  { id: "publishing", label: "Publishing & Community", x: 60, y: 1046, nodes: [5, 6] },
+  { id: "growth", label: "Growth", x: 555, y: 1046, nodes: [7] },
 ];
 const INPUTS = ["Your website", "Your thoughts", "Your results"];
 const pos = (i: number) => {
@@ -118,11 +118,19 @@ function UiCard({ id, local }: { id: CardId; local: number }) {
   if (id === "prompter") {
     const words = "Don’t book anything before you check these three things. First, ask about".split(" "), on = Math.floor(local * 3.2);
     return (
-      <div className="w-[46%] rounded-[20px] border-[4px] border-[#1b1b2a] bg-[#0d0d16] p-2 shadow-[0_18px_40px_-12px_rgba(18,18,43,0.6)]">
-        <span className="mx-auto mb-1.5 block size-1.5 rounded-full bg-[#2b2b3d]" />
-        <p className="rounded-lg bg-black/60 p-1.5 text-[10.5px] font-semibold leading-[1.35] text-white">{words.map((w, i) => <span key={i} className={i < on ? "text-white/35" : i === on ? "underline decoration-[#a990ff] decoration-2 underline-offset-2" : ""}>{w} </span>)}</p>
-        <p className="mt-2 flex items-center justify-center gap-1 text-[9px] text-white/80"><Mic size={10} className="text-[#a990ff]" />Listening</p>
-        <span className="mx-auto mt-1.5 grid size-6 place-items-center rounded-full border-2 border-white"><span className="size-2.5 rounded-sm bg-[#e5484d]" /></span>
+      <div className="flex w-[84%] items-end justify-center gap-2">
+        {/* What you see: yourself behind the script, right under the lens */}
+        <div className="relative aspect-[9/17] w-[45%] overflow-hidden rounded-[20px] border-[4px] border-[#1b1b2a] bg-[#0d0d16] shadow-[0_18px_40px_-12px_rgba(18,18,43,0.6)]">
+          <video data-card-video src="/media/prompter-front.mp4" poster="/media/prompter-front.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
+          <span className="absolute left-1/2 top-1.5 size-1.5 -translate-x-1/2 rounded-full bg-black" />
+          <p className="absolute inset-x-1.5 top-4 rounded-lg bg-black/75 p-1.5 text-[9.5px] font-semibold leading-[1.35] text-white">{words.map((w, i) => <span key={i} className={i < on ? "text-white/40" : i === on ? "underline decoration-[#a990ff] decoration-2 underline-offset-2" : ""}>{w} </span>)}</p>
+          <p className="absolute inset-x-0 bottom-9 flex items-center justify-center gap-1 text-[8.5px] text-white"><span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5"><Mic size={9} className="text-[#a990ff]" />Listening</span></p>
+          <span className="absolute bottom-2 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full border-2 border-white"><span className="size-2.5 rounded-sm bg-[#e5484d]" /></span>
+        </div>
+        {/* The same moment from the side: phone in hand, eyes on the lens */}
+        <div className="relative mb-2 aspect-[4/3] w-[34%] overflow-hidden rounded-[10px] border-2 border-white bg-[#0d0d16] shadow-[0_12px_28px_-10px_rgba(18,18,43,0.55)]">
+          <video data-card-video src="/media/prompter-side.mp4" poster="/media/prompter-side.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
+        </div>
       </div>
     );
   }
@@ -184,6 +192,14 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-sync only when playback starts, stops or loops
   }, [playing, t < 0.05]);
 
+  // Clips inside product cards follow the same clock: they play with the film and stand still when it is paused.
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    stage.current?.querySelectorAll<HTMLVideoElement>("video[data-card-video]").forEach((v) => {
+      if (playing) { if (v.paused) void v.play().catch(() => {}); } else { v.pause(); const at = t % 5; if (Math.abs(v.currentTime - at) > 0.04) v.currentTime = at; }
+    });
+  });
+
   const slot = SLOTS.findIndex((s) => t >= s.from && t < s.to);
   useEffect(() => {
     videos.current.forEach((v, i) => {
@@ -212,15 +228,15 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
 
   return (
     <div data-shorts-end={END} data-shorts-slots={JSON.stringify(SLOTS)}>
-      <div className="relative mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-[1.6rem] border border-line-strong bg-white shadow-card" style={{ perspective: 900 }}>
+      <div ref={stage} className="relative mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-[1.6rem] border border-line-strong bg-white shadow-card" style={{ perspective: 900 }}>
         <div className="absolute inset-0" style={{ background: "radial-gradient(120% 60% at 80% 0%, #efeafe 0%, #ffffff 55%), #fff" }} />
-        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full" style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif", transform: `rotateX(${cam.rx}deg)`, transformOrigin: "50% 60%" }} aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full" style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif", transform: `rotateX(${cam.rx}deg)`, transformOrigin: "50% 60%", overflow: "visible" }} aria-hidden="true">
           <defs>
             <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
             <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#e4e4ee" /></pattern>
           </defs>
           <g transform={`translate(${W / 2} ${H / 2}) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`}>
-            <rect x={-600} y={-400} width={W + 1200} height={H + 800} fill="url(#dots)" />
+            <rect x={-1400} y={-1400} width={W + 2800} height={H + 2800} fill="url(#dots)" />
             <g opacity={restOpacity}>
               <text x={W / 2} y={170} textAnchor="middle" fontSize={112} fontWeight={800} fill={C.ink} letterSpacing={-3}>ONE-PERSON</text>
               <text x={W / 2} y={278} textAnchor="middle" fontSize={88} fontWeight={800} fill={C.brand} letterSpacing={-2}>SOCIAL MEDIA TEAM</text>
@@ -237,7 +253,7 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
               })}
               {GROUPS.map((g) => <path key={g.id} d={`M${BRAIN.x} ${BRAIN.y + 55} V670 H${g.x + GW / 2} V${g.y}`} {...dash} />)}
               {GROUPS.slice(0, 2).map((g, k) => <path key={g.id} d={`M${g.x + GW / 2} ${g.y + GH} V${GROUPS[k + 2].y}`} {...dash} />)}
-              {GROUPS.slice(2).map((g) => <path key={g.id} d={`M${g.x + GW / 2} ${g.y + GH} V1362 H300 V1390`} {...dash} />)}
+              {GROUPS.slice(2).map((g) => <path key={g.id} d={`M${g.x + GW / 2} ${g.y + GH} V1379 H300 V1390`} {...dash} />)}
               <path d={`M1020 ${GROUPS[3].y + 150} H1050 V310 H30 V${GROUPS[0].y + 150} H60`} stroke={C.brand} strokeOpacity={0.55} strokeWidth={3} strokeDasharray="12 10" strokeDashoffset={-t * 40} fill="none" />
             </g>
             {/* brain */}
@@ -299,7 +315,7 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
           <p className="absolute inset-x-0 top-[84%] flex justify-center" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">Comment “TEAM”</span></p>
         )}
         {clips.map((c, k) => (
-          <video key={c.id} ref={(el) => { videos.current[k] = el; }} src={c.src} poster={c.poster} muted playsInline preload="auto" className={`absolute inset-0 size-full object-cover ${SLOTS[slot]?.clip === k ? "opacity-100" : "pointer-events-none opacity-0"}`} />
+          <video key={c.id} data-clip={k} ref={(el) => { videos.current[k] = el; }} src={c.src} poster={c.poster} muted playsInline preload="auto" className={`absolute inset-0 size-full object-cover ${SLOTS[slot]?.clip === k ? "opacity-100" : "pointer-events-none opacity-0"}`} />
         ))}
         {/* burned-in caption, in the safe zone above the platform UI */}
         <p className="pointer-events-none absolute inset-x-3 top-[71%] text-center text-[24px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "5px #000", paintOrder: "stroke fill" }}>{caption}</p>
