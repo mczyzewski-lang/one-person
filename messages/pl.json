@@ -825,8 +825,8 @@
     "descriptionHint": "Wystarczą dwa lub trzy zdania.",
     "errBusinessName": "Podaj nazwę firmy.",
     "errMarket": "Wybierz rynek docelowy.",
-    "s2Title": "Tak rozumiemy twoją firmę",
-    "s2Sub": "Popraw wszystko, co się nie zgadza. Twój zespół AI korzysta z tego profilu przy wszystkim, co tworzy.",
+    "s2Title": "Czy dobrze rozumiemy twoją firmę?",
+    "s2Sub": "Na tym profilu twój zespół AI oprze każdy scenariusz. Popraw to, co się nie zgadza, i potwierdź.",
     "s2DemoNote": "Przykładowy profil. W trybie demo profil powstaje z szablonu dla twojej branży, a nie z analizy twojej strony przez AI.",
     "icp": "Idealny klient",
     "services": "Produkty i usługi",
@@ -856,7 +856,20 @@
     "s5Sub": "Wybierz jeden i nagraj swój pierwszy film. Zajmie to około minuty.",
     "s5DemoNote": "Przykładowe scenariusze dla twojej branży, w twoim języku treści. Scenariusze generowane przez AI na podstawie twojego własnego researchu zostaną włączone po skonfigurowaniu dostawcy AI.",
     "recordThis": "Nagraj ten scenariusz",
-    "goToApp": "Przejdź do przestrzeni roboczej"
+    "goToApp": "Przejdź do przestrzeni roboczej",
+    "analyzing": "Poznajemy twoją firmę",
+    "stageFetch": "Pobieram dane ze strony",
+    "stageFetchDone": "Strona pobrana: {title}",
+    "stageFetchFail": "Nie udało się otworzyć tej strony, więc pracujemy na podstawie twojego opisu.",
+    "stageOrganize": "Porządkuję informacje i piszę pierwsze scenariusze",
+    "stageNoSite": "Nie podano strony. Pracujemy na podstawie twojego opisu.",
+    "previewAlt": "Podgląd strony {host}",
+    "analyzingWait": "Zwykle trwa to mniej niż minutę.",
+    "basedOnWebsite": "Na podstawie twojej strony",
+    "basedOnDescription": "Na podstawie twojego opisu",
+    "basedOnTemplate": "Szablon startowy dla twojej branży. Dopasuj go do swojej firmy.",
+    "summary": "W skrócie",
+    "confirmProfile": "Potwierdzam profil"
   },
   "markets": {
     "US": "Stany Zjednoczone",
@@ -1079,7 +1092,8 @@
       "script_generation": "Generowanie scenariusza",
       "research": "Research",
       "refund": "Zwrot",
-      "thoughts": "Zrzut myśli"
+      "thoughts": "Zrzut myśli",
+      "business_profile": "Profil firmy"
     },
     "thoughts": {
       "navLabel": "Zrzut myśli",

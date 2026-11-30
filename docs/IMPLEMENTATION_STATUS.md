@@ -66,9 +66,19 @@ remove provider-side data; rate limits are per server instance; the richer `supa
 (normalized tables + RLS) is the target once the app outgrows the JSON document.
 **Not tested:** the `pg` driver path against a real hosted PostgreSQL.
 
-## Sample content
-- Business Profile and first scripts in onboarding are templates per industry and content language
-  (marked "Sample"), not AI analysis of the user's website.
+## Website analysis in onboarding (iteration 1d)
+- Step 2 now runs two real requests and shows their progress: `POST /api/site/preview` fetches the user's
+  website (title, description, share image, theme color, text) and `POST /api/ai/business-profile` asks
+  OpenAI for the Business Profile, a short summary and three first scripts in the content language
+  (2 credits). The user sees a preview card of the site, then a confirmation screen with the source badge.
+- The website fetch is SSRF-guarded (http/https only, public addresses only, re-checked on each redirect,
+  1.5 MB / 10 s limits) and unit-tested. Page text is passed to the model as untrusted data.
+- The preview shows the site's own share image (`og:image`) in a browser frame, not a rendered screenshot;
+  a real screenshot needs a headless browser or a screenshot service.
+- Fallbacks: site unreachable → profile from the user's description; OpenAI not configured or failing →
+  industry template (labelled as a starter template), credits released.
+- **Verified** with mocked API responses in the browser and unit tests. **Not yet run** against live
+  OpenAI or a real website from the build environment.
 
 ## Implemented but not verified against the live service
 - **ElevenLabs Scribe v2 Realtime** (token route, WebSocket session, audio pipeline, reconnects). Built

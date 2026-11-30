@@ -825,8 +825,8 @@
     "descriptionHint": "Zwei, drei Sätze reichen.",
     "errBusinessName": "Gib den Namen deines Unternehmens ein.",
     "errMarket": "Wähle deinen Zielmarkt.",
-    "s2Title": "So verstehen wir dein Business",
-    "s2Sub": "Korrigiere alles, was nicht passt. Dein KI-Team nutzt dieses Profil für alles, was es erstellt.",
+    "s2Title": "Haben wir dein Unternehmen richtig verstanden?",
+    "s2Sub": "Darauf baut dein KI-Team bei jedem Skript auf. Korrigiere, was nicht passt, und bestätige dann.",
     "s2DemoNote": "Beispielprofil. Im Demo-Modus entsteht das Profil aus einer Vorlage für deine Branche, nicht aus einer KI-Analyse deiner Website.",
     "icp": "Wunschkunde",
     "services": "Produkte und Leistungen",
@@ -856,7 +856,20 @@
     "s5Sub": "Such dir eins aus und nimm dein erstes Video auf. Das dauert etwa eine Minute.",
     "s5DemoNote": "Beispielskripte für deine Branche, in deiner Content-Sprache. KI-generierte Skripte auf Basis deiner eigenen Recherche werden aktiviert, sobald der KI-Anbieter eingerichtet ist.",
     "recordThis": "Dieses Skript aufnehmen",
-    "goToApp": "Zu meinem Workspace"
+    "goToApp": "Zu meinem Workspace",
+    "analyzing": "Wir lernen dein Unternehmen kennen",
+    "stageFetch": "Deine Website wird gelesen",
+    "stageFetchDone": "Website gelesen: {title}",
+    "stageFetchFail": "Diese Website ließ sich nicht öffnen. Wir arbeiten mit deiner Beschreibung.",
+    "stageOrganize": "Informationen werden sortiert und deine ersten Skripte geschrieben",
+    "stageNoSite": "Keine Website angegeben. Wir arbeiten mit deiner Beschreibung.",
+    "previewAlt": "Vorschau von {host}",
+    "analyzingWait": "Das dauert meist weniger als eine Minute.",
+    "basedOnWebsite": "Auf Basis deiner Website",
+    "basedOnDescription": "Auf Basis deiner Beschreibung",
+    "basedOnTemplate": "Startvorlage für deine Branche. Passe sie an dein Unternehmen an.",
+    "summary": "Kurz gesagt",
+    "confirmProfile": "Profil bestätigen"
   },
   "markets": {
     "US": "USA",
@@ -1079,7 +1092,8 @@
       "script_generation": "Skripterstellung",
       "research": "Recherche",
       "refund": "Erstattung",
-      "thoughts": "Gedanken-Dump"
+      "thoughts": "Gedanken-Dump",
+      "business_profile": "Unternehmensprofil"
     },
     "thoughts": {
       "navLabel": "Gedanken-Dump",

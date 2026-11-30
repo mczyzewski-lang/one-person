@@ -825,8 +825,8 @@
     "descriptionHint": "Con dos o tres frases es suficiente.",
     "errBusinessName": "Introduce el nombre de tu negocio.",
     "errMarket": "Elige tu mercado objetivo.",
-    "s2Title": "Así entendemos tu negocio",
-    "s2Sub": "Corrige lo que no encaje. Tu equipo de IA usa este perfil para todo lo que crea.",
+    "s2Title": "¿Hemos entendido bien tu negocio?",
+    "s2Sub": "Esto es lo que tu equipo de IA usará en cada guion. Corrige lo que no encaje y confirma.",
     "s2DemoNote": "Perfil de ejemplo. En modo demo, el perfil se arma a partir de una plantilla para tu sector, no de un análisis de tu sitio web hecho con IA.",
     "icp": "Cliente ideal",
     "services": "Productos y servicios",
@@ -856,7 +856,20 @@
     "s5Sub": "Elige uno y graba tu primer video. Te llevará más o menos un minuto.",
     "s5DemoNote": "Guiones de ejemplo para tu sector, en el idioma de tu contenido. Los guiones generados con IA a partir de tu propia investigación se activan cuando el proveedor de IA está configurado.",
     "recordThis": "Grabar este guion",
-    "goToApp": "Ir a mi espacio de trabajo"
+    "goToApp": "Ir a mi espacio de trabajo",
+    "analyzing": "Estamos conociendo tu negocio",
+    "stageFetch": "Leyendo tu sitio web",
+    "stageFetchDone": "Sitio web leído: {title}",
+    "stageFetchFail": "No pudimos abrir este sitio web, así que trabajaremos con tu descripción.",
+    "stageOrganize": "Ordenando la información y escribiendo tus primeros guiones",
+    "stageNoSite": "No indicaste sitio web. Trabajamos con tu descripción.",
+    "previewAlt": "Vista previa de {host}",
+    "analyzingWait": "Suele tardar menos de un minuto.",
+    "basedOnWebsite": "Basado en tu sitio web",
+    "basedOnDescription": "Basado en tu descripción",
+    "basedOnTemplate": "Plantilla inicial para tu sector. Edítala para que encaje con tu negocio.",
+    "summary": "En resumen",
+    "confirmProfile": "Confirmar perfil"
   },
   "markets": {
     "US": "Estados Unidos",
@@ -1079,7 +1092,8 @@
       "script_generation": "Generación de guiones",
       "research": "Investigación",
       "refund": "Reembolso",
-      "thoughts": "Volcado de ideas"
+      "thoughts": "Volcado de ideas",
+      "business_profile": "Perfil del negocio"
     },
     "thoughts": {
       "navLabel": "Volcado de ideas",

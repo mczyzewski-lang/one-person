@@ -825,8 +825,8 @@
     "descriptionHint": "Two or three sentences are enough.",
     "errBusinessName": "Enter your business name.",
     "errMarket": "Choose your target market.",
-    "s2Title": "Here is how we understand your business",
-    "s2Sub": "Correct anything that is off. Your AI team uses this profile for everything it creates.",
+    "s2Title": "Did we understand your business?",
+    "s2Sub": "This is what your AI team will use for every script. Correct anything that is off, then confirm.",
     "s2DemoNote": "Sample profile. In demo mode the profile is assembled from a template for your industry, not from AI analysis of your website.",
     "icp": "Ideal customer",
     "services": "Products and services",
@@ -856,7 +856,20 @@
     "s5Sub": "Pick one and record your first video. It takes about a minute.",
     "s5DemoNote": "Sample scripts for your industry, in your content language. AI-generated scripts based on your own research are switched on when the AI provider is configured.",
     "recordThis": "Record this script",
-    "goToApp": "Go to my workspace"
+    "goToApp": "Go to my workspace",
+    "analyzing": "Getting to know your business",
+    "stageFetch": "Reading your website",
+    "stageFetchDone": "Website read: {title}",
+    "stageFetchFail": "We could not open this website, so we will work from your description.",
+    "stageOrganize": "Organizing the information and writing your first scripts",
+    "stageNoSite": "No website given. Working from your description.",
+    "previewAlt": "Preview of {host}",
+    "analyzingWait": "This usually takes less than a minute.",
+    "basedOnWebsite": "Based on your website",
+    "basedOnDescription": "Based on your description",
+    "basedOnTemplate": "Starter template for your industry. Edit it to match your business.",
+    "summary": "In short",
+    "confirmProfile": "Confirm profile"
   },
   "markets": {
     "US": "United States",
@@ -1079,7 +1092,8 @@
       "script_generation": "Script generation",
       "research": "Research",
       "refund": "Refund",
-      "thoughts": "Thoughts dump"
+      "thoughts": "Thoughts dump",
+      "business_profile": "Business profile"
     },
     "thoughts": {
       "navLabel": "Thoughts dump",

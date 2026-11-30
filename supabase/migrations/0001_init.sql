@@ -434,4 +434,5 @@ insert into operation_prices values
   ('tts_question','elevenlabs','tts','request',0.2,0.01),
   ('script_generation','anthropic','configurable','script',0.5,0.02),
   ('thoughts','openai','configurable','request',1,0.03),
+  ('business_profile','openai','configurable','request',2,0.05),
   ('research','mixed','configurable','request',3,0.12);

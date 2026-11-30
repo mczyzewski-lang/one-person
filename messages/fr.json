@@ -825,8 +825,8 @@
     "descriptionHint": "Deux ou trois phrases suffisent.",
     "errBusinessName": "Saisissez le nom de votre entreprise.",
     "errMarket": "Choisissez votre marché cible.",
-    "s2Title": "Voici comment nous comprenons votre activité",
-    "s2Sub": "Corrigez tout ce qui ne colle pas. Votre équipe IA s’appuie sur ce profil pour tout ce qu’elle crée.",
+    "s2Title": "Avons-nous bien compris votre activité ?",
+    "s2Sub": "C’est la base de chaque script de votre équipe IA. Corrigez ce qui ne convient pas, puis confirmez.",
     "s2DemoNote": "Profil d’exemple. En mode démo, le profil est assemblé à partir d’un modèle pour votre secteur, et non d’une analyse IA de votre site web.",
     "icp": "Client idéal",
     "services": "Produits et services",
@@ -856,7 +856,20 @@
     "s5Sub": "Choisissez-en un et enregistrez votre première vidéo. Comptez environ une minute.",
     "s5DemoNote": "Scripts d’exemple pour votre secteur, dans la langue de votre contenu. Les scripts générés par l’IA à partir de votre propre recherche seront activés une fois le fournisseur d’IA configuré.",
     "recordThis": "Enregistrer ce script",
-    "goToApp": "Accéder à mon espace de travail"
+    "goToApp": "Accéder à mon espace de travail",
+    "analyzing": "Nous découvrons votre activité",
+    "stageFetch": "Lecture de votre site web",
+    "stageFetchDone": "Site web lu : {title}",
+    "stageFetchFail": "Impossible d’ouvrir ce site web : nous travaillons à partir de votre description.",
+    "stageOrganize": "Mise en ordre des informations et rédaction de vos premiers scripts",
+    "stageNoSite": "Aucun site web indiqué. Nous travaillons à partir de votre description.",
+    "previewAlt": "Aperçu de {host}",
+    "analyzingWait": "Cela prend généralement moins d’une minute.",
+    "basedOnWebsite": "D’après votre site web",
+    "basedOnDescription": "D’après votre description",
+    "basedOnTemplate": "Modèle de départ pour votre secteur. Adaptez-le à votre activité.",
+    "summary": "En bref",
+    "confirmProfile": "Confirmer le profil"
   },
   "markets": {
     "US": "États-Unis",
@@ -1079,7 +1092,8 @@
       "script_generation": "Génération de scripts",
       "research": "Recherche",
       "refund": "Remboursement",
-      "thoughts": "Vide-idées"
+      "thoughts": "Vide-idées",
+      "business_profile": "Profil de l’entreprise"
     },
     "thoughts": {
       "navLabel": "Vide-idées",

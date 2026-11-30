@@ -32,7 +32,7 @@ export interface ContentItem {
   script: string;
   language: Locale;
   status: ContentStatus;
-  source: "sample" | "own" | "comment" | "thoughts";
+  source: "sample" | "own" | "comment" | "thoughts" | "ai";
   createdAt: string;
   takes: TakeMeta[];
 }

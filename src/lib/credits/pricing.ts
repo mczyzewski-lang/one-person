@@ -10,6 +10,7 @@ export type OperationType =
   | "script_generation"
   | "research"
   | "thoughts"
+  | "business_profile"
   | "refund";
 
 export interface OperationPrice {
@@ -25,6 +26,7 @@ export const operationPricing: Record<Exclude<OperationType, "trial_grant" | "re
   realtime_stt: { operation: "realtime_stt", provider: "elevenlabs", model: "scribe_v2_realtime", unit: "minute", creditsPerUnit: 0.15, estProviderCostUsdPerUnit: 0.007 },
   tts_question: { operation: "tts_question", provider: "elevenlabs", model: "tts", unit: "request", creditsPerUnit: 0.2, estProviderCostUsdPerUnit: 0.01 },
   script_generation: { operation: "script_generation", provider: "anthropic", model: "configurable", unit: "script", creditsPerUnit: 0.5, estProviderCostUsdPerUnit: 0.02 },
+  business_profile: { operation: "business_profile", provider: "openai", model: "configurable", unit: "request", creditsPerUnit: 2, estProviderCostUsdPerUnit: 0.05 },
   thoughts: { operation: "thoughts", provider: "openai", model: "configurable", unit: "request", creditsPerUnit: 1, estProviderCostUsdPerUnit: 0.03 },
   research: { operation: "research", provider: "mixed", model: "configurable", unit: "request", creditsPerUnit: 3, estProviderCostUsdPerUnit: 0.12 },
 };
