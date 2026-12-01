@@ -109,6 +109,7 @@
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-flow: flow 1.2s linear infinite;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-note-in: note-in 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-halo: halo 2.6s ease-out infinite;
   --animate-loop-step: loop-step 4.4s linear infinite;
 
@@ -118,6 +119,13 @@
   }
   @keyframes flow {
     to { stroke-dashoffset: -24; }
+  }
+  @keyframes note-in {
+    0% { opacity: 0; transform: translateY(-46px) scale(0.94); box-shadow: 0 0 0 0 rgb(124 92 255 / 0.55); }
+    22% { opacity: 1; transform: translateY(4px) scale(1.01); }
+    34% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 rgb(124 92 255 / 0.55); }
+    70% { box-shadow: 0 0 0 12px rgb(124 92 255 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(124 92 255 / 0); }
   }
   @keyframes halo {
     0% { box-shadow: 0 0 0 0 rgb(124 92 255 / 0.6), 0 10px 34px rgb(101 64 238 / 0.28); }

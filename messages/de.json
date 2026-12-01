@@ -1239,7 +1239,8 @@
       "deleteNote": "Gedanken löschen",
       "recTitle": "Ich nehme deine Gedanken auf",
       "recEmpty": "Leg los. Dein Text erscheint hier.",
-      "recHint": "Loslassen oder tippen zum Speichern"
+      "recHint": "Loslassen oder tippen zum Speichern",
+      "typeLabel": "Oder tippe einen Gedanken"
     },
     "teams": {
       "label": "Dein Team",

@@ -1239,7 +1239,8 @@
       "deleteNote": "Borrar idea",
       "recTitle": "Grabando tus ideas",
       "recEmpty": "Adelante. Tus palabras aparecerán aquí.",
-      "recHint": "Suelta o toca para guardar"
+      "recHint": "Suelta o toca para guardar",
+      "typeLabel": "O escribe una idea"
     },
     "teams": {
       "label": "Tu equipo",

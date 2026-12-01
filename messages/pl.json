@@ -1239,7 +1239,8 @@
       "deleteNote": "Usuń myśl",
       "recTitle": "Nagrywam twoje myśli",
       "recEmpty": "Mów śmiało. Tekst pojawi się tutaj.",
-      "recHint": "Puść albo dotknij, żeby zapisać"
+      "recHint": "Puść albo dotknij, żeby zapisać",
+      "typeLabel": "Albo napisz myśl"
     },
     "teams": {
       "label": "Twój zespół",

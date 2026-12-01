@@ -1239,7 +1239,8 @@
       "deleteNote": "Delete thought",
       "recTitle": "Recording your thoughts",
       "recEmpty": "Go ahead. Your words will appear here.",
-      "recHint": "Let go or tap to save"
+      "recHint": "Let go or tap to save",
+      "typeLabel": "Or type a thought"
     },
     "teams": {
       "label": "Your team",

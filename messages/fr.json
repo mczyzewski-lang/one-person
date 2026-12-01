@@ -1239,7 +1239,8 @@
       "deleteNote": "Supprimer l’idée",
       "recTitle": "J’enregistre vos idées",
       "recEmpty": "Allez-y. Vos mots apparaîtront ici.",
-      "recHint": "Relâchez ou touchez pour enregistrer"
+      "recHint": "Relâchez ou touchez pour enregistrer",
+      "typeLabel": "Ou écrivez une idée"
     },
     "teams": {
       "label": "Votre équipe",

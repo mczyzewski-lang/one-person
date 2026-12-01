@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check, Mic, Plus, Sparkles, Square, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button, buttonClass } from "@/components/ui/Button";
-import { Badge, Card, Notice, inputClass } from "@/components/ui/primitives";
+import { Badge, Card, Notice } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
 import { useWorkspace, getWorkspace, updateWorkspace, applyServerLedger, uid, estSeconds, type ContentItem, type ThoughtNote } from "@/lib/store/workspace";
 import { settleStt } from "@/lib/stt/billing";
@@ -47,10 +47,21 @@ export function ThoughtsDump() {
     const timer = setInterval(() => setSeconds((n) => n + 1), 1000);
     return () => clearInterval(timer);
   }, [dictating]);
+  // The note that was just saved: the list scrolls to it and it drops in, so it is obvious where it went.
+  const [landed, setLanded] = useState<string | null>(null);
+  useEffect(() => {
+    if (!landed) return;
+    const el = document.getElementById(`note-${landed}`);
+    el?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const timer = setTimeout(() => setLanded(null), 2600);
+    return () => clearTimeout(timer);
+  }, [landed]);
   const addNote = (raw: string) => {
     const note = raw.replace(/\s+/g, " ").trim().slice(0, 8000);
     if (!note) return;
-    updateWorkspace((w) => ({ ...w, thoughts: [...(w.thoughts ?? []), { id: uid(), text: note, createdAt: new Date().toISOString() }].slice(-300) }));
+    const id = uid();
+    updateWorkspace((w) => ({ ...w, thoughts: [...(w.thoughts ?? []), { id, text: note, createdAt: new Date().toISOString() }].slice(-300) }));
+    setLanded(id);
   };
 
   const stopDictation = () => {
@@ -220,10 +231,14 @@ export function ThoughtsDump() {
       </div>
       {error && <div className="mt-2"><Notice tone="danger">{t(error)}</Notice></div>}
 
-      <form className="mt-4 flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); addNote(text); setText(""); }}>
-        <label htmlFor="thoughts" className="sr-only">{t("addNote")}</label>
-        <textarea id="thoughts" rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("placeholder")} className={`${inputClass} min-w-0 flex-1 py-2.5 text-[16px] leading-relaxed`} />
-        <Button type="submit" variant="secondary" disabled={!text.trim()} aria-label={t("addNote")} className="!min-h-12 shrink-0"><Plus size={20} aria-hidden="true" /><span className="hidden sm:inline">{t("addNote")}</span></Button>
+      <form className="mt-4 rounded-card border border-line-strong bg-surface p-2 shadow-sm transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15" onSubmit={(e) => { e.preventDefault(); addNote(text); setText(""); }}>
+        <label htmlFor="thoughts" className="block px-2 pt-1 text-[13px] font-semibold text-muted">{t("typeLabel")}</label>
+        <textarea id="thoughts" rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("placeholder")}
+          onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && text.trim()) { e.preventDefault(); addNote(text); setText(""); } }}
+          className="block w-full resize-none bg-transparent px-2 py-1.5 text-[16px] leading-relaxed text-ink placeholder:text-muted focus:outline-none" />
+        <div className="flex items-center justify-end">
+          <Button type="submit" disabled={!text.trim()} className="!min-h-10 !px-4"><Plus size={18} aria-hidden="true" />{t("addNote")}</Button>
+        </div>
       </form>
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
@@ -234,7 +249,7 @@ export function ThoughtsDump() {
       {notes.length === 0 ? <p className="mt-4 rounded-card border border-dashed border-line-strong p-6 text-center text-muted">{t("logEmpty")}</p> : (
         <ul className="mt-4 space-y-2">
           {notes.map((n) => (
-            <li key={n.id} className="flex items-start gap-3 rounded-card border border-line bg-surface p-4">
+            <li key={n.id} id={`note-${n.id}`} className={`flex items-start gap-3 rounded-card border bg-surface p-4 ${landed === n.id ? "animate-note-in border-brand" : "border-line"}`}>
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 text-sm text-muted">{when(n.createdAt)}{n.usedAt ? <Badge>{t("usedBadge")}</Badge> : <Badge tone="brand">{t("newBadge")}</Badge>}</p>
                 <p className="mt-1.5 whitespace-pre-wrap text-[16px] leading-relaxed">{n.text}</p>
