@@ -1,76 +1,76 @@
 {
- "end": 75.7,
+ "end": 79.81,
  "beats": [
   {
    "scene": "title",
    "text": "Zbudowałem zespół AI do social mediów dla jednoosobowej firmy. Bez żadnego pracownika.",
    "start": 0.2,
-   "dur": 5.94
+   "dur": 5.71
   },
   {
    "scene": "teaser",
-   "text": "I dziś pokażę ci cały system. Zobacz.",
-   "start": 6.36,
-   "dur": 2.7
+   "text": "Wygląda na skomplikowane. Nie jest. Twoja część to trzy rzeczy: mówisz, nagrywasz, zatwierdzasz.",
+   "start": 6.13,
+   "dur": 7.09
   },
   {
    "scene": "overview",
    "text": "Robi wszystko: research, scenariusze, nagrywanie, montaż i publikację.",
-   "start": 9.28,
-   "dur": 5.2
+   "start": 13.44,
+   "dur": 5.08
   },
   {
    "scene": "approve",
    "text": "Ale nic nie wychodzi do sieci, dopóki tego nie zatwierdzisz.",
-   "start": 14.7,
+   "start": 18.74,
    "dur": 3.11
   },
   {
    "scene": "research",
    "text": "Moduł pierwszy: research. Zaczyna od twojej strony i twoich notatek głosowych. Potem sprawdza, o co twoi odbiorcy pytają w kółko, i oznacza każdy wniosek jako fakt ze źródłem albo jako sugestię.",
-   "start": 18.04,
-   "dur": 13.18
+   "start": 22.07,
+   "dur": 13.26
   },
   {
    "scene": "cut-point",
    "text": "Żadnych zmyślonych liczb.",
-   "start": 31.44,
+   "start": 35.55,
    "dur": 1.55
   },
   {
    "scene": "content",
    "text": "Moduł drugi: treści. Z tych wniosków powstają scenariusze w twoim stylu. Czytasz je z promptera, który podąża za twoim głosem, więc niczego nie uczysz się na pamięć. Potem dodajesz napisy, tytuły i zbliżenia w edytorze.",
-   "start": 33.22,
+   "start": 37.33,
    "dur": 14.02
   },
   {
    "scene": "publishing",
    "text": "Moduł trzeci: publikacja i społeczność. Wybierasz platformy i godzinę. Wklejasz komentarz, a system pisze szkic odpowiedzi i zamienia dobre pytanie w twój następny film.",
-   "start": 47.46,
+   "start": 51.57,
    "dur": 10.76
   },
   {
    "scene": "cut-laptop",
    "text": "A kto tym wszystkim kieruje?",
-   "start": 58.44,
+   "start": 62.55,
    "dur": 1.59
   },
   {
    "scene": "brain",
    "text": "Jeden mózg. Pamięta twoją firmę, twoje notatki i twoje wyniki, więc każda publikacja poprawia następną.",
-   "start": 60.25,
+   "start": 64.36,
    "dur": 7.19
   },
   {
    "scene": "cut-typing",
    "text": "Jedna osoba, zero pracowników,",
-   "start": 67.66,
+   "start": 71.77,
    "dur": 2.27
   },
   {
    "scene": "outro",
    "text": "cały zespół social media. Napisz w komentarzu ZESPÓŁ, a wyślę ci link.",
-   "start": 70.15,
+   "start": 74.26,
    "dur": 4.52
   }
  ]

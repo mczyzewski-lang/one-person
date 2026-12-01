@@ -35,9 +35,9 @@ const sceneEndOf = (f: Film, i: number) => (i + 1 < f.beats.length ? f.beats[i +
 const beatAtOf = (f: Film, t: number) => Math.max(0, f.beats.findLastIndex((b) => t >= b.start - 0.1));
 
 /** What each scene shows. Clips index the b-roll list: gesture, hands on head, typing, pointing, laptop. */
-const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; clipFor?: number }> = {
+const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; clipFor?: number; clipAt?: number }> = {
   title: {},
-  teaser: { cards: ["thoughts", "script", "prompter"] },
+  teaser: {},
   overview: { clip: 0, clipFor: 1.2 },
   approve: { clip: 1, clipFor: 1.5 },
   research: { group: "research", cards: ["site", "thoughts", "research"] },
@@ -46,10 +46,11 @@ const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; cli
   publishing: { group: "publishing", cards: ["calendar", "comment"] },
   "cut-laptop": { clip: 4 },
   brain: { cards: ["next"] },
-  "cut-typing": { clip: 2 },
+  // The closing insert reuses the look-at-the-camera clip from a later moment (the typing clip looked artificial).
+  "cut-typing": { clip: 0, clipAt: 2.7 },
   outro: {},
 };
-const slotsOf = (f: Film) => f.beats.flatMap((b, i) => { const p = PLAN[b.scene]; return p.clip === undefined ? [] : [{ from: b.start - 0.1, to: p.clipFor ? b.start - 0.1 + p.clipFor : sceneEndOf(f, i) - 0.1, clip: p.clip }]; });
+const slotsOf = (f: Film) => f.beats.flatMap((b, i) => { const p = PLAN[b.scene]; return p.clip === undefined ? [] : [{ from: b.start - 0.1, to: p.clipFor ? b.start - 0.1 + p.clipFor : sceneEndOf(f, i) - 0.1, clip: p.clip, at: p.clipAt ?? 1 }]; });
 
 /** Everything written on screen, per language. `outcome`: each module ends on what the owner gets, not on a feature. */
 const TEXT = {
@@ -58,9 +59,9 @@ const TEXT = {
     groups: { research: "Research", content: "Content Studio", publishing: "Publishing & Community", growth: "Growth" } as Record<string, string>,
     handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
     roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
-    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], stamp: "Approved by you", module: "Module", cta: "Comment “TEAM”",
+    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], easeTitle: "Your part", ease: ["Talk", "Record", "Approve"], stamp: "Approved by you", module: "Module", cta: "Comment “TEAM”",
     outcome: { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" } as Record<string, string>,
-    key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM"],
+    key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM", "isnt", "three", "talk", "record"],
     card: {
       profile: "Business profile", site: "yourbusiness.com", chips: ["Ideal customer", "Tone of voice", "Topics"], thoughts: "Thoughts dump", note: "Clients keep asking me the same question before they book…", fresh: "New", saved: "saved to your thoughts",
       research: "Research", findings: [["What does it cost before the first visit?", "ok", "Fact · source"], ["Three mistakes people make first", "brand", "AI suggestion"], ["How long does it really take?", "ok", "Fact · source"]],
@@ -75,9 +76,9 @@ const TEXT = {
     groups: { research: "Research", content: "Studio treści", publishing: "Publikacja i społeczność", growth: "Wzrost" } as Record<string, string>,
     handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
     roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
-    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], stamp: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „ZESPÓŁ”",
+    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Zatwierdzasz"], stamp: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „ZESPÓŁ”",
     outcome: { research: "Wiesz, co nagrać", content: "Nagrane bez uczenia się na pamięć", publishing: "Wychodzi, gdy zatwierdzisz" } as Record<string, string>,
-    key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "ZESPÓŁ"],
+    key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "ZESPÓŁ", "Nie", "trzy", "mówisz", "nagrywasz", "zatwierdzasz"],
     card: {
       profile: "Profil firmy", site: "twojafirma.pl", chips: ["Idealny klient", "Ton", "Tematy"], thoughts: "Zrzut myśli", note: "Klienci ciągle pytają mnie o to samo, zanim się umówią…", fresh: "Nowa", saved: "zapisano w twoich myślach",
       research: "Research", findings: [["Ile to kosztuje przed pierwszą wizytą?", "ok", "Fakt · źródło"], ["Trzy błędy na samym początku", "brand", "Sugestia AI"], ["Ile to naprawdę trwa?", "ok", "Fakt · źródło"]],
@@ -249,7 +250,7 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
   useEffect(() => {
     videos.current.forEach((v, i) => {
       if (!v) return;
-      if (i === SLOTS[slot]?.clip && playing) { v.currentTime = 1; void v.play().catch(() => {}); } else v.pause();
+      if (i === SLOTS[slot]?.clip && playing) { v.currentTime = SLOTS[slot].at; void v.play().catch(() => {}); } else v.pause();
     });
   }, [slot, playing, SLOTS]);
 
@@ -366,18 +367,40 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
           <p className="absolute inset-x-0 top-[84%] flex justify-center" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">{X.cta}</span></p>
         )}
         {/* hook: the eight jobs of a team, crossed out as "zero employees" lands */}
-        {beat.scene === "title" && local > beat.dur - 1.9 && (
-          <div className="absolute inset-0 flex flex-col items-center bg-white/95 pt-[22%]" style={{ opacity: Math.min(ease((local - (beat.dur - 1.9)) / 0.2), ease((sceneEnd(i) - beat.start - local) / 0.2)) }}>
-            <p className="mb-4 rounded-full bg-[#12122b] px-4 py-1.5 text-[15px] font-extrabold text-white">{X.employees}: {Math.max(0, X.roles.length - Math.max(0, Math.floor((local - (beat.dur - 1.65)) / 0.17) + 1))}</p>
-            <ul className="space-y-1.5 text-center">
-              {X.roles.map((r, k) => { const done = local > beat.dur - 1.65 + k * 0.17; return <li key={r} className="relative px-2 text-[19px] font-bold text-[#12122b]" style={{ opacity: done ? 0.5 : 1 }}>{r}{done && <span className="absolute inset-x-0 top-1/2 h-[3px] rounded-full bg-[#e5484d]" />}</li>; })}
+        {beat.scene === "title" && local > beat.dur - 2.2 && (
+          <div className="absolute inset-0 flex flex-col items-center bg-white/95 pt-[22%]" style={{ opacity: Math.min(ease((local - (beat.dur - 2.2)) / 0.2), ease((sceneEnd(i) - beat.start - local) / 0.2)) }}>
+            <p className="mb-4 rounded-full bg-[#12122b] px-4 py-1.5 text-[15px] font-extrabold text-white">{X.employees}: {Math.max(0, X.roles.length - Math.max(0, Math.floor((local - (beat.dur - 1.95)) / 0.21) + 1))}</p>
+            <ul className="flex flex-col items-center gap-1.5 text-center">
+              {X.roles.map((r, k) => {
+                // Each job is crossed out by hand: the stroke is drawn left to right, a little uneven, never the same twice.
+                const drawn = ease((local - (beat.dur - 1.95 + k * 0.21)) / 0.17), w = [3, -2, 4, -3, 2, -4, 3, -2][k];
+                return (
+                  <li key={r} className="relative px-3 text-[19px] font-bold text-[#12122b]">
+                    <span style={{ opacity: 1 - 0.5 * drawn }}>{r}</span>
+                    <svg className="absolute -inset-x-1 top-0 h-full w-[calc(100%+0.5rem)]" viewBox="0 0 100 20" preserveAspectRatio="none" style={{ clipPath: `inset(-20% ${100 - drawn * 100}% -20% 0)` }}>
+                      <path d={`M1 ${11 + w * 0.4} C 22 ${9 - w}, 41 ${13 + w}, 60 ${10 - w * 0.6} S 88 ${12 + w * 0.7}, 99 ${9 - w * 0.5}`} fill="none" stroke="#e5484d" strokeWidth={3.2} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                    </svg>
+                  </li>
+                );
+              })}
             </ul>
+          </div>
+        )}
+        {/* ease: it looks like a lot, the owner's part is three verbs */}
+        {beat.scene === "teaser" && (
+          <div className="absolute inset-x-0 top-[24%] flex flex-col items-center gap-2.5">
+            <p className="rounded-full bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5b2ee5] shadow-[0_6px_18px_-6px_rgba(18,18,43,0.4)]" style={{ opacity: ease((local - beat.dur * 0.42) / 0.2) }}>{X.easeTitle}</p>
+            {X.ease.map((x, k) => { const a = ease((local - beat.dur * (0.6 + k * 0.13)) / 0.2); return (
+              <p key={x} className="flex w-[62%] items-center gap-3 rounded-2xl px-4 py-2.5 text-[20px] font-extrabold text-white" style={{ opacity: a, transform: `translateY(${(1 - a) * 14}px) scale(${0.9 + 0.1 * a})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 14px 28px -10px rgba(91,46,229,0.85)" }}>
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/25 text-[14px]">{k + 1}</span>{x}
+              </p>
+            ); })}
           </div>
         )}
         {/* scope: one tick per thing the system handles */}
         {beat.scene === "overview" && slot < 0 && (
-          <ul className="absolute inset-x-0 top-[10%] flex flex-wrap justify-center gap-1.5 px-5">
-            {X.scope.map((x, k) => { const at = 1.5 + k * ((sceneEnd(i) - beat.start - 2.2) / X.scope.length), a = ease((local - at) / 0.2); return <li key={x} className="inline-flex items-center gap-1 rounded-full bg-[#12122b] px-2.5 py-1 text-[12px] font-bold text-white" style={{ opacity: a, transform: `scale(${0.7 + 0.3 * a})` }}><Check size={12} className="text-[#7ee2a0]" />{x}</li>; })}
+          <ul className="absolute inset-x-0 top-[9%] flex flex-wrap justify-center gap-2 px-4">
+            {X.scope.map((x, k) => { const at = 1.5 + k * ((sceneEnd(i) - beat.start - 2.2) / X.scope.length), a = ease((local - at) / 0.2); return <li key={x} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] font-extrabold text-white" style={{ opacity: a, transform: `scale(${0.7 + 0.3 * a})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 24px -8px rgba(91,46,229,0.9)" }}><Check size={13} className="text-[#b9f5cd]" />{x}</li>; })}
           </ul>
         )}
         {/* objection: a stamp on the handoff */}

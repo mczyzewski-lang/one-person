@@ -96,3 +96,17 @@ Ten sam szkielet, własne zdania i tylko to, co produkt faktycznie robi. Nie obi
 12. a full social media team. Comment TEAM and I'll send you the link.
 
 Czas każdego zdania pochodzi z długości nagrania lektora (`src/lib/shorts/film.json`); obraz jest do nich przypięty, nic nie jest ustawione ręcznie w sekundach.
+
+## Wymowa w wersjach językowych
+
+Tekst dla lektora różni się od napisów tam, gdzie zapis ortograficzny dałby nienaturalną wymowę. Napisy zostają w normalnej pisowni.
+
+| Język | „research” | „AI” | Uwagi |
+|---|---|---|---|
+| PL | „risercz” | „ej-aj” | potwierdzone przez właściciela |
+| EN | bez zmian | bez zmian | |
+| DE | do sprawdzenia przed nagraniem | „KI” („ka-i”) albo angielskie „ej-aj” | w mowie potocznej częściej „KI” |
+| ES | do sprawdzenia | „IA” („i-a”) | skrót od „inteligencia artificial” |
+| FR | do sprawdzenia | „IA” („i-a”) | skrót od „intelligence artificielle” |
+
+Wiersze DE/ES/FR to założenia do potwierdzenia przez osobę mówiącą w danym języku, zanim powstanie nagranie.
