@@ -46,22 +46,24 @@ export function ResearchScreen() {
   };
   // Chosen topics become scripts and land straight in Content, ready to record.
   const create = async () => {
-    if (!r || !ws.business) return;
+    if (!r) return;
     const chosen = picked.slice(0, 10);
     const topics = chosen.map((k) => { if (k.startsWith("q:")) return k.slice(2); const i = r.insights.find((x) => x.topic === k.slice(2)); return i ? `${i.topic}. ${i.problem} ${i.angle}` : ""; }).filter(Boolean);
+    const language = ws.business?.contentLanguage ?? (locale as ContentItem["language"]);
     setMaking(topics.length); setError(null); setMade(0);
     try {
       const res = await fetch("/api/ai/thoughts", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topics, contentLanguage: ws.business.contentLanguage, businessName: ws.business.name, industry: ws.business.industry, targetMarket: ws.business.targetMarket, icp: ws.profile?.icp, tone: ws.profile?.tone }),
+        body: JSON.stringify({ topics, contentLanguage: language, businessName: ws.business?.name, industry: ws.business?.industry, targetMarket: ws.business?.targetMarket, icp: ws.profile?.icp, tone: ws.profile?.tone }),
       });
       const data = (await res.json().catch(() => ({}))) as { items?: { title: string; format: "hook" | "qa"; question: string; script: string }[]; ledger?: never };
       applyServerFields({ ledger: data.ledger });
       if (!res.ok || !data.items?.length) return setError(aiError(res.status));
-      const now = new Date().toISOString(), language = ws.business.contentLanguage;
+      const now = new Date().toISOString();
       const items: ContentItem[] = data.items.map((it) => ({ id: uid(), title: it.title, format: it.format, question: it.format === "qa" && it.question ? it.question : undefined, script: it.script, language, status: "readyToRecord", source: "ai", createdAt: now, takes: [] }));
       updateWorkspace((w) => ({ ...w, items: [...items, ...w.items] }));
       setMade(items.length); setSel((x) => x.filter((k) => !chosen.includes(k)));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch { setError("errGeneric"); }
     finally { setMaking(0); }
   };
