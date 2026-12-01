@@ -1357,11 +1357,21 @@
       "verify": "Sources are reported by the AI. Open them before you rely on a claim.",
       "problem": "Audience problem",
       "angle": "Suggested angle",
-      "toScript": "Turn into scripts",
       "competitors": "Who to watch",
       "questions": "Questions your audience asks",
       "lastRun": "Last run: {date}",
-      "insights": "Topics worth recording"
+      "insights": "Topics worth recording",
+      "pickHint": "Tick the topics you want to work with.",
+      "selectAll": "Select all",
+      "clear": "Clear",
+      "selected": "{count} selected",
+      "remove": "Remove",
+      "create": "Create content ({count})",
+      "making": "Creating {count} scripts…",
+      "makingBody": "They will appear in Content, ready to record.",
+      "made": "{count} new scripts added to your content.",
+      "openContent": "Open Content",
+      "maxNote": "Up to 10 topics at a time: the first 10 will be used."
     },
     "calendar": {
       "sub": "Publish now or schedule your finished videos on your connected accounts.",

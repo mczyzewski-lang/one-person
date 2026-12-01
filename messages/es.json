@@ -1357,11 +1357,21 @@
       "verify": "Las fuentes las indica la IA. Ábrelas antes de fiarte de una afirmación.",
       "problem": "Problema de la audiencia",
       "angle": "Enfoque sugerido",
-      "toScript": "Convertir en guiones",
       "competitors": "A quién seguir de cerca",
       "questions": "Preguntas que hace tu audiencia",
       "lastRun": "Última investigación: {date}",
-      "insights": "Temas que vale la pena grabar"
+      "insights": "Temas que vale la pena grabar",
+      "pickHint": "Marca los temas con los que quieres trabajar.",
+      "selectAll": "Seleccionar todo",
+      "clear": "Quitar selección",
+      "selected": "{count} seleccionados",
+      "remove": "Eliminar",
+      "create": "Crear contenido ({count})",
+      "making": "Creando {count} guiones…",
+      "makingBody": "Aparecerán en Contenido, listos para grabar.",
+      "made": "{count} guiones nuevos añadidos a tu contenido.",
+      "openContent": "Abrir Contenido",
+      "maxNote": "Hasta 10 temas a la vez: se usarán los 10 primeros."
     },
     "calendar": {
       "sub": "Publica ahora o programa tus videos terminados en tus cuentas conectadas.",

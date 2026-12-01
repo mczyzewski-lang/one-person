@@ -196,3 +196,5 @@ p { text-wrap: pretty; }
 
 /* Long compound words (e.g. German) must never widen the page. */
 h1, h2, h3, p, li, dt, dd { overflow-wrap: anywhere; }
+
+@keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }

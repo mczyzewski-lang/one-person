@@ -66,3 +66,15 @@ export const POST = authed(async (req, user) => {
     return json({ error: e instanceof OpenAINotConfigured ? "not_configured" : "provider_error", ledger: r.ok ? r.ledger : undefined }, e instanceof OpenAINotConfigured ? 503 : 502);
   }
 });
+
+/** Removes topics and questions the owner does not want to keep. */
+export const DELETE = authed(async (req, user) => {
+  const body = (await req.json().catch(() => null)) as { topics?: unknown; questions?: unknown } | null;
+  const list = (v: unknown) => new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(0, 50) : []);
+  const topics = list(body?.topics), questions = list(body?.questions);
+  const research = await mutateWorkspace(user.id, (w) => {
+    const r = w.research ? { ...w.research, insights: w.research.insights.filter((i) => !topics.has(i.topic)), questions: w.research.questions.filter((q) => !questions.has(q)) } : w.research;
+    return { ws: { ...w, research: r }, result: r ?? null };
+  });
+  return json({ research });
+});

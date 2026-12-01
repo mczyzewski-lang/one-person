@@ -1357,11 +1357,21 @@
       "verify": "Les sources sont indiquées par l’IA. Ouvrez-les avant de vous fier à une affirmation.",
       "problem": "Problème de l’audience",
       "angle": "Angle suggéré",
-      "toScript": "Transformer en scripts",
       "competitors": "Qui suivre de près",
       "questions": "Questions que pose votre audience",
       "lastRun": "Dernière recherche : {date}",
-      "insights": "Sujets à enregistrer"
+      "insights": "Sujets à enregistrer",
+      "pickHint": "Cochez les sujets sur lesquels vous voulez travailler.",
+      "selectAll": "Tout sélectionner",
+      "clear": "Désélectionner",
+      "selected": "{count} sélectionnés",
+      "remove": "Supprimer",
+      "create": "Créer les contenus ({count})",
+      "making": "Création de {count} scripts…",
+      "makingBody": "Ils apparaîtront dans Contenus, prêts à enregistrer.",
+      "made": "{count} nouveaux scripts ajoutés à vos contenus.",
+      "openContent": "Ouvrir Contenus",
+      "maxNote": "Jusqu’à 10 sujets à la fois : les 10 premiers seront utilisés."
     },
     "calendar": {
       "sub": "Publiez tout de suite ou programmez vos vidéos terminées sur vos comptes connectés.",

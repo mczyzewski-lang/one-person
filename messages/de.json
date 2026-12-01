@@ -1357,11 +1357,21 @@
       "verify": "Die Quellen nennt die KI. Öffne sie, bevor du dich auf eine Aussage verlässt.",
       "problem": "Problem der Zielgruppe",
       "angle": "Vorgeschlagener Ansatz",
-      "toScript": "In Skripte umwandeln",
       "competitors": "Wen du im Blick behalten solltest",
       "questions": "Fragen deiner Zielgruppe",
       "lastRun": "Letzter Durchlauf: {date}",
-      "insights": "Themen, die sich lohnen"
+      "insights": "Themen, die sich lohnen",
+      "pickHint": "Markiere die Themen, mit denen du arbeiten willst.",
+      "selectAll": "Alle auswählen",
+      "clear": "Auswahl aufheben",
+      "selected": "{count} ausgewählt",
+      "remove": "Entfernen",
+      "create": "Inhalte erstellen ({count})",
+      "making": "{count} Skripte werden erstellt…",
+      "makingBody": "Sie erscheinen unter Inhalte, bereit zur Aufnahme.",
+      "made": "{count} neue Skripte zu deinen Inhalten hinzugefügt.",
+      "openContent": "Inhalte öffnen",
+      "maxNote": "Bis zu 10 Themen auf einmal: Die ersten 10 werden verwendet."
     },
     "calendar": {
       "sub": "Veröffentliche deine fertigen Videos sofort oder plane sie auf deinen verbundenen Konten.",

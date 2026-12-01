@@ -1357,11 +1357,21 @@
       "verify": "Źródła podaje AI. Otwórz je, zanim oprzesz się na danym twierdzeniu.",
       "problem": "Problem odbiorcy",
       "angle": "Proponowane ujęcie",
-      "toScript": "Zamień w scenariusze",
       "competitors": "Kogo obserwować",
       "questions": "Pytania twoich odbiorców",
       "lastRun": "Ostatnie uruchomienie: {date}",
-      "insights": "Tematy warte nagrania"
+      "insights": "Tematy warte nagrania",
+      "pickHint": "Zaznacz tematy, z którymi chcesz coś zrobić.",
+      "selectAll": "Zaznacz wszystkie",
+      "clear": "Odznacz",
+      "selected": "Zaznaczono: {count}",
+      "remove": "Usuń",
+      "create": "Utwórz treści ({count})",
+      "making": "Tworzę scenariusze: {count}…",
+      "makingBody": "Pojawią się w Treściach, gotowe do nagrania.",
+      "made": "Dodano nowe scenariusze do treści: {count}.",
+      "openContent": "Otwórz Treści",
+      "maxNote": "Jednorazowo do 10 tematów: użyję pierwszych 10."
     },
     "calendar": {
       "sub": "Publikuj od razu albo planuj gotowe filmy na połączonych kontach.",

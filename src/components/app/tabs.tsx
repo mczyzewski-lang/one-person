@@ -1,8 +1,8 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, Check, Copy, ExternalLink, Inbox, RefreshCw, Search, Send, Sparkles, Video } from "lucide-react";
-import { Link, useRouter } from "@/i18n/navigation";
+import { CalendarDays, Check, Copy, ExternalLink, Inbox, RefreshCw, Search, Send, Sparkles, Trash2, Video } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Badge, Card, EmptyState, Field, Notice, inputClass } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
@@ -20,12 +20,19 @@ export function ResearchScreen() {
   const t = useTranslations("app.research");
   const tt = useTranslations("app.thoughts");
   const locale = useLocale();
-  const router = useRouter();
   const { ws } = useWorkspace();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AiError | null>(null);
+  // Selection keys: "i:<topic>" for insights, "q:<question>" for audience questions.
+  const [sel, setSel] = useState<string[]>([]);
+  const [making, setMaking] = useState(0);
+  const [made, setMade] = useState(0);
   if (!ws) return null;
   const r = ws.research;
+  const all = r ? [...r.insights.map((i) => `i:${i.topic}`), ...r.questions.map((q) => `q:${q}`)] : [];
+  const picked = sel.filter((k) => all.includes(k));
+  const toggle = (k: string) => { setMade(0); setSel((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k])); };
+  const units = Math.max(1, Math.ceil(Math.min(picked.length, 10) / 5));
 
   const run = async () => {
     setBusy(true); setError(null);
@@ -37,41 +44,79 @@ export function ResearchScreen() {
     } catch { setError("errGeneric"); }
     finally { setBusy(false); }
   };
-  // A topic goes to Thoughts dump, where it becomes scripts the user can pick from.
-  const toScripts = (text: string) => { try { sessionStorage.setItem("op.thoughts", text); } catch {} router.push("/app/thoughts"); };
+  // Chosen topics become scripts and land straight in Content, ready to record.
+  const create = async () => {
+    if (!r || !ws.business) return;
+    const chosen = picked.slice(0, 10);
+    const topics = chosen.map((k) => { if (k.startsWith("q:")) return k.slice(2); const i = r.insights.find((x) => x.topic === k.slice(2)); return i ? `${i.topic}. ${i.problem} ${i.angle}` : ""; }).filter(Boolean);
+    setMaking(topics.length); setError(null); setMade(0);
+    try {
+      const res = await fetch("/api/ai/thoughts", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topics, contentLanguage: ws.business.contentLanguage, businessName: ws.business.name, industry: ws.business.industry, targetMarket: ws.business.targetMarket, icp: ws.profile?.icp, tone: ws.profile?.tone }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { items?: { title: string; format: "hook" | "qa"; question: string; script: string }[]; ledger?: never };
+      applyServerFields({ ledger: data.ledger });
+      if (!res.ok || !data.items?.length) return setError(aiError(res.status));
+      const now = new Date().toISOString(), language = ws.business.contentLanguage;
+      const items: ContentItem[] = data.items.map((it) => ({ id: uid(), title: it.title, format: it.format, question: it.format === "qa" && it.question ? it.question : undefined, script: it.script, language, status: "readyToRecord", source: "ai", createdAt: now, takes: [] }));
+      updateWorkspace((w) => ({ ...w, items: [...items, ...w.items] }));
+      setMade(items.length); setSel((x) => x.filter((k) => !chosen.includes(k)));
+    } catch { setError("errGeneric"); }
+    finally { setMaking(0); }
+  };
+  const remove = async () => {
+    const topics = picked.filter((k) => k.startsWith("i:")).map((k) => k.slice(2)), questions = picked.filter((k) => k.startsWith("q:")).map((k) => k.slice(2));
+    setSel([]);
+    try {
+      const res = await fetch("/api/ai/research", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topics, questions }) });
+      const data = (await res.json().catch(() => ({}))) as { research?: Research };
+      if (res.ok) applyServerFields({ research: data.research }); else setError("errGeneric");
+    } catch { setError("errGeneric"); }
+  };
+  const box = (on: boolean) => `grid size-6 shrink-0 place-items-center rounded-md border-2 ${on ? "border-brand bg-brand text-white" : "border-line-strong bg-surface text-transparent"}`;
 
   return (
     <>
       <PageTitle title={t("insights")} sub={t("sub")} action={<Button onClick={run} disabled={busy} aria-busy={busy}><Search size={18} aria-hidden="true" />{busy ? t("running") : t("run")}</Button>} />
       <p className="-mt-3 mb-4 text-sm text-muted">{t("cost", { credits: formatCredits(locale, operationPricing.research.creditsPerUnit) })}{r ? ` · ${t("lastRun", { date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(r.runAt)) })}` : ""}</p>
       {error && <div className="mb-4"><Notice tone="danger">{tt(error)}</Notice></div>}
+      {made > 0 && <div className="mb-4"><Notice tone="info">{t("made", { count: made })} <Link href="/app/content" className="font-semibold text-brand-ink underline">{t("openContent")}</Link></Notice></div>}
       {!r ? <EmptyState icon={<Search size={32} />} title={t("empty")} body={t("emptyBody")} /> : (
         <>
           <Notice tone={r.webSearch ? "info" : "warn"}>{r.webSearch ? t("verify") : t("noWeb")}</Notice>
-          <ul className="mt-4 space-y-3">
-            {r.insights.map((i, n) => (
-              <li key={n}>
-                <Card className="p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone={i.kind === "fact" ? "ok" : "neutral"}>{i.kind === "fact" ? t("fact") : t("hypothesis")}</Badge>
-                    {i.sourceUrl && <a href={i.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:underline"><ExternalLink size={14} aria-hidden="true" />{t("source")}{i.sourceDate ? ` · ${i.sourceDate}` : ""}</a>}
+          <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+            <p className="text-muted">{t("pickHint")}</p>
+            <button type="button" className="shrink-0 font-semibold text-brand-ink hover:underline" onClick={() => setSel(picked.length === all.length ? [] : all)}>{picked.length === all.length && all.length ? t("clear") : t("selectAll")}</button>
+          </div>
+          <ul className="mt-3 space-y-3">
+            {r.insights.map((i) => { const k = `i:${i.topic}`, on = picked.includes(k); return (
+              <li key={k}>
+                <Card className={`p-4 transition-colors sm:p-5 ${on ? "border-brand bg-brand-soft/40" : ""}`}>
+                  <div className="flex items-start gap-3">
+                    <button type="button" role="checkbox" aria-checked={on} aria-label={i.topic} onClick={() => toggle(k)} className={`${box(on)} mt-0.5`}><Check size={16} strokeWidth={3} aria-hidden="true" /></button>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone={i.kind === "fact" ? "ok" : "neutral"}>{i.kind === "fact" ? t("fact") : t("hypothesis")}</Badge>
+                        {i.sourceUrl && <a href={i.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-sm font-medium text-brand-ink hover:underline"><ExternalLink size={14} aria-hidden="true" />{t("source")}{i.sourceDate ? ` · ${i.sourceDate}` : ""}</a>}
+                      </div>
+                      <h2 className="mt-2 cursor-pointer text-lg font-semibold leading-tight" onClick={() => toggle(k)}>{i.topic}</h2>
+                      <p className="mt-1.5 text-[15px] leading-relaxed"><span className="font-medium">{t("problem")}: </span><span className="text-muted">{i.problem}</span></p>
+                      <p className="mt-1 text-[15px] leading-relaxed"><span className="font-medium">{t("angle")}: </span><span className="text-muted">{i.angle}</span></p>
+                      {i.evidence && <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{i.evidence}</p>}
+                    </div>
                   </div>
-                  <h2 className="mt-2 text-lg font-semibold leading-tight">{i.topic}</h2>
-                  <p className="mt-1.5 text-[15px] leading-relaxed"><span className="font-medium">{t("problem")}: </span><span className="text-muted">{i.problem}</span></p>
-                  <p className="mt-1 text-[15px] leading-relaxed"><span className="font-medium">{t("angle")}: </span><span className="text-muted">{i.angle}</span></p>
-                  {i.evidence && <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{i.evidence}</p>}
-                  <Button variant="secondary" className="mt-3" onClick={() => toScripts(`${i.topic}. ${i.problem} ${i.angle}`)}><Sparkles size={18} aria-hidden="true" />{t("toScript")}</Button>
                 </Card>
               </li>
-            ))}
+            ); })}
           </ul>
           {r.questions.length > 0 && (
             <>
               <h2 className={h2}>{t("questions")}</h2>
               <ul className="grid gap-2 sm:grid-cols-2">
-                {r.questions.map((q) => (
-                  <li key={q}><button type="button" onClick={() => toScripts(q)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-card border border-line bg-surface p-3 text-left text-[15px] hover:border-brand"><span>{q}</span><Sparkles size={16} className="shrink-0 text-brand-ink" aria-hidden="true" /></button></li>
-                ))}
+                {r.questions.map((q) => { const k = `q:${q}`, on = picked.includes(k); return (
+                  <li key={k}><button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(k)} className={`flex min-h-12 w-full items-center gap-3 rounded-card border p-3 text-left text-[15px] transition-colors hover:border-brand ${on ? "border-brand bg-brand-soft/40" : "border-line bg-surface"}`}><span className={box(on)}><Check size={16} strokeWidth={3} aria-hidden="true" /></span><span>{q}</span></button></li>
+                ); })}
               </ul>
             </>
           )}
@@ -88,7 +133,26 @@ export function ResearchScreen() {
               </ul>
             </>
           )}
+          {/* What to do with the selection: stays in view while the list scrolls. */}
+          {picked.length > 0 && (
+            <div className="sticky bottom-20 z-20 mt-6 flex animate-rise flex-wrap items-center gap-2 rounded-card border border-line-strong bg-surface p-3 shadow-card lg:bottom-4" role="toolbar" aria-label={t("selected", { count: picked.length })}>
+              <p className="mr-auto text-[15px] font-semibold">{t("selected", { count: picked.length })}<span className="block text-sm font-normal text-muted">{picked.length > 10 ? t("maxNote") : t("cost", { credits: formatCredits(locale, units * operationPricing.thoughts.creditsPerUnit) })}</span></p>
+              <Button variant="ghost" onClick={() => setSel([])}>{t("clear")}</Button>
+              <Button variant="secondary" onClick={remove}><Trash2 size={18} aria-hidden="true" />{t("remove")}</Button>
+              <Button onClick={create}><Sparkles size={18} aria-hidden="true" />{t("create", { count: Math.min(picked.length, 10) })}</Button>
+            </div>
+          )}
         </>
+      )}
+      {making > 0 && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-ink/55 p-6 backdrop-blur-sm" role="status" aria-live="polite">
+          <div className="w-full max-w-sm rounded-card bg-surface p-6 text-center shadow-card">
+            <Sparkles size={34} className="mx-auto animate-pulse text-brand-ink" aria-hidden="true" />
+            <p className="mt-3 text-lg font-semibold">{t("making", { count: making })}</p>
+            <p className="mt-1 text-[15px] text-muted">{t("makingBody")}</p>
+            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"><span className="block h-full w-1/3 animate-[slide_1.2s_ease-in-out_infinite] rounded-full bg-brand" /></div>
+          </div>
+        </div>
       )}
     </>
   );
