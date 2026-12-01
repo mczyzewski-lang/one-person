@@ -50,9 +50,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-subtle p-4 lg:flex">
         <Link href="/app" className="mb-3 flex items-center gap-2 px-2 text-lg font-semibold"><LogoMark size={28} />One-Person <span className="text-muted">AI</span></Link>
         <details className="group relative mb-4">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 rounded-control px-2 transition-colors hover:bg-surface group-open:bg-surface [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 rounded-control border border-line-strong bg-surface px-2 shadow-sm transition-colors hover:border-brand group-open:border-brand [&::-webkit-details-marker]:hidden">
             <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-grad-brand text-white"><MessagesSquare size={17} aria-hidden="true" /></span>
-            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold" title={t("teams.label")}>{t("teams.smt")}</span>
+            <span className="min-w-0 flex-1 text-[14px] font-semibold leading-tight" title={t("teams.label")}>{t("teams.smt")}</span>
             <ChevronDown size={16} className="shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <ul className="absolute inset-x-0 top-full z-10 mt-1 rounded-control border border-line bg-surface p-1 shadow-card">
