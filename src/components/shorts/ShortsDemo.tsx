@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Brain, Check, Mic, Pause, PenLine, Play, Pointer, Scissors, Search, Send, Video } from "lucide-react";
+import { ArrowDown, ArrowRight, Brain, CalendarCheck, Check, Mic, Pause, PenLine, Play, Pointer, Scissors, Search, Send, Video } from "lucide-react";
 import type { BlueprintIcon } from "@/lib/blueprint/types";
 import { blueprintIcons } from "@/components/blueprint/icons";
 import filmEn from "@/lib/shorts/film.json";
@@ -59,7 +59,7 @@ const TEXT = {
     groups: { research: "Research", content: "Content Studio", publishing: "Publishing & Community", growth: "Growth" } as Record<string, string>,
     handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
     roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
-    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The AI team does the rest:", ctaSub: "video walkthrough + starter AI credits", mini: { title: "3 things before you book", info: ["Price", "Time", "First step"], cap: "check these three" }, easeTitle: "Your part", ease: ["Talk", "Record", "Accept & publish"], accept: "Accept & publish", accepted: "Approved by you", module: "Module", cta: "Comment “TEAM”",
+    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The AI team does the rest:", ctaSub: "video walkthrough + starter AI credits", mini: { title: "3 things before you book", info: ["Price", "Time", "First step"], cap: "check these three" }, easeTitle: "Your part", ease: ["Talk", "Record", "Accept & schedule"], accept: "Accept & schedule", accepted: "Approved & scheduled", module: "Module", cta: "Comment “TEAM”",
     outcome: { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" } as Record<string, string>,
     key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM", "customers", "hour", "minute", "automatically", "isnt", "three", "talk", "record"],
     card: {
@@ -76,7 +76,7 @@ const TEXT = {
     groups: { research: "Research", content: "Studio treści", publishing: "Publikacja i społeczność", growth: "Wzrost" } as Record<string, string>,
     handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
     roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
-    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół AI:", ctaSub: "instrukcja wideo + budżet na start na tokeny AI", mini: { title: "3 rzeczy, zanim się umówisz", info: ["Cena", "Czas", "Pierwszy krok"], cap: "sprawdź te trzy" }, easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i publikuj"], accept: "Akceptuj i publikuj", accepted: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „TEAM”",
+    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół AI:", ctaSub: "instrukcja wideo + budżet na start na tokeny AI", mini: { title: "3 rzeczy, zanim się umówisz", info: ["Cena", "Czas", "Pierwszy krok"], cap: "sprawdź te trzy" }, easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i zaplanuj"], accept: "Akceptuj i zaplanuj", accepted: "Zatwierdzone i zaplanowane", module: "Moduł", cta: "Napisz „TEAM”",
     outcome: { research: "Wiesz, co nagrać", content: "Nagrane bez uczenia się na pamięć", publishing: "Wychodzi, gdy zatwierdzisz" } as Record<string, string>,
     key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "TEAM", "klientów", "godziny", "minutę", "automatycznie", "Nie", "trzy", "mówisz", "nagrywasz", "zatwierdzasz"],
     card: {
@@ -441,8 +441,8 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
                 <p className="absolute inset-x-1 bottom-7 text-center text-[11px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "3px #000", paintOrder: "stroke fill" }}>{X.mini.cap.split(" ").slice(0, 1 + Math.floor(Math.max(0, m) * 1.6) % 3).join(" ")}</p>
                 <span className="absolute inset-x-2 bottom-2.5 h-[3px] overflow-hidden rounded-full bg-white/30"><span className="block h-full rounded-full bg-white" style={{ width: `${Math.min(100, Math.max(0, m / (span - 0.95)) * 100)}%` }} /></span>
               </div>
-              <p className="relative inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[18px] font-extrabold leading-none text-white" style={{ transform: `scale(${pressed ? 0.92 : 1})`, backgroundImage: done ? "linear-gradient(115deg, #0f6b33, #16803f 55%, #1f9d55)" : "linear-gradient(115deg, #16803f, #1f9d55 55%, #37c878)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px rgba(31,157,85,0.9)" }}>
-                {done ? <Check size={19} strokeWidth={3} /> : <Send size={17} strokeWidth={2.6} />}{done ? X.accepted : X.accept}
+              <p className="relative inline-flex items-center gap-2 whitespace-nowrap rounded-2xl px-5 py-3 text-[18px] font-extrabold leading-none text-white" style={{ transform: `scale(${pressed ? 0.92 : 1})`, backgroundImage: done ? "linear-gradient(115deg, #0f6b33, #16803f 55%, #1f9d55)" : "linear-gradient(115deg, #16803f, #1f9d55 55%, #37c878)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px rgba(31,157,85,0.9)" }}>
+                {done ? <Check size={19} strokeWidth={3} /> : <CalendarCheck size={18} strokeWidth={2.6} />}{done ? X.accepted : X.accept}
                 {done && <span className="absolute inset-0 rounded-2xl border-2 border-[#1f9d55]" style={{ opacity: 1 - ease((local - click - 0.14) / 0.45), transform: `scale(${1 + 0.35 * ease((local - click - 0.14) / 0.45)})` }} />}
                 {/* a finger, not a mouse: this is tapped on a phone */}
                 <Pointer size={40} strokeWidth={1.8} className="absolute" style={{ left: `${lerp(100, 74, go)}%`, top: `${lerp(260, 58, go)}%`, color: "#12122b", fill: "#fff", filter: "drop-shadow(0 4px 6px rgba(18,18,43,0.45))", transform: `scale(${pressed ? 0.88 : 1})`, opacity: ease((local - (click - 1.0)) / 0.2) }} />
