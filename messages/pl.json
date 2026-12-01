@@ -1062,7 +1062,21 @@
       "videoTitle": "Tytuł w wideo",
       "videoTitleHint": "Pokazuje się na pierwszych sekundach filmu. Jeśli zostawisz puste, użyjemy tytułu. Zmienisz go też w edytorze.",
       "preview": "Podgląd",
-      "previewNote": "Tak tytuł i napisy będą wyglądać na filmie, w kolorach twojej marki."
+      "previewNote": "Tak tytuł i napisy będą wyglądać na filmie, w kolorach twojej marki.",
+      "cta": "Wezwanie do działania (CTA)",
+      "ctaKind": {
+        "none": "Bez CTA",
+        "comment": "Skomentuj słowo",
+        "dm": "Wyślij DM"
+      },
+      "ctaKeyword": "Słowo-klucz",
+      "ctaKeywordHint": "Jedno słowo bez polskich znaków, np. TEAM. Widz wpisuje je w komentarzu lub wiadomości.",
+      "ctaMessage": "Co odpowiadamy",
+      "ctaMessageHint": "Ta odpowiedź trafi pod komentarz ze słowem-kluczem, np. link albo informacja, że wysyłasz materiał.",
+      "ctaDmHint": "Treść, którą wyślesz osobie po jej wiadomości. Wiadomości prywatnych jeszcze nie czytamy, więc tę część obsługujesz ręcznie.",
+      "ctaAutomation": "Po zapisaniu w Społeczności pojawi się automatyzacja dla tego filmu.",
+      "ctaOnVideoComment": "Skomentuj „{keyword}”",
+      "ctaOnVideoDm": "Napisz DM „{keyword}”"
     },
     "status": {
       "idea": "Pomysł",
@@ -1398,7 +1412,7 @@
       "posts": "Twoje publikacje"
     },
     "community": {
-      "sub": "Wklej komentarz, dostań odpowiedź w swoim stylu i zamieniaj dobre pytania w filmy.",
+      "sub": "Automatyzacje ze słów-kluczy i komentarze, które je uruchomiły.",
       "paste": "Komentarz",
       "pasteHint": "Wklej komentarz z dowolnej platformy.",
       "analyze": "Przygotuj odpowiedź",
@@ -1408,9 +1422,7 @@
       "copied": "Skopiowano",
       "toVideo": "Zamień w film",
       "added": "Dodano do treści jako scenariusz Pytanie + odpowiedź.",
-      "empty": "Brak komentarzy",
-      "note": "Etykiety to sugestie AI, nie pewna ocena. Nic nie jest publikowane za ciebie.",
-      "importNote": "Automatyczne pobieranie komentarzy z połączonych kont to następny krok.",
+      "note": "Etykiety to sugestie AI, nie pewna ocena. Szkiców nie publikujemy za ciebie.",
       "labels": {
         "question": "Pytanie",
         "lead": "Potencjalny klient",
@@ -1420,7 +1432,48 @@
         "idea": "Pomysł na treść",
         "spam": "Spam",
         "human": "Wymaga twojej uwagi"
-      }
+      },
+      "title": "Społeczność",
+      "check": "Sprawdź komentarze",
+      "checking": "Sprawdzam…",
+      "checked": {
+        "ok": "Komentarze sprawdzone.",
+        "notConfigured": "Publikacja nie jest jeszcze podłączona, więc nie mam skąd czytać komentarzy.",
+        "failed": "Nie udało się odczytać części komentarzy. Spróbuj ponownie."
+      },
+      "automations": "Automatyzacje",
+      "automationsSub": "Każda treść z CTA dostaje tu swoją regułę: gdy ktoś wpisze słowo-klucz, wysyłamy twoją odpowiedź.",
+      "noRules": "Brak automatyzacji",
+      "noRulesBody": "Dodaj w treści CTA, np. „Skomentuj TEAM”, a reguła pojawi się tutaj.",
+      "goContent": "Przejdź do Treści",
+      "state": {
+        "draft": "Czeka na publikację",
+        "waiting": "Opublikowane, brak dostępu do komentarzy",
+        "active": "Aktywna",
+        "manual": "Obsługa ręczna"
+      },
+      "stateNote": {
+        "draft": "Zacznie działać, gdy film zostanie opublikowany.",
+        "waiting": "Platforma nie podała identyfikatora posta, więc nie mogę czytać komentarzy pod tym filmem. Odpowiadasz ręcznie.",
+        "active": "Komentarze pod tym filmem są sprawdzane przy każdym otwarciu tej strony.",
+        "manual": "Wiadomości prywatnych jeszcze nie czytamy. Odpowiedź kopiujesz i wysyłasz sam."
+      },
+      "whenComment": "Gdy ktoś skomentuje „{keyword}”",
+      "whenDm": "Gdy ktoś napisze DM „{keyword}”",
+      "thenReply": "odpowiadamy pod komentarzem",
+      "thenDm": "wysyłasz wiadomość",
+      "noMessage": "Brak treści odpowiedzi. Uzupełnij ją w edycji treści.",
+      "auto": "Wysyłaj odpowiedź automatycznie",
+      "caught": "Złapane komentarze",
+      "caughtEmpty": "Jeszcze nic nie złapaliśmy.",
+      "event": {
+        "sent": "Odpowiedź wysłana",
+        "manual": "Do wysłania ręcznie",
+        "failed": "Nie udało się wysłać"
+      },
+      "monitorNote": "Komentarze sprawdzamy, gdy otwierasz tę stronę lub klikasz „Sprawdź komentarze”. Sprawdzanie w tle jeszcze nie działa.",
+      "single": "Odpowiedz na pojedynczy komentarz",
+      "singleSub": "Dostałeś komentarz bez słowa-klucza? Wklej go, a AI przygotuje szkic odpowiedzi w twoim stylu i podpowie, czy to temat na film."
     },
     "analytics": {
       "sub": "Co udało się już wyprodukować i jak radzą sobie twoje publikacje.",

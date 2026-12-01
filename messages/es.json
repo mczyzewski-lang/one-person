@@ -1062,7 +1062,21 @@
       "videoTitle": "Título en el vídeo",
       "videoTitleHint": "Aparece en los primeros segundos del vídeo. Déjalo vacío para usar el título. También puedes cambiarlo en el editor.",
       "preview": "Vista previa",
-      "previewNote": "Así se verán el título y los subtítulos en el vídeo, con los colores de tu marca."
+      "previewNote": "Así se verán el título y los subtítulos en el vídeo, con los colores de tu marca.",
+      "cta": "Llamada a la acción (CTA)",
+      "ctaKind": {
+        "none": "Sin CTA",
+        "comment": "Comentar una palabra",
+        "dm": "Enviar un DM"
+      },
+      "ctaKeyword": "Palabra clave",
+      "ctaKeywordHint": "Una palabra sin acentos, p. ej. TEAM. El espectador la escribe en un comentario o un mensaje.",
+      "ctaMessage": "Qué respondemos",
+      "ctaMessageHint": "Esta respuesta va bajo el comentario con la palabra clave, p. ej. un enlace o un aviso de que envías el material.",
+      "ctaDmHint": "Lo que envías tras su mensaje. Aún no leemos mensajes privados, así que esta parte la haces a mano.",
+      "ctaAutomation": "Al guardar, aparecerá una automatización para este video en Comunidad.",
+      "ctaOnVideoComment": "Comenta «{keyword}»",
+      "ctaOnVideoDm": "DM «{keyword}»"
     },
     "status": {
       "idea": "Idea",
@@ -1398,7 +1412,7 @@
       "posts": "Tus publicaciones"
     },
     "community": {
-      "sub": "Pega un comentario, recibe una respuesta con tu voz y convierte las buenas preguntas en videos.",
+      "sub": "Automatizaciones por palabra clave y los comentarios que las activaron.",
       "paste": "Comentario",
       "pasteHint": "Pega un comentario de cualquier plataforma.",
       "analyze": "Redactar respuesta",
@@ -1408,9 +1422,7 @@
       "copied": "Copiado",
       "toVideo": "Convertir en video",
       "added": "Añadido a tu contenido como guion de Pregunta + Respuesta.",
-      "empty": "Aún no hay comentarios",
-      "note": "Las etiquetas son sugerencias de la IA, no certezas. No se publica nada por ti.",
-      "importNote": "La importación automática de comentarios desde tus cuentas conectadas es el siguiente paso.",
+      "note": "Las etiquetas son sugerencias de la IA, no un juicio firme. Los borradores nunca se publican por ti.",
       "labels": {
         "question": "Pregunta",
         "lead": "Cliente potencial",
@@ -1420,7 +1432,48 @@
         "idea": "Idea de contenido",
         "spam": "Spam",
         "human": "Requiere tu atención"
-      }
+      },
+      "title": "Comunidad",
+      "check": "Revisar comentarios",
+      "checking": "Revisando…",
+      "checked": {
+        "ok": "Comentarios revisados.",
+        "notConfigured": "La publicación aún no está conectada, así que no hay de dónde leer comentarios.",
+        "failed": "No se pudieron leer algunos comentarios. Inténtalo de nuevo."
+      },
+      "automations": "Automatizaciones",
+      "automationsSub": "Cada contenido con CTA tiene aquí su regla: cuando alguien escribe la palabra clave, enviamos tu respuesta.",
+      "noRules": "Sin automatizaciones",
+      "noRulesBody": "Añade una CTA a un contenido, p. ej. «Comenta TEAM», y la regla aparecerá aquí.",
+      "goContent": "Ir a Contenido",
+      "state": {
+        "draft": "Esperando publicación",
+        "waiting": "Publicado, sin acceso a comentarios",
+        "active": "Activa",
+        "manual": "A mano"
+      },
+      "stateNote": {
+        "draft": "Empezará a funcionar cuando se publique el video.",
+        "waiting": "La plataforma no nos dio el identificador de la publicación, así que no se pueden leer los comentarios de este video. Respondes a mano.",
+        "active": "Los comentarios de este video se revisan cada vez que abres esta página.",
+        "manual": "Aún no leemos mensajes privados. Copias la respuesta y la envías tú."
+      },
+      "whenComment": "Cuando alguien comenta «{keyword}»",
+      "whenDm": "Cuando alguien envía un DM «{keyword}»",
+      "thenReply": "respondemos bajo el comentario",
+      "thenDm": "envías un mensaje",
+      "noMessage": "Falta el texto de la respuesta. Añádelo al editar el contenido.",
+      "auto": "Enviar la respuesta automáticamente",
+      "caught": "Comentarios detectados",
+      "caughtEmpty": "Aún no hemos detectado nada.",
+      "event": {
+        "sent": "Respuesta enviada",
+        "manual": "Para enviar a mano",
+        "failed": "No se pudo enviar"
+      },
+      "monitorNote": "Los comentarios se revisan cuando abres esta página o pulsas «Revisar comentarios». La revisión en segundo plano aún no funciona.",
+      "single": "Responder a un comentario suelto",
+      "singleSub": "¿Un comentario sin palabra clave? Pégalo y la IA redacta una respuesta en tu estilo y te dice si es tema para un video."
     },
     "analytics": {
       "sub": "Lo que has producido hasta ahora y cómo rinden tus publicaciones una vez publicadas.",

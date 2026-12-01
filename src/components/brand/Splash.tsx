@@ -1,8 +1,9 @@
 /**
  * Entrance shown while the app loads: the monogram assembles itself.
- * The "1" stands still; the person (head and a full dome of shoulders) walks
- * in from the right, and the part of the shoulders that reaches the "1" is
- * cut away, which leaves the quarter-circle body of the finished mark.
+ * A person (head and a full dome of shoulders) looks right and left, notices
+ * the "1" on the left and walks up to it; the part of the shoulders that
+ * reaches the "1" is cut away, which leaves the quarter-circle body of the
+ * finished mark.
  * Pure CSS, so it plays from the first paint and removes itself.
  */
 const ONE = "M121 11 L4 91 Q0 94 0 99 V130 Q0 136 6 136 H62 V260 Q62 266 68 266 H132 Q138 266 138 260 V18 Q138 8 128 8 Q124 8 121 11 Z";
@@ -23,7 +24,7 @@ export function Splash() {
         <path className="splash-one" fill="url(#splash-a)" d={ONE} />
         <g clipPath="url(#splash-cut)">
           <g className="splash-person">
-            <circle fill="url(#splash-a)" cx="218" cy="57" r="57" />
+            <circle className="splash-head" fill="url(#splash-a)" cx="218" cy="57" r="57" />
             <path className="splash-dome" fill="url(#splash-b)" d={DOME} />
             <path className="splash-body" fill="url(#splash-b)" d={BODY} />
           </g>

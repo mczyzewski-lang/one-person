@@ -139,12 +139,13 @@ export class UploadPostProvider implements SocialProvider {
    * `{ status: "in_progress" | "completed" | "failed", results: [{ platform, success, message }] }`.
    * A platform counts as published only when the whole job is completed and that platform succeeded.
    */
-  async getStatus(ref: { requestId?: string; jobId?: string }): Promise<PublishResult & { state: "pending" | "published" | "failed"; raw: { platform: string; success: boolean; message: string }[] }> {
+  async getStatus(ref: { requestId?: string; jobId?: string }): Promise<PublishResult & { state: "pending" | "published" | "failed"; raw: { platform: string; success: boolean; message: string; postId?: string }[] }> {
     const query: Record<string, string> = ref.requestId ? { request_id: ref.requestId } : { job_id: ref.jobId ?? "" };
-    const r = await this.call<{ status?: string; results?: { platform: SocialPlatform; success?: boolean; message?: string; error_message?: string }[] }>("/uploadposts/status", { query });
+    const r = await this.call<{ status?: string; results?: { platform: SocialPlatform; success?: boolean; message?: string; error_message?: string; post_id?: string | number; platform_post_id?: string | number; id?: string | number }[] }>("/uploadposts/status", { query });
     const done = r.status === "completed";
     const perPlatform: PublishResult["perPlatform"] = {};
-    const raw = (r.results ?? []).map((x) => ({ platform: x.platform, success: !!x.success, message: x.message ?? x.error_message ?? "" }));
+    // The post id field is NOT verified against a live account: we keep whichever of the likely names is present, or none.
+    const raw = (r.results ?? []).map((x) => { const pid = x.post_id ?? x.platform_post_id ?? x.id; return { platform: x.platform, success: !!x.success, message: x.message ?? x.error_message ?? "", ...(pid !== undefined && pid !== null && String(pid) ? { postId: String(pid).slice(0, 200) } : {}) }; });
     for (const x of r.results ?? []) {
       perPlatform[x.platform] = x.success === false ? { state: "failed", error: x.message ?? x.error_message } : done ? { state: "published" } : { state: "pending" };
     }

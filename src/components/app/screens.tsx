@@ -1,7 +1,8 @@
 "use client";
+import { normalizeKeyword } from "@/lib/social/automation";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Pencil, Plus, Scissors, Search, Trash2, Video } from "lucide-react";
+import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Pencil, Plus, Scissors, Search, Trash2, Video, Zap } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { targetMarkets } from "@/lib/config/site";
@@ -128,6 +129,7 @@ export function ContentScreen() {
                         <Badge>{it.format === "qa" ? t("content.formatQa") : t("content.formatHook")}</Badge>
                         {it.source === "sample" && <Badge tone="warn">{t("content.sourceSample")}</Badge>}
                         {it.source === "thoughts" && <Badge>{t("thoughts.sourceThoughts")}</Badge>}
+                        {it.cta && <Badge tone="brand">{t(it.cta.kind === "comment" ? "content.ctaOnVideoComment" : "content.ctaOnVideoDm", { keyword: it.cta.keyword })}</Badge>}
                         <span className="text-sm text-muted">{t("content.words", { count: wordCount(it.script) })} · {t("content.duration", { seconds: estSeconds(it.script) })} · {t("content.takes", { count: it.takes.length })}</span>
                       </div>
                       <h2 className="mt-2 text-lg font-semibold leading-tight">{it.title}</h2>
@@ -161,7 +163,7 @@ export function ContentScreen() {
 }
 
 /** How the headline and the captions will sit on the finished vertical video, in the brand's colours and caption style. */
-function VideoPreview({ label, note, headline, caption, brand }: { label: string; note: string; headline: string; caption: string; brand: BrandKit }) {
+function VideoPreview({ label, note, headline, caption, cta, brand }: { label: string; note: string; headline: string; caption: string; cta?: string; brand: BrandKit }) {
   const font = brand.font === "serif" ? "Georgia, serif" : brand.font === "mono" ? "ui-monospace, monospace" : "inherit";
   const text = brand.captionStyle === "bold" ? caption.toUpperCase() : caption;
   return (
@@ -178,6 +180,7 @@ function VideoPreview({ label, note, headline, caption, brand }: { label: string
               : <span className="text-white" style={{ WebkitTextStroke: brand.captionStyle === "bold" ? "4px #000" : "3px #000", paintOrder: "stroke fill" }}>{text}</span>}
           </p>
         )}
+        {cta && <p className="absolute inset-x-3 bottom-[7%] rounded-full bg-white px-2 py-1.5 text-center text-[12px] font-extrabold leading-tight text-[#12122b] shadow-lg" style={{ overflowWrap: "anywhere" }}>{cta}</p>}
       </div>
       <p className="mt-2 text-sm leading-snug text-muted">{note}</p>
     </aside>
@@ -194,6 +197,9 @@ function AddIdea({ onClose, item }: { onClose: () => void; item?: ContentItem })
   const [question, setQuestion] = useState(item?.question ?? "");
   const [script, setScript] = useState(item?.script ?? "");
   const [videoTitle, setVideoTitle] = useState(item?.videoTitle ?? "");
+  const [ctaKind, setCtaKind] = useState<"none" | "comment" | "dm">(item?.cta?.kind ?? "none");
+  const [keyword, setKeyword] = useState(item?.cta?.keyword ?? "");
+  const [ctaMessage, setCtaMessage] = useState(item?.cta?.message ?? "");
   const [err, setErr] = useState<{ title?: string; script?: string }>({});
   if (!ws) return null;
   const submit = (e: React.FormEvent) => {
@@ -203,7 +209,9 @@ function AddIdea({ onClose, item }: { onClose: () => void; item?: ContentItem })
     if (wordCount(script) < 3) er.script = t("errScript");
     setErr(er);
     if (Object.keys(er).length) return;
-    const fields = { title: title.trim(), videoTitle: videoTitle.trim() || undefined, format, question: format === "qa" ? question.trim() || undefined : undefined, script: script.trim() };
+    const key = normalizeKeyword(keyword);
+    const cta = ctaKind !== "none" && key.length >= 2 ? { kind: ctaKind, keyword: key, message: ctaMessage.trim().slice(0, 500), auto: item?.cta?.auto ?? true } : undefined;
+    const fields = { title: title.trim(), videoTitle: videoTitle.trim() || undefined, cta, format, question: format === "qa" ? question.trim() || undefined : undefined, script: script.trim() };
     if (item) {
       update((w) => ({ ...w, items: w.items.map((x) => {
         if (x.id !== item.id) return x;
@@ -237,12 +245,27 @@ function AddIdea({ onClose, item }: { onClose: () => void; item?: ContentItem })
         <Field label={t("scriptText")} htmlFor="idea-script" error={err.script}>
           <textarea id="idea-script" rows={6} value={script} onChange={(e) => setScript(e.target.value)} placeholder={t("scriptPlaceholder")} className={`${inputClass} py-3`} />
         </Field>
+        <fieldset className="rounded-card border border-line p-4">
+          <legend className="px-1 text-[15px] font-medium">{t("cta")}</legend>
+          <div className="grid grid-cols-3 gap-2">
+            {(["none", "comment", "dm"] as const).map((k) => (
+              <button key={k} type="button" aria-pressed={ctaKind === k} onClick={() => setCtaKind(k)} className={`min-h-12 rounded-control border px-2 text-[15px] font-medium ${ctaKind === k ? "border-brand bg-brand-soft text-brand-ink" : "border-line-strong"}`}>{t(`ctaKind.${k}`)}</button>
+            ))}
+          </div>
+          {ctaKind !== "none" && (
+            <div className="mt-3 space-y-3">
+              <Field label={t("ctaKeyword")} htmlFor="idea-cta-key" hint={t("ctaKeywordHint")}><input id="idea-cta-key" value={keyword} onChange={(e) => setKeyword(normalizeKeyword(e.target.value))} placeholder="TEAM" maxLength={20} className={`${inputClass} font-semibold uppercase tracking-wide`} /></Field>
+              <Field label={t("ctaMessage")} htmlFor="idea-cta-msg" hint={ctaKind === "comment" ? t("ctaMessageHint") : t("ctaDmHint")}><textarea id="idea-cta-msg" rows={2} value={ctaMessage} onChange={(e) => setCtaMessage(e.target.value)} maxLength={500} className={`${inputClass} py-3`} /></Field>
+              <p className="flex items-start gap-2 rounded-control bg-brand-soft/60 p-3 text-sm text-brand-ink"><Zap size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{t("ctaAutomation")}</p>
+            </div>
+          )}
+        </fieldset>
         <div className="flex gap-2">
           <Button type="submit">{tc("save")}</Button>
           <Button type="button" variant="ghost" onClick={onClose}>{tc("cancel")}</Button>
         </div>
       </form>
-      <VideoPreview label={t("preview")} note={t("previewNote")} headline={videoTitle.trim() || (format === "qa" && question.trim() ? question.trim() : title.trim()) || t("videoTitle")} caption={script.trim().split(/\s+/).slice(0, 3).join(" ")} brand={ws.brandKit} />
+      <VideoPreview label={t("preview")} note={t("previewNote")} headline={videoTitle.trim() || (format === "qa" && question.trim() ? question.trim() : title.trim()) || t("videoTitle")} caption={script.trim().split(/\s+/).slice(0, 3).join(" ")} cta={ctaKind !== "none" && normalizeKeyword(keyword).length >= 2 ? t(ctaKind === "comment" ? "ctaOnVideoComment" : "ctaOnVideoDm", { keyword: normalizeKeyword(keyword) }) : ""} brand={ws.brandKit} />
       </div>
     </Card>
   );

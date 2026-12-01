@@ -1,12 +1,13 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, Check, Copy, ExternalLink, Inbox, RefreshCw, Search, Send, Sparkles, Trash2, Video } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Copy, ExternalLink, RefreshCw, Search, Send, Sparkles, Trash2, Video, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Badge, Card, EmptyState, Field, Notice, inputClass } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
-import { useWorkspace, updateWorkspace, applyServerFields, uid, type CommentLabel, type ContentItem, type InboxComment, type Publication, type Research } from "@/lib/store/workspace";
+import { useWorkspace, updateWorkspace, applyServerFields, uid, type AutomationEvent, type CommentLabel, type ContentItem, type InboxComment, type Publication, type Research } from "@/lib/store/workspace";
+import { rulesOf, type RuleState } from "@/lib/social/automation";
 import { loadTake } from "@/lib/store/media";
 import { balance } from "@/lib/credits/ledger";
 import { operationPricing } from "@/lib/credits/pricing";
@@ -281,6 +282,20 @@ export function CommunityScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AiError | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [checked, setChecked] = useState<"ok" | "notConfigured" | "failed" | null>(null);
+  // Comments are read when this screen opens and on request; there is no background worker yet.
+  const check = useCallback(async (quiet = false) => {
+    setChecking(true);
+    try {
+      const res = await fetch("/api/social/comments", { method: "POST" });
+      const d = (await res.json().catch(() => ({}))) as { automationLog?: AutomationEvent[]; configured?: boolean; failed?: boolean };
+      applyServerFields({ automationLog: d.automationLog });
+      if (!quiet) setChecked(!res.ok || d.failed ? "failed" : d.configured === false ? "notConfigured" : "ok");
+    } catch { if (!quiet) setChecked("failed"); }
+    finally { setChecking(false); }
+  }, []);
+  useEffect(() => { void Promise.resolve().then(() => check(true)); }, [check]);
   if (!ws) return null;
   const comments = ws.comments ?? [];
   const tones: Record<CommentLabel, "ok" | "brand" | "warn" | "neutral"> = { question: "brand", lead: "ok", objection: "warn", positive: "ok", negative: "warn", idea: "brand", spam: "neutral", human: "warn" };
@@ -307,9 +322,56 @@ export function CommunityScreen() {
     updateWorkspace((w) => ({ ...w, items: [item, ...w.items], comments: (w.comments ?? []).map((x) => (x.id === c.id ? { ...x, usedForVideo: true } : x)) }));
   };
 
+  const rules = rulesOf(ws.items, ws.publications ?? []);
+  const log = ws.automationLog ?? [];
+  const stateTone: Record<RuleState, "ok" | "brand" | "warn" | "neutral"> = { active: "ok", draft: "neutral", waiting: "warn", manual: "warn" };
+  const setAuto = (itemId: string, auto: boolean) => update((w) => ({ ...w, items: w.items.map((i) => (i.id === itemId && i.cta ? { ...i, cta: { ...i.cta, auto } } : i)) }));
+
   return (
     <>
-      <PageTitle title={t("reply")} sub={t("sub")} />
+      <PageTitle title={t("title")} sub={t("sub")} action={<Button variant="secondary" onClick={() => void check()} disabled={checking} aria-busy={checking}><RefreshCw size={18} className={checking ? "animate-spin" : ""} aria-hidden="true" />{checking ? t("checking") : t("check")}</Button>} />
+      {checked && <div className="mb-4"><Notice tone={checked === "ok" ? "info" : "warn"}>{t(`checked.${checked}`)}</Notice></div>}
+
+      <h2 className="mb-1 text-xl font-semibold">{t("automations")}</h2>
+      <p className="mb-3 text-[15px] text-muted">{t("automationsSub")}</p>
+      {rules.length === 0 ? <EmptyState icon={<Zap size={32} />} title={t("noRules")} body={t("noRulesBody")} action={<Link href="/app/content" className="font-semibold text-brand-ink underline">{t("goContent")}</Link>} /> : (
+        <ul className="space-y-3">
+          {rules.map((r) => (
+            <li key={r.itemId}>
+              <Card className="p-4 sm:p-5">
+                <div className="flex flex-wrap items-center gap-2"><Badge tone={stateTone[r.state]}>{t(`state.${r.state}`)}</Badge><span className="text-sm text-muted">{r.title}</span></div>
+                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[17px] font-semibold leading-snug">
+                  <span>{t(r.kind === "comment" ? "whenComment" : "whenDm", { keyword: r.keyword })}</span><ArrowRight size={18} className="text-brand-ink" aria-hidden="true" /><span>{t(r.kind === "comment" ? "thenReply" : "thenDm")}</span>
+                </p>
+                {r.message ? <p className="mt-2 rounded-control bg-subtle p-3 text-[15px] leading-relaxed">{r.message}</p> : <p className="mt-2 text-sm text-warn">{t("noMessage")}</p>}
+                <p className="mt-2 text-sm text-muted">{t(`stateNote.${r.state}`)}</p>
+                {r.kind === "comment" && (
+                  <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-[15px] font-medium">
+                    <input type="checkbox" checked={r.auto} onChange={(e) => setAuto(r.itemId, e.target.checked)} className="size-5 accent-[var(--brand)]" />{t("auto")}
+                  </label>
+                )}
+              </Card>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h2 className={h2}>{t("caught")}</h2>
+      {log.length === 0 ? <p className="text-[15px] text-muted">{t("caughtEmpty")}</p> : (
+        <ul className="space-y-2">
+          {log.map((e) => (
+            <li key={e.id} className="rounded-card border border-line bg-surface p-3 text-[15px]">
+              <div className="flex flex-wrap items-center gap-2"><Badge tone={e.status === "sent" ? "ok" : "warn"}>{t(`event.${e.status}`)}</Badge><span className="text-sm text-muted">{PLATFORM_NAMES[e.platform] ?? e.platform}{e.author ? ` · ${e.author}` : ""}</span></div>
+              <p className="mt-1.5 border-l-2 border-line pl-3 text-muted">{e.text}</p>
+              {e.status !== "sent" && e.message && <Button variant="secondary" className="mt-2" onClick={() => void navigator.clipboard?.writeText(e.message).then(() => setCopied(e.id)).catch(() => {})}>{copied === e.id ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}{copied === e.id ? t("copied") : t("copy")}</Button>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 text-sm text-muted">{t("monitorNote")}</p>
+
+      <h2 className={h2}>{t("single")}</h2>
+      <p className="mb-3 text-[15px] text-muted">{t("singleSub")}</p>
       <Card className="mb-4 p-5">
         <form onSubmit={analyze}>
           <Field label={t("paste")} htmlFor="cm-text" hint={t("pasteHint")}>
@@ -319,8 +381,8 @@ export function CommunityScreen() {
           <Button type="submit" className="mt-3" disabled={busy || text.trim().length < 3} aria-busy={busy}><Sparkles size={18} aria-hidden="true" />{busy ? t("analyzing") : t("analyze")}</Button>
         </form>
       </Card>
-      <p className="mb-4 text-sm text-muted">{t("note")} {t("importNote")}</p>
-      {comments.length === 0 ? <EmptyState icon={<Inbox size={32} />} title={t("empty")} /> : (
+      <p className="mb-4 text-sm text-muted">{t("note")}</p>
+      {comments.length > 0 && (
         <ul className="space-y-3">
           {comments.map((c) => (
             <li key={c.id}>

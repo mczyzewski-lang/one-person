@@ -28,11 +28,18 @@ export interface TakeMeta {
   edited?: boolean;
 }
 
+/** `auto`: reply with `message` without asking, once the video is published and comments can be read. */
+export interface ContentCta { kind: "comment" | "dm"; keyword: string; message: string; auto: boolean }
+/** A comment that triggered an automation. `manual`: we could not send the reply ourselves. */
+export interface AutomationEvent { id: string; itemId: string; platform: string; author: string | null; text: string; at: string; message: string; status: "sent" | "manual" | "failed" }
+
 export interface ContentItem {
   id: string;
   title: string;
   /** Headline shown on the first seconds of the video; falls back to the title. */
   videoTitle?: string;
+  /** What the viewer is asked to do at the end. A keyword turns into a comment automation in Community. */
+  cta?: ContentCta;
   format: ContentFormat;
   question?: string;
   script: string;
@@ -80,7 +87,7 @@ export interface BrandKit { primary: string; accent: string; font: "sans" | "ser
 
 export interface ResearchInsight { topic: string; problem: string; angle: string; kind: "fact" | "hypothesis"; evidence: string; sourceUrl: string; sourceDate: string; format: "hook" | "qa" }
 export interface Research { runAt: string; webSearch: boolean; insights: ResearchInsight[]; competitors: { name: string; url: string; why: string }[]; questions: string[] }
-export interface Publication { id: string; itemId: string; title: string; description: string; platforms: string[]; scheduledAt: string | null; createdAt: string; status: "pending" | "scheduled" | "published" | "failed"; requestId: string | null; jobId: string | null; results: { platform: string; success: boolean; message: string }[] }
+export interface Publication { id: string; itemId: string; title: string; description: string; platforms: string[]; scheduledAt: string | null; createdAt: string; status: "pending" | "scheduled" | "published" | "failed"; requestId: string | null; jobId: string | null; results: { platform: string; success: boolean; message: string; postId?: string }[] }
 /** `usedAt` is set once the note has been turned into scripts; it stays in the log as context. */
 export interface ThoughtNote { id: string; text: string; createdAt: string; usedAt?: string }
 export type CommentLabel = "question" | "lead" | "objection" | "positive" | "negative" | "idea" | "spam" | "human";
@@ -100,6 +107,8 @@ export interface Workspace {
   attribution: Attribution | null;
   research?: Research;
   publications?: Publication[];
+  /** Server-owned: comments matched by automations. */
+  automationLog?: AutomationEvent[];
   comments?: InboxComment[];
   /** Thoughts log: dictated or typed notes. All of them are extra context for the AI team. */
   thoughts?: ThoughtNote[];
@@ -164,7 +173,7 @@ export function updateWorkspace(fn: (ws: Workspace) => Workspace) {
 }
 
 /** Merges fields the server owns (research, publications, ledger) into the local copy without saving them back. */
-export function applyServerFields(fields: Partial<Pick<Workspace, "research" | "publications" | "ledger">>) {
+export function applyServerFields(fields: Partial<Pick<Workspace, "research" | "publications" | "ledger" | "automationLog">>) {
   if (!current) return;
   const clean = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
   current = { ...current, ...clean };

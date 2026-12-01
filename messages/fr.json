@@ -1062,7 +1062,21 @@
       "videoTitle": "Titre dans la vidéo",
       "videoTitleHint": "S’affiche dans les premières secondes de la vidéo. Laissez vide pour utiliser le titre. Vous pouvez aussi le modifier dans l’éditeur.",
       "preview": "Aperçu",
-      "previewNote": "Voici à quoi ressembleront le titre et les sous-titres dans la vidéo, aux couleurs de votre marque."
+      "previewNote": "Voici à quoi ressembleront le titre et les sous-titres dans la vidéo, aux couleurs de votre marque.",
+      "cta": "Appel à l’action (CTA)",
+      "ctaKind": {
+        "none": "Sans CTA",
+        "comment": "Commenter un mot",
+        "dm": "Envoyer un DM"
+      },
+      "ctaKeyword": "Mot-clé",
+      "ctaKeywordHint": "Un mot sans accent, p. ex. TEAM. Le spectateur l’écrit en commentaire ou en message.",
+      "ctaMessage": "Ce que nous répondons",
+      "ctaMessageHint": "Cette réponse est publiée sous le commentaire contenant le mot-clé, p. ex. un lien ou l’annonce de l’envoi.",
+      "ctaDmHint": "Ce que vous envoyez après son message. Nous ne lisons pas encore les messages privés : cette partie se fait à la main.",
+      "ctaAutomation": "Après l’enregistrement, une automatisation pour cette vidéo apparaît dans Communauté.",
+      "ctaOnVideoComment": "Commentez « {keyword} »",
+      "ctaOnVideoDm": "DM « {keyword} »"
     },
     "status": {
       "idea": "Idée",
@@ -1398,7 +1412,7 @@
       "posts": "Vos publications"
     },
     "community": {
-      "sub": "Collez un commentaire, obtenez une réponse dans votre style et transformez les bonnes questions en vidéos.",
+      "sub": "Automatisations par mot-clé et commentaires qui les ont déclenchées.",
       "paste": "Commentaire",
       "pasteHint": "Collez un commentaire provenant de n’importe quelle plateforme.",
       "analyze": "Rédiger une réponse",
@@ -1408,9 +1422,7 @@
       "copied": "Copié",
       "toVideo": "Transformer en vidéo",
       "added": "Ajouté à votre contenu sous forme de script Question + Réponse.",
-      "empty": "Aucun commentaire pour l’instant",
-      "note": "Les étiquettes sont des suggestions de l’IA, pas des certitudes. Rien n’est publié à votre place.",
-      "importNote": "L’import automatique des commentaires depuis vos comptes connectés est la prochaine étape.",
+      "note": "Les étiquettes sont des suggestions de l’IA, pas un jugement sûr. Les brouillons ne sont jamais publiés à votre place.",
       "labels": {
         "question": "Question",
         "lead": "Prospect potentiel",
@@ -1420,7 +1432,48 @@
         "idea": "Idée de contenu",
         "spam": "Spam",
         "human": "Demande votre attention"
-      }
+      },
+      "title": "Communauté",
+      "check": "Vérifier les commentaires",
+      "checking": "Vérification…",
+      "checked": {
+        "ok": "Commentaires vérifiés.",
+        "notConfigured": "La publication n’est pas encore connectée : aucun commentaire à lire.",
+        "failed": "Certains commentaires n’ont pas pu être lus. Réessayez."
+      },
+      "automations": "Automatisations",
+      "automationsSub": "Chaque contenu avec un CTA a sa règle ici : quand quelqu’un écrit le mot-clé, nous envoyons votre réponse.",
+      "noRules": "Aucune automatisation",
+      "noRulesBody": "Ajoutez un CTA à un contenu, p. ex. « Commentez TEAM », et la règle apparaîtra ici.",
+      "goContent": "Aller aux Contenus",
+      "state": {
+        "draft": "En attente de publication",
+        "waiting": "Publié, pas d’accès aux commentaires",
+        "active": "Active",
+        "manual": "À la main"
+      },
+      "stateNote": {
+        "draft": "Elle démarre dès que la vidéo est publiée.",
+        "waiting": "La plateforme n’a pas fourni l’identifiant de la publication : les commentaires de cette vidéo ne peuvent pas être lus. Vous répondez à la main.",
+        "active": "Les commentaires de cette vidéo sont vérifiés à chaque ouverture de cette page.",
+        "manual": "Nous ne lisons pas encore les messages privés. Vous copiez la réponse et l’envoyez vous-même."
+      },
+      "whenComment": "Quand quelqu’un commente « {keyword} »",
+      "whenDm": "Quand quelqu’un envoie un DM « {keyword} »",
+      "thenReply": "nous répondons sous le commentaire",
+      "thenDm": "vous envoyez un message",
+      "noMessage": "Pas de texte de réponse. Ajoutez-le en modifiant le contenu.",
+      "auto": "Envoyer la réponse automatiquement",
+      "caught": "Commentaires détectés",
+      "caughtEmpty": "Rien de détecté pour l’instant.",
+      "event": {
+        "sent": "Réponse envoyée",
+        "manual": "À envoyer à la main",
+        "failed": "Envoi impossible"
+      },
+      "monitorNote": "Les commentaires sont vérifiés à l’ouverture de cette page ou en appuyant sur « Vérifier les commentaires ». La vérification en arrière-plan ne fonctionne pas encore.",
+      "single": "Répondre à un commentaire isolé",
+      "singleSub": "Un commentaire sans mot-clé ? Collez-le : l’IA rédige une réponse dans votre style et vous dit si c’est un sujet de vidéo."
     },
     "analytics": {
       "sub": "Ce que vous avez produit jusqu’ici et les performances de vos publications une fois en ligne.",

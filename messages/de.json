@@ -1062,7 +1062,21 @@
       "videoTitle": "Titel im Video",
       "videoTitleHint": "Erscheint in den ersten Sekunden des Videos. Leer lassen, um den Titel zu verwenden. Du kannst ihn auch im Editor ändern.",
       "preview": "Vorschau",
-      "previewNote": "So sehen Titel und Untertitel im Video aus, in deinen Markenfarben."
+      "previewNote": "So sehen Titel und Untertitel im Video aus, in deinen Markenfarben.",
+      "cta": "Handlungsaufforderung (CTA)",
+      "ctaKind": {
+        "none": "Ohne CTA",
+        "comment": "Wort kommentieren",
+        "dm": "DM senden"
+      },
+      "ctaKeyword": "Schlüsselwort",
+      "ctaKeywordHint": "Ein Wort ohne Sonderzeichen, z. B. TEAM. Zuschauer schreiben es in einen Kommentar oder eine Nachricht.",
+      "ctaMessage": "Was wir antworten",
+      "ctaMessageHint": "Diese Antwort erscheint unter einem Kommentar mit dem Schlüsselwort, z. B. ein Link oder der Hinweis, dass du das Material schickst.",
+      "ctaDmHint": "Was du nach der Nachricht schickst. Private Nachrichten lesen wir noch nicht, diesen Teil erledigst du von Hand.",
+      "ctaAutomation": "Nach dem Speichern erscheint unter Community eine Automatisierung für dieses Video.",
+      "ctaOnVideoComment": "Kommentiere „{keyword}“",
+      "ctaOnVideoDm": "DM „{keyword}“"
     },
     "status": {
       "idea": "Idee",
@@ -1398,7 +1412,7 @@
       "posts": "Deine Beiträge"
     },
     "community": {
-      "sub": "Füge einen Kommentar ein, erhalte eine Antwort in deinem Ton und mach aus guten Fragen Videos.",
+      "sub": "Schlüsselwort-Automatisierungen und die Kommentare, die sie ausgelöst haben.",
       "paste": "Kommentar",
       "pasteHint": "Füge einen Kommentar von einer beliebigen Plattform ein.",
       "analyze": "Antwort entwerfen",
@@ -1408,9 +1422,7 @@
       "copied": "Kopiert",
       "toVideo": "In Video umwandeln",
       "added": "Als Skript im Format Frage + Antwort zu deinem Content hinzugefügt.",
-      "empty": "Noch keine Kommentare",
-      "note": "Labels sind KI-Vorschläge und nicht sicher. Es wird nichts für dich gepostet.",
-      "importNote": "Der automatische Import von Kommentaren aus deinen verbundenen Konten ist der nächste Schritt.",
+      "note": "Labels sind KI-Vorschläge, kein sicheres Urteil. Entwürfe werden nie für dich gepostet.",
       "labels": {
         "question": "Frage",
         "lead": "Potenzieller Lead",
@@ -1420,7 +1432,48 @@
         "idea": "Content-Idee",
         "spam": "Spam",
         "human": "Braucht deine Aufmerksamkeit"
-      }
+      },
+      "title": "Community",
+      "check": "Kommentare prüfen",
+      "checking": "Prüfe…",
+      "checked": {
+        "ok": "Kommentare geprüft.",
+        "notConfigured": "Die Veröffentlichung ist noch nicht verbunden, daher gibt es keine Kommentare zu lesen.",
+        "failed": "Einige Kommentare konnten nicht gelesen werden. Versuch es erneut."
+      },
+      "automations": "Automatisierungen",
+      "automationsSub": "Jeder Inhalt mit CTA bekommt hier seine Regel: Schreibt jemand das Schlüsselwort, senden wir deine Antwort.",
+      "noRules": "Keine Automatisierungen",
+      "noRulesBody": "Füge einem Inhalt eine CTA hinzu, z. B. „Kommentiere TEAM“, dann erscheint die Regel hier.",
+      "goContent": "Zu den Inhalten",
+      "state": {
+        "draft": "Wartet auf Veröffentlichung",
+        "waiting": "Veröffentlicht, kein Zugriff auf Kommentare",
+        "active": "Aktiv",
+        "manual": "Von Hand"
+      },
+      "stateNote": {
+        "draft": "Startet, sobald das Video veröffentlicht ist.",
+        "waiting": "Die Plattform hat keine Beitrags-ID geliefert, daher können Kommentare unter diesem Video nicht gelesen werden. Du antwortest von Hand.",
+        "active": "Kommentare unter diesem Video werden bei jedem Öffnen dieser Seite geprüft.",
+        "manual": "Private Nachrichten lesen wir noch nicht. Du kopierst die Antwort und sendest sie selbst."
+      },
+      "whenComment": "Wenn jemand „{keyword}“ kommentiert",
+      "whenDm": "Wenn jemand per DM „{keyword}“ schreibt",
+      "thenReply": "antworten wir unter dem Kommentar",
+      "thenDm": "sendest du eine Nachricht",
+      "noMessage": "Kein Antworttext. Ergänze ihn beim Bearbeiten des Inhalts.",
+      "auto": "Antwort automatisch senden",
+      "caught": "Erfasste Kommentare",
+      "caughtEmpty": "Noch nichts erfasst.",
+      "event": {
+        "sent": "Antwort gesendet",
+        "manual": "Von Hand senden",
+        "failed": "Senden fehlgeschlagen"
+      },
+      "monitorNote": "Kommentare werden geprüft, wenn du diese Seite öffnest oder „Kommentare prüfen“ drückst. Eine Prüfung im Hintergrund gibt es noch nicht.",
+      "single": "Auf einen einzelnen Kommentar antworten",
+      "singleSub": "Ein Kommentar ohne Schlüsselwort? Füge ihn ein: Die KI entwirft eine Antwort in deinem Stil und sagt dir, ob daraus ein Video werden kann."
     },
     "analytics": {
       "sub": "Was du bisher produziert hast und wie deine Beiträge laufen, sobald sie live sind.",

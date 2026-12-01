@@ -1062,7 +1062,21 @@
       "videoTitle": "Title in the video",
       "videoTitleHint": "Shown in the first seconds of the video. Leave it empty to use the title. You can also change it in the editor.",
       "preview": "Preview",
-      "previewNote": "This is how the title and captions will look on the video, in your brand colours."
+      "previewNote": "This is how the title and captions will look on the video, in your brand colours.",
+      "cta": "Call to action (CTA)",
+      "ctaKind": {
+        "none": "No CTA",
+        "comment": "Comment a word",
+        "dm": "Send a DM"
+      },
+      "ctaKeyword": "Keyword",
+      "ctaKeywordHint": "One word without accents, e.g. TEAM. The viewer types it in a comment or a message.",
+      "ctaMessage": "What we reply",
+      "ctaMessageHint": "This reply goes under a comment with the keyword, e.g. a link or a note that you are sending the material.",
+      "ctaDmHint": "What you send after their message. We do not read private messages yet, so you handle this part by hand.",
+      "ctaAutomation": "After saving, an automation for this video appears in Community.",
+      "ctaOnVideoComment": "Comment “{keyword}”",
+      "ctaOnVideoDm": "DM “{keyword}”"
     },
     "status": {
       "idea": "Idea",
@@ -1398,7 +1412,7 @@
       "posts": "Your posts"
     },
     "community": {
-      "sub": "Paste a comment, get a reply in your voice and turn good questions into videos.",
+      "sub": "Keyword automations and the comments that triggered them.",
       "paste": "Comment",
       "pasteHint": "Paste a comment from any platform.",
       "analyze": "Draft a reply",
@@ -1408,9 +1422,7 @@
       "copied": "Copied",
       "toVideo": "Turn into a video",
       "added": "Added to your content as a Question + Answer script.",
-      "empty": "No comments yet",
-      "note": "Labels are AI suggestions, not certain. Nothing is posted for you.",
-      "importNote": "Automatic import of comments from your connected accounts is the next step.",
+      "note": "Labels are AI suggestions, not a firm judgement. Drafts are never posted for you.",
       "labels": {
         "question": "Question",
         "lead": "Potential lead",
@@ -1420,7 +1432,48 @@
         "idea": "Content idea",
         "spam": "Spam",
         "human": "Needs your attention"
-      }
+      },
+      "title": "Community",
+      "check": "Check comments",
+      "checking": "Checking…",
+      "checked": {
+        "ok": "Comments checked.",
+        "notConfigured": "Publishing is not connected yet, so there is nowhere to read comments from.",
+        "failed": "Some comments could not be read. Try again."
+      },
+      "automations": "Automations",
+      "automationsSub": "Every piece of content with a CTA gets its rule here: when someone types the keyword, we send your reply.",
+      "noRules": "No automations",
+      "noRulesBody": "Add a CTA to a piece of content, e.g. “Comment TEAM”, and the rule will appear here.",
+      "goContent": "Go to Content",
+      "state": {
+        "draft": "Waiting for publication",
+        "waiting": "Published, no access to comments",
+        "active": "Active",
+        "manual": "Handled by hand"
+      },
+      "stateNote": {
+        "draft": "It starts working once the video is published.",
+        "waiting": "The platform did not give us a post id, so comments under this video cannot be read. You reply by hand.",
+        "active": "Comments under this video are checked every time you open this page.",
+        "manual": "We do not read private messages yet. You copy the reply and send it yourself."
+      },
+      "whenComment": "When someone comments “{keyword}”",
+      "whenDm": "When someone sends a DM “{keyword}”",
+      "thenReply": "we reply under the comment",
+      "thenDm": "you send a message",
+      "noMessage": "No reply text. Add it by editing the content.",
+      "auto": "Send the reply automatically",
+      "caught": "Caught comments",
+      "caughtEmpty": "Nothing caught yet.",
+      "event": {
+        "sent": "Reply sent",
+        "manual": "To send by hand",
+        "failed": "Could not send"
+      },
+      "monitorNote": "Comments are checked when you open this page or press “Check comments”. Background checking does not work yet.",
+      "single": "Reply to a single comment",
+      "singleSub": "Got a comment without a keyword? Paste it and AI drafts a reply in your style and tells you whether it is a topic for a video."
     },
     "analytics": {
       "sub": "What you produced so far, and how your posts perform once they are live.",
