@@ -28,9 +28,9 @@ const pos = (i: number) => {
 type Scene = "title" | "promise" | "teaser" | "approve" | "research" | "content" | "publishing" | "brain" | "cut-typing" | "outro";
 type CardId = "site" | "thoughts" | "research" | "script" | "prompter" | "editor" | "calendar" | "comment" | "next";
 export type FilmLang = "en" | "pl";
-interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number }[] }
+interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number; caps?: [number, number, string][] }[] }
 /** One timeline per language: the picture is the same, the beat lengths follow each voice-over. */
-const FILMS: Record<FilmLang, Film> = { en: filmEn as Film, pl: filmPl as Film };
+const FILMS: Record<FilmLang, Film> = { en: filmEn as unknown as Film, pl: filmPl as unknown as Film };
 const sceneEndOf = (f: Film, i: number) => (i + 1 < f.beats.length ? f.beats[i + 1].start : f.end);
 const beatAtOf = (f: Film, t: number) => Math.max(0, f.beats.findLastIndex((b) => t >= b.start - 0.1));
 
@@ -104,19 +104,13 @@ function target(f: Film, i: number, local: number) {
   return { x: W / 2, y: H / 2, s: 1, rx: 0 };
 }
 
-/** Captions: one to three words at a time, timed across the beat by text length. */
+/**
+ * Captions: one to three words at a time. Their times are prepared with the voice-over: sentences are placed
+ * between the pauses found in the recording, and words inside a sentence are spread by syllable count.
+ */
 function captionAt(f: Film, t: number) {
-  const i = beatAtOf(f, t), b = f.beats[i];
-  if (t < b.start || t > b.start + b.dur + 0.15) return "";
-  const chunks: string[] = [];
-  let cur: string[] = [];
-  for (const w of b.text.split(" ")) { cur.push(w); if (cur.length === 3 || /[.,:?!]$/.test(w)) { chunks.push(cur.join(" ")); cur = []; } }
-  if (cur.length) chunks.push(cur.join(" "));
-  const total = chunks.reduce((n, c) => n + c.length + 2, 0);
-  let acc = 0;
-  const at = ((t - b.start) / b.dur) * total;
-  for (const c of chunks) { acc += c.length + 2; if (at <= acc) return c; }
-  return chunks[chunks.length - 1];
+  const b = f.beats[beatAtOf(f, t)];
+  return b.caps?.find((c) => t >= c[0] && t < c[1])?.[2] ?? "";
 }
 
 const card = "w-[78%] rounded-[14px] border border-[#dcdcea] bg-white p-3 text-left text-[#12122b] shadow-[0_18px_40px_-12px_rgba(18,18,43,0.45)]";

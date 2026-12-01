@@ -5,61 +5,351 @@
    "scene": "title",
    "text": "Zbudowałem zespół AI do social mediów dla jednoosobowej firmy. Bez żadnego pracownika.",
    "start": 0.2,
-   "dur": 5.71
+   "dur": 5.71,
+   "caps": [
+    [
+     0.2,
+     1.55,
+     "Zbudowałem zespół AI"
+    ],
+    [
+     1.55,
+     2.74,
+     "do social mediów"
+    ],
+    [
+     2.74,
+     4.54,
+     "dla jednoosobowej firmy."
+    ],
+    [
+     4.54,
+     6.03,
+     "Bez żadnego pracownika."
+    ]
+   ]
   },
   {
    "scene": "promise",
    "text": "Zdobywasz klientów z publikacji, a twoja część zajmuje około godziny w tygodniu.",
    "start": 6.11,
-   "dur": 4.88
+   "dur": 4.88,
+   "caps": [
+    [
+     6.11,
+     7.18,
+     "Zdobywasz klientów z"
+    ],
+    [
+     7.18,
+     7.93,
+     "publikacji,"
+    ],
+    [
+     7.93,
+     8.68,
+     "a twoja część"
+    ],
+    [
+     8.68,
+     10.24,
+     "zajmuje około godziny"
+    ],
+    [
+     10.24,
+     11.11,
+     "w tygodniu."
+    ]
+   ]
   },
   {
    "scene": "teaser",
    "text": "Wygląda na skomplikowane. Nie jest. Mówisz, nagrywasz, zatwierdzasz.",
    "start": 11.19,
-   "dur": 4.75
+   "dur": 4.75,
+   "caps": [
+    [
+     11.19,
+     13.02,
+     "Wygląda na skomplikowane."
+    ],
+    [
+     13.02,
+     13.91,
+     "Nie jest."
+    ],
+    [
+     13.91,
+     14.4,
+     "Mówisz,"
+    ],
+    [
+     14.4,
+     15.07,
+     "nagrywasz,"
+    ],
+    [
+     15.07,
+     16.06,
+     "zatwierdzasz."
+    ]
+   ]
   },
   {
    "scene": "approve",
    "text": "Nic nie wychodzi do sieci, dopóki nie klikniesz „Akceptuj”.",
    "start": 16.15,
-   "dur": 3.48
+   "dur": 3.48,
+   "caps": [
+    [
+     16.15,
+     17.13,
+     "Nic nie wychodzi"
+    ],
+    [
+     17.13,
+     17.82,
+     "do sieci,"
+    ],
+    [
+     17.82,
+     19.09,
+     "dopóki nie klikniesz"
+    ],
+    [
+     19.09,
+     19.75,
+     "„Akceptuj”."
+    ]
+   ]
   },
   {
    "scene": "research",
    "text": "Moduł pierwszy: research. Sprawdza, o co twoi odbiorcy pytają w kółko. Pierwsze scenariusze masz w około minutę.",
    "start": 19.83,
-   "dur": 7.36
+   "dur": 7.36,
+   "caps": [
+    [
+     19.83,
+     20.99,
+     "Moduł pierwszy:"
+    ],
+    [
+     20.99,
+     21.98,
+     "research."
+    ],
+    [
+     21.98,
+     22.37,
+     "Sprawdza,"
+    ],
+    [
+     22.37,
+     23.07,
+     "o co twoi"
+    ],
+    [
+     23.07,
+     24.22,
+     "odbiorcy pytają w"
+    ],
+    [
+     24.22,
+     24.98,
+     "kółko."
+    ],
+    [
+     24.98,
+     26.29,
+     "Pierwsze scenariusze masz"
+    ],
+    [
+     26.29,
+     27.31,
+     "w około minutę."
+    ]
+   ]
   },
   {
    "scene": "content",
    "text": "Moduł drugi: treści. Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie.",
    "start": 27.39,
-   "dur": 7.66
+   "dur": 7.66,
+   "caps": [
+    [
+     27.39,
+     28.5,
+     "Moduł drugi:"
+    ],
+    [
+     28.5,
+     29.43,
+     "treści."
+    ],
+    [
+     29.43,
+     30.32,
+     "Czytasz z promptera,"
+    ],
+    [
+     30.32,
+     31.36,
+     "który podąża za"
+    ],
+    [
+     31.36,
+     32.5,
+     "twoim głosem."
+    ],
+    [
+     32.5,
+     33.46,
+     "Napisy i tytuły"
+    ],
+    [
+     33.46,
+     35.17,
+     "dodają się automatycznie."
+    ]
+   ]
   },
   {
    "scene": "publishing",
    "text": "Moduł trzeci: publikacja. Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz.",
    "start": 35.25,
-   "dur": 5.89
+   "dur": 5.89,
+   "caps": [
+    [
+     35.25,
+     36.4,
+     "Moduł trzeci:"
+    ],
+    [
+     36.4,
+     37.58,
+     "publikacja."
+    ],
+    [
+     37.58,
+     38.89,
+     "Wybierasz platformy i"
+    ],
+    [
+     38.89,
+     39.44,
+     "godzinę,"
+    ],
+    [
+     39.44,
+     40.29,
+     "a film wychodzi,"
+    ],
+    [
+     40.29,
+     41.26,
+     "gdy zatwierdzisz."
+    ]
+   ]
   },
   {
    "scene": "brain",
    "text": "Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną.",
    "start": 41.34,
-   "dur": 5.0
+   "dur": 5.0,
+   "caps": [
+    [
+     41.34,
+     42.24,
+     "Jeden mózg uczy"
+    ],
+    [
+     42.24,
+     43.15,
+     "się na twoich"
+    ],
+    [
+     43.15,
+     43.73,
+     "wynikach,"
+    ],
+    [
+     43.73,
+     45.11,
+     "więc każda publikacja"
+    ],
+    [
+     45.11,
+     46.46,
+     "poprawia następną."
+    ]
+   ]
   },
   {
    "scene": "cut-typing",
    "text": "Jedna osoba, zero pracowników,",
    "start": 46.53,
-   "dur": 2.27
+   "dur": 2.27,
+   "caps": [
+    [
+     46.53,
+     47.57,
+     "Jedna osoba,"
+    ],
+    [
+     47.57,
+     48.92,
+     "zero pracowników,"
+    ]
+   ]
   },
   {
    "scene": "outro",
    "text": "cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i 14 dni za darmo.",
    "start": 49.0,
-   "dur": 6.5
+   "dur": 6.5,
+   "caps": [
+    [
+     49.0,
+     49.99,
+     "cały zespół social"
+    ],
+    [
+     49.99,
+     50.81,
+     "media."
+    ],
+    [
+     50.81,
+     51.97,
+     "Napisz w komentarzu"
+    ],
+    [
+     51.97,
+     52.43,
+     "TEAM,"
+    ],
+    [
+     52.43,
+     53.24,
+     "a wyślę ci"
+    ],
+    [
+     53.24,
+     54.58,
+     "instrukcję wideo i"
+    ],
+    [
+     54.58,
+     55.04,
+     "14 dni za"
+    ],
+    [
+     55.04,
+     55.62,
+     "darmo."
+    ]
+   ]
   }
  ]
 }

@@ -5,61 +5,351 @@
    "scene": "title",
    "text": "I built an AI social media team for a one-person business. With zero employees.",
    "start": 0.2,
-   "dur": 5.03
+   "dur": 5.03,
+   "caps": [
+    [
+     0.2,
+     0.8,
+     "I built an"
+    ],
+    [
+     0.8,
+     1.93,
+     "AI social media"
+    ],
+    [
+     1.93,
+     2.53,
+     "team for a"
+    ],
+    [
+     2.53,
+     3.87,
+     "one-person business."
+    ],
+    [
+     3.87,
+     5.35,
+     "With zero employees."
+    ]
+   ]
   },
   {
    "scene": "promise",
    "text": "You get customers from posting, and your part takes about an hour a week.",
    "start": 5.43,
-   "dur": 3.79
+   "dur": 3.79,
+   "caps": [
+    [
+     5.43,
+     6.42,
+     "You get customers"
+    ],
+    [
+     6.42,
+     6.89,
+     "from posting,"
+    ],
+    [
+     6.89,
+     7.63,
+     "and your part"
+    ],
+    [
+     7.63,
+     8.49,
+     "takes about an"
+    ],
+    [
+     8.49,
+     9.34,
+     "hour a week."
+    ]
+   ]
   },
   {
    "scene": "teaser",
    "text": "It looks complicated. It isn't. You talk, you record, you approve.",
    "start": 9.43,
-   "dur": 4.28
+   "dur": 4.28,
+   "caps": [
+    [
+     9.43,
+     10.93,
+     "It looks complicated."
+    ],
+    [
+     10.93,
+     11.68,
+     "It isn't."
+    ],
+    [
+     11.68,
+     12.24,
+     "You talk,"
+    ],
+    [
+     12.24,
+     12.91,
+     "you record,"
+    ],
+    [
+     12.91,
+     13.83,
+     "you approve."
+    ]
+   ]
   },
   {
    "scene": "approve",
    "text": "Nothing goes public until you press approve.",
    "start": 13.9,
-   "dur": 2.36
+   "dur": 2.36,
+   "caps": [
+    [
+     13.9,
+     14.83,
+     "Nothing goes public"
+    ],
+    [
+     14.83,
+     15.75,
+     "until you press"
+    ],
+    [
+     15.75,
+     16.38,
+     "approve."
+    ]
+   ]
   },
   {
    "scene": "research",
    "text": "Module one: research. It finds what your audience keeps asking. Your first scripts are ready in about a minute.",
    "start": 16.46,
-   "dur": 6.32
+   "dur": 6.32,
+   "caps": [
+    [
+     16.46,
+     17.57,
+     "Module one:"
+    ],
+    [
+     17.57,
+     18.6,
+     "research."
+    ],
+    [
+     18.6,
+     18.99,
+     "It finds what"
+    ],
+    [
+     18.99,
+     20.16,
+     "your audience keeps"
+    ],
+    [
+     20.16,
+     20.92,
+     "asking."
+    ],
+    [
+     20.92,
+     21.44,
+     "Your first scripts"
+    ],
+    [
+     21.44,
+     22.07,
+     "are ready in"
+    ],
+    [
+     22.07,
+     22.9,
+     "about a minute."
+    ]
+   ]
   },
   {
    "scene": "content",
    "text": "Module two: content. You read from a teleprompter that follows your voice. Captions and titles are added automatically.",
    "start": 22.98,
-   "dur": 6.85
+   "dur": 6.85,
+   "caps": [
+    [
+     22.98,
+     24.13,
+     "Module two:"
+    ],
+    [
+     24.13,
+     25.07,
+     "content."
+    ],
+    [
+     25.07,
+     25.75,
+     "You read from"
+    ],
+    [
+     25.75,
+     26.43,
+     "a teleprompter that"
+    ],
+    [
+     26.43,
+     27.69,
+     "follows your voice."
+    ],
+    [
+     27.69,
+     28.47,
+     "Captions and titles"
+    ],
+    [
+     28.47,
+     29.95,
+     "are added automatically."
+    ]
+   ]
   },
   {
    "scene": "publishing",
    "text": "Module three: publishing. You pick the platforms and the time, and it posts when you approve.",
    "start": 30.04,
-   "dur": 5.47
+   "dur": 5.47,
+   "caps": [
+    [
+     30.04,
+     31.24,
+     "Module three:"
+    ],
+    [
+     31.24,
+     32.25,
+     "publishing."
+    ],
+    [
+     32.25,
+     33.01,
+     "You pick the"
+    ],
+    [
+     33.01,
+     33.63,
+     "platforms and the"
+    ],
+    [
+     33.63,
+     33.99,
+     "time,"
+    ],
+    [
+     33.99,
+     34.48,
+     "and it posts"
+    ],
+    [
+     34.48,
+     35.63,
+     "when you approve."
+    ]
+   ]
   },
   {
    "scene": "brain",
    "text": "One brain learns from your results, so every post makes the next one better.",
    "start": 35.7,
-   "dur": 4.41
+   "dur": 4.41,
+   "caps": [
+    [
+     35.7,
+     36.74,
+     "One brain learns"
+    ],
+    [
+     36.74,
+     37.78,
+     "from your results,"
+    ],
+    [
+     37.78,
+     38.66,
+     "so every post"
+    ],
+    [
+     38.66,
+     39.39,
+     "makes the next"
+    ],
+    [
+     39.39,
+     40.23,
+     "one better."
+    ]
+   ]
   },
   {
    "scene": "cut-typing",
    "text": "One person, zero employees,",
    "start": 40.31,
-   "dur": 2.08
+   "dur": 2.08,
+   "caps": [
+    [
+     40.31,
+     41.09,
+     "One person,"
+    ],
+    [
+     41.09,
+     42.51,
+     "zero employees,"
+    ]
+   ]
   },
   {
    "scene": "outro",
    "text": "a full social media team. Comment TEAM, and I'll send you the video walkthrough and 14 days free.",
    "start": 42.59,
-   "dur": 5.22
+   "dur": 5.22,
+   "caps": [
+    [
+     42.59,
+     43.32,
+     "a full social"
+    ],
+    [
+     43.32,
+     44.44,
+     "media team."
+    ],
+    [
+     44.44,
+     45.06,
+     "Comment TEAM,"
+    ],
+    [
+     45.06,
+     45.54,
+     "and I'll send"
+    ],
+    [
+     45.54,
+     46.57,
+     "you the video"
+    ],
+    [
+     46.57,
+     47.19,
+     "walkthrough and 14"
+    ],
+    [
+     47.19,
+     47.93,
+     "days free."
+    ]
+   ]
   }
  ]
 }
