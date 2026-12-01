@@ -199,17 +199,17 @@ h1, h2, h3, p, li, dt, dd { overflow-wrap: anywhere; }
 
 @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
 
-/* App entrance: the person looks around, notices the "1", walks up to it, and the monogram is complete. */
-.splash { animation: splash-out 0.35s ease 2.75s both; }
-.splash-one { animation: splash-one 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 1.05s both; }
-.splash-person { animation: splash-person 2.35s linear both; }
-.splash-head { animation: splash-head 2.35s linear both; }
-.splash-dome { animation: splash-swap 0.01s linear 2.35s both; }
-.splash-body { animation: splash-swap 0.01s linear 2.35s both reverse; }
+/* App entrance: the person looks left and right, turns to the "1", walks up to it, and the monogram is complete. */
+.splash { animation: splash-out 0.35s ease 2.55s both; }
+.splash-one { animation: splash-one 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 0.95s both; }
+.splash-person { animation: splash-person 2.15s linear both; }
+.splash-head { animation: splash-head 2.15s linear both; }
+.splash-dome { animation: splash-swap 0.01s linear 2.15s both; }
+.splash-body { animation: splash-swap 0.01s linear 2.15s both reverse; }
 @keyframes splash-one { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-/* Stands still while looking around (until 60%), then walks left. */
-@keyframes splash-person { 0% { opacity: 0; transform: translateX(190px); } 9% { opacity: 1; } 60% { opacity: 1; transform: translateX(190px); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); } 100% { opacity: 1; transform: translateX(0); } }
-/* The head turns right, left, right, then left towards the "1" and settles as the person arrives. */
-@keyframes splash-head { 0%, 10% { transform: translateX(0); animation-timing-function: ease-in-out; } 20% { transform: translateX(15px); animation-timing-function: ease-in-out; } 32% { transform: translateX(-15px); animation-timing-function: ease-in-out; } 43% { transform: translateX(11px); animation-timing-function: ease-in-out; } 54%, 80% { transform: translateX(-16px); animation-timing-function: ease-in-out; } 100% { transform: translateX(0); } }
+/* Stands still while looking around (until 58%), then walks left. */
+@keyframes splash-person { 0% { opacity: 0; transform: translateX(190px); } 4% { opacity: 1; } 58% { opacity: 1; transform: translateX(190px); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); } 100% { opacity: 1; transform: translateX(0); } }
+/* The head moves from the very first frame: left, right, then left towards the "1"; it settles as the person arrives. */
+@keyframes splash-head { 0% { transform: translateX(0); animation-timing-function: ease-in-out; } 14% { transform: translateX(-16px); animation-timing-function: ease-in-out; } 31% { transform: translateX(16px); animation-timing-function: ease-in-out; } 48%, 80% { transform: translateX(-16px); animation-timing-function: ease-in-out; } 100% { transform: translateX(0); } }
 @keyframes splash-swap { from { opacity: 1; } to { opacity: 0; } }
 @keyframes splash-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; pointer-events: none; } }
