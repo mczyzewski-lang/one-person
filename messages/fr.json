@@ -248,7 +248,11 @@
     "flowSub": "Huit départements, une boucle. Faites défiler pour suivre une vidéo de l’idée aux résultats.",
     "flowLoop": "Puis le cycle suivant démarre, plus intelligent que le précédent.",
     "youTeam": "Et votre propre équipe social media d’une seule personne.",
-    "heroChart": "Vues"
+    "heroChart": "Vues",
+    "heroResults": "Résultats",
+    "heroSample": "Exemple",
+    "heroComments": "Commentaires",
+    "heroLeads": "Demandes clients"
   },
   "faq": {
     "q1": "Faut-il savoir faire du montage vidéo ?",

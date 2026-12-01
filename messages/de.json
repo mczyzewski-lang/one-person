@@ -248,7 +248,11 @@
     "flowSub": "Acht Abteilungen, ein Kreislauf. Scrolle und verfolge ein Video von der Idee bis zum Ergebnis.",
     "flowLoop": "Dann beginnt die nächste Runde, klüger als die letzte.",
     "youTeam": "Und dein eigenes Ein-Personen-Social-Media-Team.",
-    "heroChart": "Aufrufe"
+    "heroChart": "Aufrufe",
+    "heroResults": "Ergebnisse",
+    "heroSample": "Beispiel",
+    "heroComments": "Kommentare",
+    "heroLeads": "Kundenanfragen"
   },
   "faq": {
     "q1": "Brauche ich Erfahrung im Videoschnitt?",

@@ -248,7 +248,11 @@
     "flowSub": "Ocho departamentos, un ciclo. Desplázate y sigue un vídeo desde la idea hasta los resultados.",
     "flowLoop": "Luego empieza la siguiente ronda, más inteligente que la anterior.",
     "youTeam": "Y tu propio equipo de redes sociales de una sola persona.",
-    "heroChart": "Visualizaciones"
+    "heroChart": "Visualizaciones",
+    "heroResults": "Resultados",
+    "heroSample": "Ejemplo",
+    "heroComments": "Comentarios",
+    "heroLeads": "Consultas de clientes"
   },
   "faq": {
     "q1": "¿Necesito experiencia en edición de video?",

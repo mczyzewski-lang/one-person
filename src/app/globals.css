@@ -220,10 +220,6 @@ h1, h2, h3, p, li, dt, dd { overflow-wrap: anywhere; }
 /* The dot rides at the height of the icons, so it never covers a label. */
 @keyframes loop-dot { 0% { left: 11%; top: 12%; } 37.5% { left: 89%; top: 12%; } 50% { left: 89%; top: 70%; } 87.5% { left: 11%; top: 70%; } 100% { left: 11%; top: 12%; } }
 @keyframes loop-tile { 0%, 16%, 100% { border-color: var(--line); box-shadow: none; transform: none; } 3%, 9% { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); transform: scale(1.04); } }
-/* One more bar per lap; after four laps the chart starts again. */
-.lap-bar { transform-origin: 50% 100%; }
-.lap-bar-1 { animation: lap-bar-1 32s ease-out infinite; } .lap-bar-2 { animation: lap-bar-2 32s ease-out infinite; } .lap-bar-3 { animation: lap-bar-3 32s ease-out infinite; } .lap-bar-4 { animation: lap-bar-4 32s ease-out infinite; }
-@keyframes lap-bar-1 { 0% { transform: scaleY(0); } 4%, 97% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
-@keyframes lap-bar-2 { 0%, 25% { transform: scaleY(0); } 29%, 97% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
-@keyframes lap-bar-3 { 0%, 50% { transform: scaleY(0); } 54%, 97% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
-@keyframes lap-bar-4 { 0%, 75% { transform: scaleY(0); } 79%, 97% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+/* Sample results: the lines are drawn across four laps of the signal, hold, then start again. */
+.result-line { stroke-dasharray: 100; animation: result-line 32s linear infinite; }
+@keyframes result-line { 0% { stroke-dashoffset: 100; } 88%, 97% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }

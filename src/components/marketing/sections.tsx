@@ -25,6 +25,7 @@ async function offerValues() {
 /** `photo`: a generated picture of the profession recording on a phone; the team map overlaps its lower edge. */
 export async function Hero({ eyebrow, h1, sub, blueprint, photo = "/media/hero/generic.jpg" }: { eyebrow: string; h1: ReactNode; sub: string; blueprint: ResolvedBlueprint; photo?: string }) {
   const t = await getTranslations();
+  const locale = await getLocale();
   const v = await offerValues();
   return (
     <section id="hero" className="px-4 pb-10 pt-7 sm:px-6 sm:pb-20 sm:pt-16">
@@ -46,11 +47,24 @@ export async function Hero({ eyebrow, h1, sub, blueprint, photo = "/media/hero/g
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative, fixed-size, already compressed */}
             <img src={photo} alt="" width={960} height={720} className="aspect-[4/3] w-full rounded-[1.6rem] object-cover shadow-card" />
-            {/* An illustration of the loop paying off: one more bar with every lap of the signal. No numbers: it is not a measured result. */}
-            <div className="absolute left-4 top-4 rounded-2xl border border-white/60 bg-white/90 px-3.5 py-3 shadow-card backdrop-blur" aria-hidden="true">
-              <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#12122b]"><TrendingUp size={15} className="text-ok" />{t("smt.heroChart")}</p>
-              <div className="mt-2 flex h-14 items-end gap-1.5">{[30, 48, 70, 100].map((h, k) => <span key={h} className={`lap-bar lap-bar-${k + 1} w-5 rounded-t-md bg-grad-brand`} style={{ height: `${h}%` }} />)}</div>
-              <p className="mt-1.5 text-[11px] text-[#6b6b80]">{t("smt.stage4Effect")}</p>
+            {/* A sample results view, like an ads dashboard: lines that dip and recover, drawn a little further with every lap. Sample data, labelled as such. */}
+            <div className="absolute left-4 top-4 w-[260px] rounded-2xl border border-white/60 bg-white/92 p-3 shadow-card backdrop-blur" aria-hidden="true">
+              <p className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#12122b]"><span className="flex items-center gap-1.5"><TrendingUp size={14} className="text-ok" />{t("smt.heroResults")}</span><span className="rounded-full border border-[#dcdcea] px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-[#6b6b80]">{t("smt.heroSample")}</span></p>
+              <div className="mt-2 grid grid-cols-3 gap-1.5">
+                {([["heroChart", 12400, "#5b2ee5"], ["heroComments", 86, "#e8930c"], ["heroLeads", 7, "#1f9d55"]] as const).map(([k, n, c]) => (
+                  <p key={k} className="rounded-lg border-t-[3px] bg-[#f6f5fb] px-1.5 py-1" style={{ borderColor: c }}>
+                    <span className="block text-[9.5px] leading-tight text-[#6b6b80]">{t(`smt.${k}`)}</span>
+                    <span className="block text-[15px] font-bold leading-tight text-[#12122b]">{new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(n)}</span>
+                  </p>
+                ))}
+              </div>
+              <svg viewBox="0 0 200 64" className="mt-2 w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                {[16, 32, 48].map((y) => <path key={y} d={`M0 ${y} H200`} stroke="#e6e4f0" strokeWidth="1" />)}
+                <path className="result-line" pathLength={100} d="M2 54 L24 46 L46 49 L68 36 L90 41 L112 27 L134 31 L156 17 L178 21 L198 8" stroke="#5b2ee5" strokeWidth="2.6" />
+                <path className="result-line" pathLength={100} d="M2 58 L24 55 L46 50 L68 53 L90 44 L112 46 L134 37 L156 40 L178 30 L198 26" stroke="#e8930c" strokeWidth="2.2" />
+                <path className="result-line" pathLength={100} d="M2 60 L24 60 L46 57 L68 58 L90 53 L112 50 L134 52 L156 45 L178 43 L198 38" stroke="#1f9d55" strokeWidth="2.2" />
+              </svg>
+              <p className="mt-1 text-[10.5px] text-[#6b6b80]">{t("smt.stage4Effect")}</p>
             </div>
           </div>
           <div className="relative -mt-24 px-4 [&>div]:shadow-[0_24px_50px_-18px_rgba(18,18,43,0.45)]"><BlueprintMini blueprint={blueprint} label={t("home.previewLabel")} /></div>

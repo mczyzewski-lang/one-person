@@ -248,7 +248,11 @@
     "flowSub": "Osiem działów, jedna pętla. Przewijaj i przejdź drogę filmu od pomysłu do wyników.",
     "flowLoop": "Potem rusza kolejna runda, mądrzejsza od poprzedniej.",
     "youTeam": "I własnym jedno-osobowym zespołem Social Media.",
-    "heroChart": "Wyświetlenia"
+    "heroChart": "Wyświetlenia",
+    "heroResults": "Wyniki",
+    "heroSample": "Przykład",
+    "heroComments": "Komentarze",
+    "heroLeads": "Zapytania klientów"
   },
   "faq": {
     "q1": "Czy muszę umieć montować wideo?",
