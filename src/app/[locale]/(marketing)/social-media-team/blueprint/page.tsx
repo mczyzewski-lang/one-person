@@ -23,7 +23,7 @@ export default async function BlueprintPage({ params }: PageProps<"/[locale]/soc
     <>
       <section className="px-4 pb-14 pt-8 sm:px-6 sm:pt-14">
         <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{t("blueprint.loopLabel")}</p>
+          <p className="mb-3 text-sm font-semibold text-brand-ink">{t("blueprint.loopLabel")}</p>
           <h1 className="max-w-4xl text-[38px] font-semibold uppercase leading-[1.02] sm:text-7xl">{t("blueprint.pageH1")}</h1>
           <p className="mb-8 mt-4 max-w-2xl text-lg text-muted sm:mb-12 sm:text-xl">{t("blueprint.pageSub")}</p>
           <BlueprintExplorer blueprint={blueprint} page />

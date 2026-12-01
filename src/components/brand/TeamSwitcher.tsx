@@ -16,7 +16,7 @@ export function TeamSwitcher({ label, current, soon, soonLabel, className = "" }
         <li className="flex min-h-10 items-center justify-between gap-2 rounded-lg bg-brand-soft px-2.5 text-[15px] font-semibold text-brand-ink">{current}<Check size={16} aria-hidden="true" /></li>
         {soon.map((name) => (
           <li key={name} className="flex min-h-10 items-center justify-between gap-2 px-2.5 text-[15px] text-muted">
-            <span className="min-w-0 py-1.5 leading-tight">{name}</span><span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-wide">{soonLabel}</span>
+            <span className="min-w-0 py-1.5 leading-tight">{name}</span><span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[11px]">{soonLabel}</span>
           </li>
         ))}
       </ul>

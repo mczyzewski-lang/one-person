@@ -55,7 +55,7 @@ export function PrompterDemo({ script, listening, frontCaption, sideCaption, per
       <div className="grid grid-cols-[1.2fr_1fr] items-center sm:grid-cols-[1fr_1.25fr] gap-3 sm:gap-5">
         {/* What the user sees: the script sits right under the camera */}
         <div>
-          <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2.2rem] border-[6px] border-[#1b1b2a] bg-[#0d0d16] shadow-card">
+          <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2.2rem] border-[6px] border-[var(--device-bezel)] bg-[var(--device-screen)] shadow-card">
             {still
               // eslint-disable-next-line @next/next/no-img-element -- decorative, fixed-size, already compressed
               ? <img className={`${video} animate-[breathe_7s_ease-in-out_infinite]`} src={`${clip("front")}.jpg`} alt="" loading="lazy" />
@@ -64,7 +64,7 @@ export function PrompterDemo({ script, listening, frontCaption, sideCaption, per
             <div className="absolute inset-x-1.5 top-6 rounded-xl bg-black/80 px-2.5 py-2 shadow-lg ring-1 ring-white/15 backdrop-blur-sm">
               <div ref={box} className="relative h-[63px] overflow-hidden text-[15px] font-semibold leading-[21px] sm:h-[75px] sm:text-[18px] sm:leading-[25px]">
                 {words.map((w, i) => (
-                  <span key={i} ref={(el) => { refs.current[i] = el; }} className={`transition-colors duration-200 ${i < pos ? "text-white/45" : i === pos ? "text-white underline decoration-[#a990ff] decoration-2 underline-offset-4" : "text-white"}`}>
+                  <span key={i} ref={(el) => { refs.current[i] = el; }} className={`transition-colors duration-200 ${i < pos ? "text-white/45" : i === pos ? "text-white underline decoration-[var(--prompter-mark)] decoration-2 underline-offset-4" : "text-white"}`}>
                     {w}{" "}
                   </span>
                 ))}
@@ -72,7 +72,7 @@ export function PrompterDemo({ script, listening, frontCaption, sideCaption, per
             </div>
             <div className="absolute inset-x-0 bottom-16 flex justify-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
-                <Mic size={13} className="animate-pulse-soft text-[#a990ff]" aria-hidden="true" />{listening}
+                <Mic size={13} className="animate-pulse-soft text-[var(--prompter-mark)]" aria-hidden="true" />{listening}
               </span>
             </div>
             <div className="absolute bottom-4 left-1/2 grid size-11 -translate-x-1/2 place-items-center rounded-full border-[3px] border-white">

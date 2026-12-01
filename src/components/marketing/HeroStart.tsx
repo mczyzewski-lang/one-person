@@ -50,13 +50,13 @@ export function HeroStart({ label, placeholder, cta, noSite, previewNote, id = "
   return (
     <form onSubmit={go} noValidate className="w-full max-w-xl">
       <label htmlFor={`${id}-site`} className="sr-only">{label}</label>
-      <div className="flex flex-col gap-2 animate-halo rounded-[1.1rem] border-2 border-[#7c5cff] bg-white p-2 sm:flex-row">
+      <div className="flex flex-col gap-2 animate-halo rounded-[1.1rem] border-2 border-[var(--halo)] bg-white p-2 sm:flex-row">
         <div className="relative min-w-0 flex-1">
-          {loading ? <Loader2 size={20} className="pointer-events-none absolute left-3 top-1/2 -mt-2.5 animate-spin text-[#5b2ee5]" aria-hidden="true" />
-            : <Globe size={20} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#6b6b80]" aria-hidden="true" />}
+          {loading ? <Loader2 size={20} className="pointer-events-none absolute left-3 top-1/2 -mt-2.5 animate-spin text-[var(--brand)]" aria-hidden="true" />
+            : <Globe size={20} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--card-muted)]" aria-hidden="true" />}
           {/* type="text": browsers reject "example.com" in type="url" because it has no https:// */}
           <input id={`${id}-site`} type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" autoComplete="url" spellCheck={false} value={site} onChange={(e) => setSite(e.target.value)} placeholder={placeholder}
-            className="block min-h-13 w-full rounded-control bg-transparent pl-11 pr-3 text-lg text-[#12122b] placeholder:text-[#6b6b80] focus:outline-none" />
+            className="block min-h-13 w-full rounded-control bg-transparent pl-11 pr-3 text-lg text-[var(--card-ink)] placeholder:text-[var(--card-muted)] focus:outline-none" />
         </div>
         <button type="submit" className="inline-flex min-h-13 items-center justify-center gap-2 btn-grad rounded-control px-5 text-[17px] font-semibold">
           {cta}<ArrowRight size={19} aria-hidden="true" />

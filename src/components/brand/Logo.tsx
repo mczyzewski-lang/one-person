@@ -19,14 +19,14 @@ export function LogoMark({ size = 32, mono = false, className }: { size?: number
       {!mono && (
         <defs>
           <linearGradient id={`${id}a`} x1="170" y1="0" x2="110" y2="266" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#8450f5" />
-            <stop offset="0.55" stopColor="#5b2ee5" />
-            <stop offset="1" stopColor="#4520c8" />
+            <stop offset="0" stopColor="var(--logo-1)" />
+            <stop offset="0.55" stopColor="var(--logo-2)" />
+            <stop offset="1" stopColor="var(--logo-3)" />
           </linearGradient>
           <linearGradient id={`${id}b`} x1="170" y1="130" x2="320" y2="270" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#552ae0" />
-            <stop offset="0.6" stopColor="#6a38ea" />
-            <stop offset="1" stopColor="#9558f2" />
+            <stop offset="0" stopColor="var(--logo-4)" />
+            <stop offset="0.6" stopColor="var(--logo-5)" />
+            <stop offset="1" stopColor="var(--logo-6)" />
           </linearGradient>
         </defs>
       )}

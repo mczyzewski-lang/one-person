@@ -1,3 +1,6 @@
+/* Hallmark · v2.0.0 · built: the project · redesign: polish · theme: brand (violet monogram, kept) · sweep: by hand, sloplint not run */
+/* critique: the look and the layout are the project's own; this pass moves colours to tokens, drops tracked-capital labels, and keeps motion to transform and opacity */
+/* waive 46a (sample results card in the hero) · the owner asked for it; it is labelled as a sample */
 @import "tailwindcss";
 
 /*
@@ -10,6 +13,25 @@
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --line: #e6e4f0;
+  /* Fixed colours of illustrations that do not follow the page theme (device mock-ups, cards laid over photos, charts, the monogram). */
+  --device-bezel: #1b1b2a;
+  --device-screen: #0d0d16;
+  --prompter-mark: #a990ff;
+  --halo: #7c5cff;
+  --card-ink: #12122b;
+  --card-muted: #6b6b80;
+  --card-line: #dcdcea;
+  --card-fill: #f6f5fb;
+  --card-grid: #e6e4f0;
+  --chart-views: #5b2ee5;
+  --chart-comments: #e8930c;
+  --chart-leads: #1f9d55;
+  --logo-1: #8450f5;
+  --logo-2: #5b2ee5;
+  --logo-3: #4520c8;
+  --logo-4: #552ae0;
+  --logo-5: #6a38ea;
+  --logo-6: #9558f2;
   --line-strong: #cfcbe0;
   --ink: #12122b;
   --muted: #5b5b76;
@@ -142,6 +164,7 @@
 }
 
 html {
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* The site header is sticky (4rem): anything scrolled into view, including the top of a new page, stops below it. */
@@ -217,10 +240,11 @@ h1, h2, h3, p, li, dt, dd { overflow-wrap: anywhere; }
 @keyframes splash-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
 /* Hero map: a signal travels the loop (8 s per lap) and each department lights up as it passes. */
-.loop-dot { position: absolute; left: 11%; top: 12%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 999px; background: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent), 0 0 14px 2px var(--brand); animation: loop-dot 8s linear infinite; z-index: 1; }
+.loop-track { container-type: size; }
+.loop-dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 999px; background: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent), 0 0 14px 2px var(--brand); transform: translate(11cqw, 12cqh); animation: loop-dot 8s linear infinite; z-index: 1; }
 .loop-tile { animation: loop-tile 8s linear infinite; }
-/* The dot rides at the height of the icons, so it never covers a label. */
-@keyframes loop-dot { 0% { left: 11%; top: 12%; } 37.5% { left: 89%; top: 12%; } 50% { left: 89%; top: 70%; } 87.5% { left: 11%; top: 70%; } 100% { left: 11%; top: 12%; } }
+/* The dot rides at the height of the icons, so it never covers a label. Position is a transform in container units: nothing is laid out again. */
+@keyframes loop-dot { 0% { transform: translate(11cqw, 12cqh); } 37.5% { transform: translate(89cqw, 12cqh); } 50% { transform: translate(89cqw, 70cqh); } 87.5% { transform: translate(11cqw, 70cqh); } 100% { transform: translate(11cqw, 12cqh); } }
 @keyframes loop-tile { 0%, 16%, 100% { border-color: var(--line); box-shadow: none; transform: none; } 3%, 9% { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); transform: scale(1.04); } }
 /* Sample results: the lines are drawn across four laps of the signal, hold, then start again. */
 .result-line { stroke-dasharray: 100; animation: result-line 32s linear infinite; }

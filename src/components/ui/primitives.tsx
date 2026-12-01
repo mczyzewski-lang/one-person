@@ -25,7 +25,7 @@ export function Section({ id, className = "", children }: { id?: string; classNa
 export function SectionHeading({ eyebrow, title, sub, center = false }: { eyebrow?: string; title: string; sub?: string; center?: boolean }) {
   return (
     <div className={`mb-10 max-w-3xl sm:mb-14 ${center ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{eyebrow}</p>}
+      {eyebrow && <p className="mb-3 text-sm font-semibold text-brand-ink">{eyebrow}</p>}
       <h2 className="text-[32px] font-semibold leading-[1.1] sm:text-5xl">{title}</h2>
       {sub && <p className="mt-4 text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>}
     </div>

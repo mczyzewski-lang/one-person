@@ -16,8 +16,8 @@ export function Splash() {
     <div className="splash fixed inset-0 z-[100] grid place-items-center bg-bg" aria-hidden="true">
       <svg viewBox="0 0 320 266" className="h-24 overflow-visible sm:h-28">
         <defs>
-          <linearGradient id="splash-a" x1="170" y1="0" x2="110" y2="266" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#8450f5" /><stop offset="0.55" stopColor="#5b2ee5" /><stop offset="1" stopColor="#4520c8" /></linearGradient>
-          <linearGradient id="splash-b" x1="170" y1="130" x2="320" y2="270" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#552ae0" /><stop offset="0.6" stopColor="#6a38ea" /><stop offset="1" stopColor="#9558f2" /></linearGradient>
+          <linearGradient id="splash-a" x1="170" y1="0" x2="110" y2="266" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="var(--logo-1)" /><stop offset="0.55" stopColor="var(--logo-2)" /><stop offset="1" stopColor="var(--logo-3)" /></linearGradient>
+          <linearGradient id="splash-b" x1="170" y1="130" x2="320" y2="270" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="var(--logo-4)" /><stop offset="0.6" stopColor="var(--logo-5)" /><stop offset="1" stopColor="var(--logo-6)" /></linearGradient>
           {/* Everything left of this edge belongs to the "1" and its gap. */}
           <clipPath id="splash-cut"><rect x="161" y="-40" width="700" height="346" /></clipPath>
         </defs>

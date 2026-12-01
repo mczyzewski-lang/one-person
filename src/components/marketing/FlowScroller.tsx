@@ -99,7 +99,7 @@ export function FlowScroller({ title, sub, steps, outputLabel, brain, loopBack, 
                   <h3 className="mt-4 text-xl font-semibold leading-tight">{s.name}</h3>
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.summary}</p>
                   <p className="mt-4 border-t border-line pt-3 text-[15px] leading-snug">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-brand-ink">{outputLabel}</span>
+                    <span className="block text-xs font-semibold text-brand-ink">{outputLabel}</span>
                     {s.output}
                   </p>
                   <ArrowRight size={16} aria-hidden="true" className="absolute -right-[15px] top-9 z-10 rounded-full bg-bg text-brand-ink" />

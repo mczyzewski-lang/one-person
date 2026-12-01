@@ -32,7 +32,7 @@ export function BlueprintMini({ blueprint, label }: { blueprint: ResolvedBluepri
         })}
       </div>
       {/* The signal: one dot travels the loop without stopping, and each department lights up as it passes. */}
-      <div className="pointer-events-none absolute inset-3 hidden sm:inset-4 sm:block" aria-hidden="true"><span className="loop-dot" /></div>
+      <div className="loop-track pointer-events-none absolute inset-3 hidden sm:inset-4 sm:block" aria-hidden="true"><span className="loop-dot" /></div>
       <div className="relative hidden grid-cols-4 gap-x-3 gap-y-6 sm:grid">
         {wide.map((x, i) => {
           const Icon = blueprintIcons[x.icon];

@@ -36,7 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <h1 className="text-[40px] font-semibold leading-[1.02] sm:text-7xl">{t("home.h1")}</h1>
       <p className="mt-4 text-lg text-muted sm:mt-6 sm:text-2xl">{t("home.sub")}</p>
 
-      <h2 className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted sm:mt-14">{t("home.choose")}</h2>
+      <h2 className="mb-3 mt-8 text-sm font-semibold text-muted sm:mt-14">{t("home.choose")}</h2>
 
       <Link href="/social-media-team" className="group block rounded-card border border-line-strong bg-surface p-4 shadow-card transition-colors hover:border-brand sm:p-6">
         <div className="flex items-start justify-between gap-3">
@@ -53,7 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </Link>
 
       <div className="mt-4">
-        <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">{t("home.builtFor")}</p>
+        <p className="mb-2 text-sm font-semibold text-muted">{t("home.builtFor")}</p>
         <ul className="flex flex-wrap gap-2">
           {industries.map((i) => (
             <li key={i.slug}>
@@ -63,7 +63,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </ul>
       </div>
 
-      <h2 className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">{t("common.comingSoon")}</h2>
+      <h2 className="mb-3 mt-8 text-sm font-semibold text-muted">{t("common.comingSoon")}</h2>
       <ul className="space-y-3">
         {soon.map(({ key, icon: Icon, name, desc }) => (
           <li key={key} className="rounded-card border border-line bg-surface p-4 sm:p-5">

@@ -3,7 +3,7 @@ import type { ResolvedBlueprint, ResolvedNode } from "@/lib/blueprint/types";
 
 /** Shared detail view of one department; used by the desktop map and the mobile flow. */
 export function NodeDetail({ node, labels }: { node: ResolvedNode; labels: ResolvedBlueprint["labels"] }) {
-  const h = "mb-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-muted";
+  const h = "mb-2 text-sm font-semibold text-muted";
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="md:col-span-2 flex flex-wrap items-center gap-2 text-[15px]">

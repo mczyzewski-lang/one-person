@@ -57,7 +57,7 @@ export function DesktopMap({ blueprint, selected, onSelect, visited }: {
         return (
           <button
             key={n.id} type="button" onClick={() => onSelect(n.id)} aria-pressed={active}
-            className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden items-start gap-1.5 rounded-card border p-[1.2%] text-left transition-all duration-200 ${
+            className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden items-start gap-1.5 rounded-card border p-[1.2%] text-left transition-[border-color,background-color,box-shadow,transform,opacity] duration-200 ${
               active ? "border-brand bg-surface shadow-card ring-2 ring-brand/25" : "border-line bg-surface hover:border-line-strong hover:shadow-card"
             }`}
             style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%`, width: `${(NODE_W / W) * 100}%`, height: `${(NODE_H / H) * 100}%` }}

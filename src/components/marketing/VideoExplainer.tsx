@@ -29,7 +29,7 @@ export function VideoExplainer({ video, locale, pendingTitle, pendingBody, chapt
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{pendingBody}</p>
       </div>
       <div>
-        <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">{chaptersLabel}</p>
+        <p className="mb-3 text-sm font-semibold text-muted">{chaptersLabel}</p>
         <ol className="space-y-2 text-[15px]">
           {chapters.map((c, i) => (
             <li key={c} className="flex gap-3"><span className="font-mono text-xs leading-6 text-muted">{String(i + 1).padStart(2, "0")}</span>{c}</li>
