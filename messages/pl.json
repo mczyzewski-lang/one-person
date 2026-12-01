@@ -1191,7 +1191,11 @@
       "deleteWorkspaceBody": "Usuwa twoje konto, scenariusze i nagrania z tej przeglądarki.",
       "deleteConfirm": "Usunąć przestrzeń roboczą i wszystkie nagrania? Tego nie da się cofnąć.",
       "logout": "Wyloguj się",
-      "saved": "Zapisano"
+      "saved": "Zapisano",
+      "usedOf": "Wykorzystano {used} z {total} kredytów",
+      "planTitle": "Plan {name} po okresie próbnym",
+      "planPrice": "{usd} lub {eur} miesięcznie",
+      "planIncludes": "{credits} kredytów AI co miesiąc. To w przybliżeniu {reels} rolek, każda z researchem, scenariuszem, prompterem, napisami, kilkoma grafikami i jednym wygenerowanym ujęciem wideo."
     },
     "ledger": {
       "trial_grant": "Kredyty z okresu próbnego",
@@ -1202,7 +1206,9 @@
       "refund": "Zwrot",
       "thoughts": "Zrzut myśli",
       "business_profile": "Profil firmy",
-      "comment_reply": "Odpowiedź na komentarz"
+      "comment_reply": "Odpowiedź na komentarz",
+      "image_generation": "Wygenerowana grafika",
+      "video_generation": "Wygenerowane wideo (5 s)"
     },
     "thoughts": {
       "navLabel": "Zrzut myśli",
@@ -1310,7 +1316,32 @@
       "safeNote": "Przerywane linie pokazują w przybliżeniu, gdzie aplikacja nakłada swoje przyciski i opis. Nie pojawiają się w eksporcie.",
       "themeNote": "Kolory i czcionka pochodzą z twojego zestawu marki. Zmienisz je w Ustawieniach.",
       "timelineZoom": "Skala osi czasu",
-      "trackVideo": "Wideo"
+      "trackVideo": "Wideo",
+      "toolGraphics": "Grafika",
+      "toolEnhance": "Poprawa",
+      "gfxPrompt": "Opisz grafikę",
+      "gfxPlaceholder": "Na przykład: trzy ukryte koszty przy zakupie mieszkania jako prosta infografika",
+      "gfxGenerate": "Generuj grafikę (ok. {credits} kredytów)",
+      "gfxBusy": "Generuję…",
+      "gfxUpload": "Wgraj własną grafikę",
+      "gfxOwn": "Własna grafika",
+      "gfxCard": "Karta",
+      "gfxFull": "Pełny ekran",
+      "gfxVideo": "Wygenerowane wideo kosztuje ok. {credits} kredytów za 5 sekund. Generowanie wideo nie jest jeszcze dostępne w edytorze.",
+      "gfxError": "Nie udało się wygenerować grafiki. Spróbuj ponownie.",
+      "gfxNoKey": "OpenAI nie jest jeszcze podłączony. Dodaj klucz API w panelu administratora.",
+      "gfxCredits": "Masz za mało kredytów AI na tę operację.",
+      "enhanceImage": "Popraw obraz",
+      "enhanceAudio": "Popraw dźwięk",
+      "enhanceNote": "Poprawa obrazu lekko podnosi jasność, kontrast i kolory. Poprawa dźwięku wycina dudnienie i wyrównuje głośność głosu. Wycinanie tła działa na twoim urządzeniu, więc podgląd i eksport mogą być wolniejsze.",
+      "bgTitle": "Tło za tobą",
+      "bgNone": "Bez zmian",
+      "bgBlur": "Rozmycie",
+      "bgColor": "Kolor",
+      "bgImage": "Obraz",
+      "bgUpload": "Wgraj tło",
+      "bgLoading": "Ładuję model do wycinania tła…",
+      "bgFailed": "Nie udało się uruchomić wycinania tła na tym urządzeniu."
     },
     "research": {
       "sub": "O co pytają twoi odbiorcy, co działa w twojej niszy i co nagrać w następnej kolejności.",

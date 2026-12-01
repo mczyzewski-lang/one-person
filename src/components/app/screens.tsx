@@ -6,8 +6,10 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { targetMarkets } from "@/lib/config/site";
 import { Button, buttonClass } from "@/components/ui/Button";
-import { Badge, Card, EmptyState, Field, Notice, inputClass } from "@/components/ui/primitives";
+import { Badge, Card, EmptyState, Field, inputClass } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
+import { paidPlan } from "@/lib/config/offer";
+import { operationPricing } from "@/lib/credits/pricing";
 import { useWorkspace, estSeconds, wordCount, uid, deleteAccount, logout, type BrandKit, type ContentItem, type ContentStatus } from "@/lib/store/workspace";
 import { clearTakes, deleteTake, downloadBlob, extensionFor, loadTake } from "@/lib/store/media";
 import { balance } from "@/lib/credits/ledger";
@@ -325,8 +327,24 @@ export function SettingsScreen() {
             <div><p className="text-sm text-muted">{t("settings.available")}</p><p className="text-3xl font-semibold">{fmt(b.available)}</p></div>
             <div><p className="text-sm text-muted">{t("settings.used")}</p><p className="text-3xl font-semibold">{fmt(b.used)}</p></div>
           </div>
+          <div className="mt-3" role="progressbar" aria-label={t("settings.used")} aria-valuemin={0} aria-valuemax={Math.round(b.available + b.used)} aria-valuenow={Math.round(b.used)}>
+            <div className="h-3 overflow-hidden rounded-full bg-subtle"><div className="h-full rounded-full bg-grad-brand transition-[width] duration-500" style={{ width: `${Math.min(100, (b.used / Math.max(1, b.available + b.used)) * 100)}%` }} /></div>
+            <p className="mt-1.5 text-sm text-muted">{t("settings.usedOf", { used: fmt(b.used), total: fmt(b.available + b.used) })}</p>
+          </div>
           <p className="mt-3 text-sm text-muted">{t("settings.expires", { date: new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(ws.trial.endsAt) })}</p>
-          <div className="mt-4"><Notice>{t("settings.billingPending")}</Notice></div>
+          <div className="mt-4 rounded-card border border-line-strong p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-[17px] font-semibold">{t("settings.planTitle", { name: paidPlan.name })}</h3>
+              <p className="text-[17px] font-semibold">{t("settings.planPrice", { usd: new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(paidPlan.usd), eur: new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(paidPlan.eur) })}</p>
+            </div>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{t("settings.planIncludes", { credits: paidPlan.creditsPerMonth, reels: paidPlan.reelsPerMonth })}</p>
+            <ul className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+              {(["research", "thoughts", "script_generation", "realtime_stt", "image_generation", "video_generation"] as const).map((op) => (
+                <li key={op} className="flex justify-between gap-3 border-b border-line py-1.5"><span>{t(`ledger.${op}`)}</span><span className="font-mono text-muted">{fmt(operationPricing[op].creditsPerUnit)}</span></li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-muted">{t("settings.billingPending")}</p>
+          </div>
           <h3 className="mb-2 mt-5 text-[15px] font-semibold">{t("settings.usageHistory")}</h3>
           <ul className="divide-y divide-line text-[15px]">
             {history.map((e) => (

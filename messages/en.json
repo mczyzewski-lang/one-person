@@ -1191,7 +1191,11 @@
       "deleteWorkspaceBody": "Removes your account, scripts and recordings from this browser.",
       "deleteConfirm": "Delete your workspace and all recordings? This cannot be undone.",
       "logout": "Log out",
-      "saved": "Saved"
+      "saved": "Saved",
+      "usedOf": "{used} of {total} credits used",
+      "planTitle": "{name} plan after the trial",
+      "planPrice": "{usd} or {eur} per month",
+      "planIncludes": "{credits} AI credits every month. That is roughly {reels} reels, each with research, a script, the teleprompter, captions, a few pictures and one generated video shot."
     },
     "ledger": {
       "trial_grant": "Trial credits",
@@ -1202,7 +1206,9 @@
       "refund": "Refund",
       "thoughts": "Thoughts dump",
       "business_profile": "Business profile",
-      "comment_reply": "Comment reply"
+      "comment_reply": "Comment reply",
+      "image_generation": "Generated picture",
+      "video_generation": "Generated video (5 s)"
     },
     "thoughts": {
       "navLabel": "Thoughts dump",
@@ -1310,7 +1316,32 @@
       "safeNote": "Dashed lines show roughly where the app puts its own buttons and caption. They are not in the export.",
       "themeNote": "Colours and font come from your brand kit. Change them in Settings.",
       "timelineZoom": "Timeline scale",
-      "trackVideo": "Video"
+      "trackVideo": "Video",
+      "toolGraphics": "Graphics",
+      "toolEnhance": "Enhance",
+      "gfxPrompt": "Describe the picture",
+      "gfxPlaceholder": "For example: three hidden costs of buying a flat as a simple infographic",
+      "gfxGenerate": "Generate picture (about {credits} credits)",
+      "gfxBusy": "Generating…",
+      "gfxUpload": "Upload your own picture",
+      "gfxOwn": "Own picture",
+      "gfxCard": "Card",
+      "gfxFull": "Full screen",
+      "gfxVideo": "A generated video costs about {credits} credits per 5 seconds. Video generation is not available in the editor yet.",
+      "gfxError": "The picture could not be generated. Try again.",
+      "gfxNoKey": "OpenAI is not connected yet. Add the API key in the admin panel.",
+      "gfxCredits": "You do not have enough AI credits for this.",
+      "enhanceImage": "Improve picture",
+      "enhanceAudio": "Improve sound",
+      "enhanceNote": "Picture improvement gently lifts brightness, contrast and colour. Sound improvement removes rumble and evens out your voice. Background removal runs on your device, so the preview and export can be slower.",
+      "bgTitle": "Background behind you",
+      "bgNone": "Unchanged",
+      "bgBlur": "Blur",
+      "bgColor": "Colour",
+      "bgImage": "Picture",
+      "bgUpload": "Upload a background",
+      "bgLoading": "Loading the background removal model…",
+      "bgFailed": "Background removal could not start on this device."
     },
     "research": {
       "sub": "What your audience asks, what works in your niche and what to record next.",

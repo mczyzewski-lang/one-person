@@ -1191,7 +1191,11 @@
       "deleteWorkspaceBody": "Supprime votre compte, vos scripts et vos enregistrements de ce navigateur.",
       "deleteConfirm": "Supprimer votre espace de travail et tous vos enregistrements ? Cette action est irréversible.",
       "logout": "Se déconnecter",
-      "saved": "Enregistré"
+      "saved": "Enregistré",
+      "usedOf": "{used} crédits utilisés sur {total}",
+      "planTitle": "Offre {name} après l’essai",
+      "planPrice": "{usd} ou {eur} par mois",
+      "planIncludes": "{credits} crédits IA chaque mois. Cela représente environ {reels} reels, chacun avec recherche, script, téléprompteur, sous-titres, quelques visuels et un plan vidéo généré."
     },
     "ledger": {
       "trial_grant": "Crédits d’essai",
@@ -1202,7 +1206,9 @@
       "refund": "Remboursement",
       "thoughts": "Vide-idées",
       "business_profile": "Profil de l’entreprise",
-      "comment_reply": "Réponse à un commentaire"
+      "comment_reply": "Réponse à un commentaire",
+      "image_generation": "Visuel généré",
+      "video_generation": "Vidéo générée (5 s)"
     },
     "thoughts": {
       "navLabel": "Vide-idées",
@@ -1310,7 +1316,32 @@
       "safeNote": "Les lignes en pointillés montrent à peu près où l’application place ses boutons et la description. Elles n’apparaissent pas dans l’export.",
       "themeNote": "Les couleurs et la police viennent de votre kit de marque. Modifiez-les dans les Réglages.",
       "timelineZoom": "Échelle de la timeline",
-      "trackVideo": "Vidéo"
+      "trackVideo": "Vidéo",
+      "toolGraphics": "Visuels",
+      "toolEnhance": "Améliorer",
+      "gfxPrompt": "Décrivez le visuel",
+      "gfxPlaceholder": "Par exemple : trois coûts cachés lors de l’achat d’un appartement, en infographie simple",
+      "gfxGenerate": "Générer le visuel (environ {credits} crédits)",
+      "gfxBusy": "Génération…",
+      "gfxUpload": "Importer votre propre visuel",
+      "gfxOwn": "Visuel importé",
+      "gfxCard": "Carte",
+      "gfxFull": "Plein écran",
+      "gfxVideo": "Une vidéo générée coûte environ {credits} crédits pour 5 secondes. La génération de vidéo n’est pas encore disponible dans l’éditeur.",
+      "gfxError": "Le visuel n’a pas pu être généré. Réessayez.",
+      "gfxNoKey": "OpenAI n’est pas encore connecté. Ajoutez la clé API dans le panneau d’administration.",
+      "gfxCredits": "Vous n’avez pas assez de crédits IA pour cela.",
+      "enhanceImage": "Améliorer l’image",
+      "enhanceAudio": "Améliorer le son",
+      "enhanceNote": "L’amélioration de l’image relève légèrement la luminosité, le contraste et les couleurs. L’amélioration du son retire les grondements et égalise votre voix. La suppression du fond tourne sur votre appareil : l’aperçu et l’export peuvent être plus lents.",
+      "bgTitle": "Fond derrière vous",
+      "bgNone": "Inchangé",
+      "bgBlur": "Flou",
+      "bgColor": "Couleur",
+      "bgImage": "Image",
+      "bgUpload": "Importer un fond",
+      "bgLoading": "Chargement du modèle de suppression du fond…",
+      "bgFailed": "La suppression du fond n’a pas pu démarrer sur cet appareil."
     },
     "research": {
       "sub": "Ce que demande votre audience, ce qui fonctionne dans votre niche et ce qu’il faut enregistrer ensuite.",

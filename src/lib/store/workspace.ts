@@ -55,7 +55,19 @@ export interface EditSettings {
   /** Text overlays on the timeline. When present, the legacy hook fields are not drawn. */
   texts?: TextOverlay[];
   zooms?: ZoomClip[];
+  /** Generated or uploaded pictures placed on the timeline. */
+  images?: ImageClip[];
+  /** Gentle picture correction (brightness, contrast, colour). */
+  enhance?: boolean;
+  /** Voice clean-up on export and in the preview: rumble filter, compressor, level. */
+  audioEnhance?: boolean;
+  /** What is behind the person: untouched, blurred, a colour, or a picture. */
+  background?: "none" | "blur" | "color" | "image";
+  bgColor?: string;
+  bgImageId?: string;
 }
+/** `mediaId` is the key of the picture in the device's media store. */
+export interface ImageClip { id: string; mediaId: string; start: number; end: number; mode: "full" | "card"; prompt?: string }
 export interface TextOverlay { id: string; kind: "headline" | "text" | "label" | "number"; text: string; start: number; end: number; /** Vertical centre, 0 (top) to 1 (bottom). */ y: number }
 /** A slow push-in or pull-out on the video between two scale factors. */
 export interface ZoomClip { id: string; start: number; end: number; from: number; to: number }

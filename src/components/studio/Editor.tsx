@@ -2,26 +2,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowLeft, Captions, Check, Download, Palette, Pause, Play, Plus, Redo2, Scissors, SkipBack, Trash2, Type, Undo2, Wand2, ZoomIn } from "lucide-react";
+import { ArrowLeft, Captions, Check, ImagePlus, Loader2, Sparkles, Upload, Download, Palette, Pause, Play, Plus, Redo2, Scissors, SkipBack, Trash2, Type, Undo2, Wand2, ZoomIn } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Notice, inputClass } from "@/components/ui/primitives";
-import { useWorkspace, updateWorkspace, uid, type EditSettings, type TakeMeta, type TextOverlay, type ZoomClip } from "@/lib/store/workspace";
+import { useWorkspace, updateWorkspace, uid, applyServerLedger, type EditSettings, type ImageClip, type TakeMeta, type TextOverlay, type ZoomClip } from "@/lib/store/workspace";
 import { downloadBlob, extensionFor, loadTake, saveTake } from "@/lib/store/media";
 import { OUT_H, OUT_W, chunkScript, drawFrame, timeCaptions } from "@/lib/studio/render";
+import { getSegmenter, personMask } from "@/lib/studio/segment";
+import { operationPricing } from "@/lib/credits/pricing";
 
 const MIME = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, "0")}.${Math.floor((s % 1) * 10)}`;
 
-type Tool = "trim" | "text" | "captions" | "zoom" | "theme";
-type Sel = { type: "text" | "zoom" | "caption"; id: string } | null;
+type Tool = "trim" | "text" | "captions" | "zoom" | "theme" | "graphics" | "enhance";
+type Sel = { type: "text" | "zoom" | "caption" | "image"; id: string } | null;
 type Safe = "none" | "tiktok" | "reels" | "shorts";
-const TOOLS: { id: Tool; icon: typeof Type }[] = [{ id: "text", icon: Type }, { id: "captions", icon: Captions }, { id: "zoom", icon: ZoomIn }, { id: "trim", icon: Scissors }, { id: "theme", icon: Palette }];
+const TOOLS: { id: Tool; icon: typeof Type }[] = [{ id: "text", icon: Type }, { id: "captions", icon: Captions }, { id: "graphics", icon: ImagePlus }, { id: "zoom", icon: ZoomIn }, { id: "enhance", icon: Sparkles }, { id: "trim", icon: Scissors }, { id: "theme", icon: Palette }];
 /** Approximate areas each app covers with its own buttons and captions (fractions of the frame). */
 const SAFE: Record<Exclude<Safe, "none">, { top: number; bottom: number; right: number }> = { tiktok: { top: 0.11, bottom: 0.25, right: 0.15 }, reels: { top: 0.11, bottom: 0.28, right: 0.13 }, shorts: { top: 0.1, bottom: 0.25, right: 0.15 } };
 const KINDS = ["headline", "text", "label", "number"] as const;
 const KIND_Y: Record<TextOverlay["kind"], number> = { headline: 0.16, text: 0.5, label: 0.3, number: 0.4 };
 const MIN_LEN = 0.3;
+
+function UploadButton({ label, disabled, onFile }: { label: string; disabled: boolean; onFile: (f: File) => void }) {
+  return (
+    <label className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-control border border-line-strong px-3 text-[15px] font-medium hover:bg-subtle">
+      <Upload size={17} aria-hidden="true" />{label}
+      <input type="file" accept="image/*" className="sr-only" disabled={disabled} onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
+    </label>
+  );
+}
+function Toggle({ on, label, disabled, onChange }: { on: boolean; label: string; disabled: boolean; onChange: (v: boolean) => void }) {
+  return <label className="flex min-h-11 items-center gap-3 text-[15px]"><input type="checkbox" checked={on} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="size-5 accent-[var(--brand)]" />{label}</label>;
+}
 
 function TimeRange({ clip, max, disabled, labels, onChange }: { clip: { start: number; end: number }; max: number; disabled: boolean; labels: [string, string]; onChange: (p: { start?: number; end?: number }) => void }) {
   return (["start", "end"] as const).map((k, i) => (
@@ -54,7 +68,7 @@ export function Editor() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const audioRef = useRef<{ ctx: AudioContext; dest: MediaStreamAudioDestinationNode } | null>(null);
+  const audioRef = useRef<{ ctx: AudioContext; dest: MediaStreamAudioDestinationNode; source: MediaElementAudioSourceNode; hp: BiquadFilterNode; gain: GainNode } | null>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [duration, setDuration] = useState(0);
   const [time, setTime] = useState(0);
@@ -113,7 +127,15 @@ export function Editor() {
       const v = videoRef.current, c = canvasRef.current, s = live.current;
       if (v && c && s.edit && s.brand) {
         const ctx = c.getContext("2d");
-        if (ctx) drawFrame(ctx, v, v.currentTime, s.edit, s.timing.captions, s.brand);
+        if (ctx) {
+          // The person mask is only computed when a background effect is on (it is the expensive part).
+          let mask: HTMLCanvasElement | null = null;
+          if (s.edit.background && s.edit.background !== "none" && segRef.current) {
+            maskRef.current ??= document.createElement("canvas");
+            try { if (personMask(segRef.current, v, maskRef.current)) mask = maskRef.current; } catch { /* a dropped frame is fine */ }
+          }
+          drawFrame(ctx, v, v.currentTime, s.edit, s.timing.captions, s.brand, { mask, background: s.edit.bgImageId ? pics.current.get(s.edit.bgImageId) : null, images: pics.current });
+        }
         if (!s.exporting && !v.paused && v.currentTime >= s.edit.trimEnd) { v.pause(); v.currentTime = s.edit.trimStart; }
         if (playhead.current) playhead.current.style.transform = `translateX(${v.currentTime * ppsRef.current}px)`;
       }
@@ -147,7 +169,72 @@ export function Editor() {
     setStacks({ undo: h.undo.length, redo: h.redo.length });
     setResult(null); setEdit(prev);
   };
-  const texts = edit?.texts ?? [], zooms = edit?.zooms ?? [];
+  const texts = edit?.texts ?? [], zooms = edit?.zooms ?? [], images = edit?.images ?? [];
+  const patchImage = (id: string, p: Partial<ImageClip>, tag = `i:${id}`) => patch({ images: images.map((x) => (x.id === id ? { ...x, ...p } : x)) }, tag);
+
+  // Pictures (generated, uploaded, background) live in the device's media store; decode them once.
+  const pics = useRef(new Map<string, ImageBitmap>());
+  const wanted = [...images.map((x) => x.mediaId), ...(edit?.bgImageId ? [edit.bgImageId] : [])].join(",");
+  useEffect(() => {
+    for (const id of wanted.split(",").filter(Boolean)) {
+      if (pics.current.has(id)) continue;
+      void loadTake(id).then((blob) => (blob ? createImageBitmap(blob) : null)).then((bmp) => { if (bmp) pics.current.set(id, bmp); }).catch(() => {});
+    }
+  }, [wanted]);
+  const storePicture = async (blob: Blob) => { const mediaId = `pic-${uid()}`; await saveTake(mediaId, blob); pics.current.set(mediaId, await createImageBitmap(blob)); return mediaId; };
+  const addImage = async (blob: Blob, prompt?: string) => {
+    const mediaId = await storePicture(blob), id = uid();
+    patch({ images: [...images, { id, mediaId, ...span(3), mode: "card" as const, prompt }] });
+    setSel({ type: "image", id });
+  };
+  const [gfxPrompt, setGfxPrompt] = useState("");
+  const [gfxState, setGfxState] = useState<"idle" | "busy" | "error" | "noKey" | "credits">("idle");
+  const generateImage = async () => {
+    if (gfxPrompt.trim().length < 5 || gfxState === "busy") return;
+    setGfxState("busy");
+    try {
+      const res = await fetch("/api/ai/image", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: gfxPrompt.trim() }) });
+      const data = (await res.json().catch(() => ({}))) as { image?: string; ledger?: never };
+      applyServerLedger(data.ledger);
+      if (!res.ok || !data.image) return setGfxState(res.status === 503 ? "noKey" : res.status === 402 ? "credits" : "error");
+      await addImage(await (await fetch(`data:image/png;base64,${data.image}`)).blob(), gfxPrompt.trim());
+      setGfxPrompt(""); setGfxState("idle");
+    } catch { setGfxState("error"); }
+  };
+
+  // Background effects need the on-device person segmenter; it is loaded the first time one is switched on.
+  const segRef = useRef<Awaited<ReturnType<typeof getSegmenter>> | null>(null);
+  const maskRef = useRef<HTMLCanvasElement | null>(null);
+  const [segState, setSegState] = useState<"off" | "loading" | "ready" | "failed">("off");
+  const bgOn = !!edit?.background && edit.background !== "none";
+  useEffect(() => {
+    if (!bgOn || segRef.current) return;
+    let cancelled = false;
+    setSegState("loading");
+    getSegmenter().then((seg) => { if (!cancelled) { segRef.current = seg; setSegState("ready"); } }).catch(() => { if (!cancelled) setSegState("failed"); });
+    return () => { cancelled = true; };
+  }, [bgOn]);
+
+  /** Sound path: the recording goes to the speakers and to the export, optionally through the voice clean-up chain. */
+  const wireAudio = useCallback((enhance: boolean) => {
+    const v = videoRef.current;
+    if (!v) return null;
+    if (!audioRef.current) {
+      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const ctx = new Ctx();
+      const source = ctx.createMediaElementSource(v), dest = ctx.createMediaStreamDestination();
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 90;
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -24; comp.ratio.value = 3.5; comp.attack.value = 0.005; comp.release.value = 0.2;
+      const gain = ctx.createGain(); gain.gain.value = 1.4;
+      hp.connect(comp); comp.connect(gain);
+      audioRef.current = { ctx, dest, source, hp, gain };
+    }
+    const a = audioRef.current;
+    a.source.disconnect(); a.gain.disconnect();
+    const out = enhance ? (a.source.connect(a.hp), a.gain) : a.source;
+    out.connect(a.dest); out.connect(a.ctx.destination);
+    return a;
+  }, []);
   const patchText = (id: string, p: Partial<TextOverlay>, tag = `t:${id}`) => patch({ texts: texts.map((x) => (x.id === id ? { ...x, ...p } : x)) }, tag);
   const patchZoom = (id: string, p: Partial<ZoomClip>, tag = `z:${id}`) => patch({ zooms: zooms.map((x) => (x.id === id ? { ...x, ...p } : x)) }, tag);
   const span = (len: number) => { const at = Math.min(Math.max(videoRef.current?.currentTime ?? 0, edit?.trimStart ?? 0), Math.max(0, (edit?.trimEnd ?? 0) - MIN_LEN)); return { start: at, end: Math.min(edit?.trimEnd ?? at + len, at + len) }; };
@@ -156,16 +243,17 @@ export function Editor() {
   const removeSel = () => {
     if (sel?.type === "text") patch({ texts: texts.filter((x) => x.id !== sel.id) });
     else if (sel?.type === "zoom") patch({ zooms: zooms.filter((x) => x.id !== sel.id) });
+    else if (sel?.type === "image") patch({ images: images.filter((x) => x.id !== sel.id) });
     else return;
     setSel(null);
   };
 
   /** Timeline drag: move a clip, or pull one of its edges. One undo step per drag. */
-  const startDrag = (e: React.PointerEvent, target: { type: "text" | "zoom" | "trim"; id: string }, mode: "move" | "l" | "r") => {
+  const startDrag = (e: React.PointerEvent, target: { type: "text" | "zoom" | "image" | "trim"; id: string }, mode: "move" | "l" | "r") => {
     if (!edit || exporting) return;
     e.preventDefault(); e.stopPropagation();
     if (target.type !== "trim") setSel({ type: target.type, id: target.id });
-    const clip = target.type === "trim" ? { start: edit.trimStart, end: edit.trimEnd } : (target.type === "text" ? texts : zooms).find((x) => x.id === target.id);
+    const clip = target.type === "trim" ? { start: edit.trimStart, end: edit.trimEnd } : (target.type === "text" ? texts : target.type === "image" ? images : zooms).find((x) => x.id === target.id);
     if (!clip) return;
     const x0 = e.clientX, tag = `drag:${target.id}:${e.timeStamp}`, o = { start: clip.start, end: clip.end }, len = o.end - o.start;
     const move = (ev: PointerEvent) => {
@@ -181,11 +269,12 @@ export function Editor() {
     window.addEventListener("pointerup", up);
   };
   // The drag handlers outlive the render they were created in; they always call the latest patchers.
-  const apply = useRef((target: { type: "text" | "zoom" | "trim"; id: string }, next: { start: number; end: number }, tag: string) => { void target; void next; void tag; });
+  const apply = useRef((target: { type: "text" | "zoom" | "image" | "trim"; id: string }, next: { start: number; end: number }, tag: string) => { void target; void next; void tag; });
   useEffect(() => {
     apply.current = (target, next, tag) => {
       if (target.type === "trim") patch({ trimStart: next.start, trimEnd: next.end }, tag);
       else if (target.type === "text") patchText(target.id, next, tag);
+      else if (target.type === "image") patchImage(target.id, next, tag);
       else patchZoom(target.id, next, tag);
     };
   });
@@ -218,15 +307,8 @@ export function Editor() {
     try {
       v.pause();
       // Route the video's sound into the recording (and still to the speakers).
-      if (!audioRef.current) {
-        const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        const ctx = new Ctx();
-        const source = ctx.createMediaElementSource(v);
-        const dest = ctx.createMediaStreamDestination();
-        source.connect(dest);
-        source.connect(ctx.destination);
-        audioRef.current = { ctx, dest };
-      }
+      wireAudio(!!edit.audioEnhance);
+      if (!audioRef.current) throw new Error("no audio");
       await audioRef.current.ctx.resume();
       const stream = new MediaStream([...c.captureStream(30).getVideoTracks(), ...audioRef.current.dest.stream.getAudioTracks()]);
       const mime = MIME.find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
@@ -257,7 +339,7 @@ export function Editor() {
       setResult({ blob, mime: blob.type });
     } catch { setFailed(true); }
     finally { setProgress(null); }
-  }, [edit, item, take]);
+  }, [edit, item, take, wireAudio]);
 
   if (!ws) return <div className="grid h-dvh place-items-center text-muted">{tc("loading")}</div>;
   if (!item || !take) {
@@ -272,6 +354,7 @@ export function Editor() {
   const active = timing.captions.findIndex((c) => time >= c.start && time < c.end);
   const selText = sel?.type === "text" ? texts.find((x) => x.id === sel.id) : undefined;
   const selZoom = sel?.type === "zoom" ? zooms.find((x) => x.id === sel.id) : undefined;
+  const selImage = sel?.type === "image" ? images.find((x) => x.id === sel.id) : undefined;
   const selCap = sel?.type === "caption" ? Number(sel.id) : -1;
   const setCaption = (i: number, value: string) => { if (!edit) return; const next = chunks.map((ch, j) => edit.captions[j] ?? ch.text); next[i] = value; patch({ captions: next }, `c:${i}`); };
   const del = <Button variant="danger" className="mt-4 w-full" onClick={removeSel} disabled={exporting}><Trash2 size={17} aria-hidden="true" />{tc("delete")}</Button>;
@@ -303,6 +386,15 @@ export function Editor() {
       <TimeRange clip={selZoom} max={duration} disabled={exporting} labels={[t("start"), t("end")]} onChange={(p) => patchZoom(selZoom.id, p)} />
       {del}
     </div>
+  ) : selImage ? (
+    <div>
+      <h2 className={h}>{t("toolGraphics")}</h2>
+      <div className="grid grid-cols-2 gap-1.5">
+        {(["card", "full"] as const).map((m) => <button key={m} type="button" aria-pressed={selImage.mode === m} disabled={exporting} onClick={() => patchImage(selImage.id, { mode: m }, "")} className={`min-h-10 rounded-control border px-2 text-sm font-medium ${selImage.mode === m ? "border-brand bg-brand-soft text-brand-ink" : "border-line-strong"}`}>{t(m === "card" ? "gfxCard" : "gfxFull")}</button>)}
+      </div>
+      <TimeRange clip={selImage} max={duration} disabled={exporting} labels={[t("start"), t("end")]} onChange={(p) => patchImage(selImage.id, p)} />
+      {del}
+    </div>
   ) : selCap >= 0 && edit && timing.captions[selCap] ? (
     <div>
       <h2 className={h}>{t("captions")} · {fmt(timing.captions[selCap].start)}</h2>
@@ -310,7 +402,39 @@ export function Editor() {
     </div>
   ) : null;
 
-  const panel = !edit ? null : tool === "text" ? (
+  const panel = !edit ? null : tool === "graphics" ? (
+    <div>
+      <h2 className={h}>{t("toolGraphics")}</h2>
+      <label htmlFor="ed-gfx" className="mb-1.5 block text-sm font-medium">{t("gfxPrompt")}</label>
+      <textarea id="ed-gfx" rows={3} value={gfxPrompt} disabled={exporting || gfxState === "busy"} onChange={(e) => setGfxPrompt(e.target.value)} placeholder={t("gfxPlaceholder")} className={`${inputClass} py-2.5`} />
+      <Button className="mt-2 w-full" onClick={generateImage} disabled={exporting || gfxState === "busy" || gfxPrompt.trim().length < 5} aria-busy={gfxState === "busy"}>
+        {gfxState === "busy" ? <Loader2 size={17} className="animate-spin" aria-hidden="true" /> : <Sparkles size={17} aria-hidden="true" />}{gfxState === "busy" ? t("gfxBusy") : t("gfxGenerate", { credits: operationPricing.image_generation.creditsPerUnit })}
+      </Button>
+      {gfxState !== "idle" && gfxState !== "busy" && <div className="mt-2"><Notice tone="danger">{t(gfxState === "noKey" ? "gfxNoKey" : gfxState === "credits" ? "gfxCredits" : "gfxError")}</Notice></div>}
+      <div className="mt-2"><UploadButton disabled={exporting} label={t("gfxUpload")} onFile={(f) => void addImage(f)} /></div>
+      <p className="mt-3 text-sm leading-relaxed text-muted">{t("gfxVideo", { credits: operationPricing.video_generation.creditsPerUnit })}</p>
+      {images.length > 0 && (
+        <ul className="mt-4 space-y-1.5">
+          {images.map((x) => <li key={x.id}><button type="button" onClick={() => { setSel({ type: "image", id: x.id }); seek(x.start + 0.01); }} className={row(sel?.id === x.id)}><span className="w-12 shrink-0 font-mono text-xs text-muted">{fmt(x.start)}</span><span className="truncate">{x.prompt ?? t("gfxOwn")}</span></button></li>)}
+        </ul>
+      )}
+    </div>
+  ) : tool === "enhance" ? (
+    <div>
+      <h2 className={h}>{t("toolEnhance")}</h2>
+      <Toggle on={!!edit.enhance} disabled={exporting} label={t("enhanceImage")} onChange={(v) => patch({ enhance: v })} />
+      <Toggle on={!!edit.audioEnhance} disabled={exporting} label={t("enhanceAudio")} onChange={(v) => { patch({ audioEnhance: v }); const a = wireAudio(v); void a?.ctx.resume(); }} />
+      <p className="mb-2 mt-4 text-sm font-medium">{t("bgTitle")}</p>
+      <div className="grid grid-cols-2 gap-1.5">
+        {(["none", "blur", "color", "image"] as const).map((m) => <button key={m} type="button" aria-pressed={(edit.background ?? "none") === m} disabled={exporting || (m === "image" && !edit.bgImageId)} onClick={() => patch({ background: m })} className={`min-h-10 rounded-control border px-2 text-sm font-medium disabled:opacity-40 ${(edit.background ?? "none") === m ? "border-brand bg-brand-soft text-brand-ink" : "border-line-strong"}`}>{t(`bg${m[0].toUpperCase()}${m.slice(1)}` as "bgNone")}</button>)}
+      </div>
+      {edit.background === "color" && <label className="mt-2 flex min-h-11 items-center gap-3 text-[15px]"><input type="color" value={edit.bgColor ?? ws.brandKit.primary} disabled={exporting} onChange={(e) => patch({ bgColor: e.target.value }, "bgcolor")} className="size-9 rounded border border-line-strong" />{t("bgColor")}</label>}
+      <div className="mt-2"><UploadButton disabled={exporting} label={t("bgUpload")} onFile={(f) => void storePicture(f).then((id) => patch({ bgImageId: id, background: "image" }))} /></div>
+      {bgOn && segState === "loading" && <p className="mt-2 flex items-center gap-2 text-sm text-muted"><Loader2 size={15} className="animate-spin" aria-hidden="true" />{t("bgLoading")}</p>}
+      {bgOn && segState === "failed" && <div className="mt-2"><Notice tone="danger">{t("bgFailed")}</Notice></div>}
+      <p className="mt-3 text-sm leading-relaxed text-muted">{t("enhanceNote")}</p>
+    </div>
+  ) : tool === "text" ? (
     <div>
       <h2 className={h}>{t("toolText")}</h2>
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
@@ -382,7 +506,7 @@ export function Editor() {
   if (!lanes.length) lanes.push([]);
   const width = Math.max(1, duration * pps);
   const tick = pps >= 90 ? 1 : pps >= 40 ? 2 : 5;
-  const clip = (c: { id: string; start: number; end: number }, type: "text" | "zoom", label: string, tone: string) => (
+  const clip = (c: { id: string; start: number; end: number }, type: "text" | "zoom" | "image", label: string, tone: string) => (
     <div key={c.id} onPointerDown={(e) => startDrag(e, { type, id: c.id }, "move")} title={label}
       className={`absolute top-1 flex h-6 cursor-grab items-center overflow-hidden rounded-md text-xs font-medium text-white ${tone} ${sel?.id === c.id ? "ring-2 ring-white" : ""}`} style={{ left: c.start * pps, width: Math.max(10, (c.end - c.start) * pps) }}>
       <span onPointerDown={(e) => startDrag(e, { type, id: c.id }, "l")} className="h-full w-2 shrink-0 cursor-ew-resize bg-black/25" />
@@ -492,6 +616,7 @@ export function Editor() {
               <div className="h-6 border-b border-line" />
               {lanes.map((_, i) => <div key={i} className={laneLabel}>{i === 0 && <><Type size={15} aria-hidden="true" />{t("toolText")}</>}</div>)}
               <div className={laneLabel}><Captions size={15} aria-hidden="true" />{t("captions")}</div>
+              <div className={laneLabel}><ImagePlus size={15} aria-hidden="true" />{t("toolGraphics")}</div>
               <div className={laneLabel}><ZoomIn size={15} aria-hidden="true" />{t("toolZoom")}</div>
               <div className={laneLabel}><Scissors size={15} aria-hidden="true" />{t("trackVideo")}</div>
             </div>
@@ -507,6 +632,7 @@ export function Editor() {
                       className={`absolute top-1 h-6 truncate rounded-md bg-amber-500 px-1.5 text-left text-xs font-medium text-black ${selCap === i ? "ring-2 ring-white" : ""}`} style={{ left: c.start * pps, width: Math.max(8, (c.end - c.start) * pps - 2) }}>{c.text}</button>
                   ))}
                 </div>
+                <div className="relative h-8 border-b border-line">{images.map((x) => clip(x, "image", x.prompt ?? t("gfxOwn"), "bg-fuchsia-600"))}</div>
                 <div className="relative h-8 border-b border-line">{zooms.map((z) => clip(z, "zoom", `${Math.round(z.from * 100)}% → ${Math.round(z.to * 100)}%`, "bg-sky-600"))}</div>
                 <div className="relative h-8">
                   <div className="absolute inset-y-1 left-0 rounded-md bg-line" style={{ width }} />

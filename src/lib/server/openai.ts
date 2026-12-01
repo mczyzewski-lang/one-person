@@ -44,3 +44,19 @@ export async function searchJson<T>(name: string, system: string, user: string, 
     return JSON.parse(text) as T;
   } catch { return null; }
 }
+
+/**
+ * One vertical picture (PNG, base64) from OpenAI Images.
+ * STATUS: request shape from the public API reference; not yet run with a live key.
+ */
+export async function generateImage(prompt: string): Promise<string | null> {
+  const { key } = await config();
+  const res = await fetch("https://api.openai.com/v1/images/generations", {
+    method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "gpt-image-1", prompt, size: "1024x1536", quality: "medium", n: 1 }),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!res.ok) return null;
+  const data = (await res.json()) as { data?: { b64_json?: string }[] };
+  return data.data?.[0]?.b64_json ?? null;
+}

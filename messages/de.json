@@ -1191,7 +1191,11 @@
       "deleteWorkspaceBody": "Entfernt dein Konto, deine Skripte und deine Aufnahmen aus diesem Browser.",
       "deleteConfirm": "Deinen Workspace und alle Aufnahmen löschen? Das lässt sich nicht rückgängig machen.",
       "logout": "Abmelden",
-      "saved": "Gespeichert"
+      "saved": "Gespeichert",
+      "usedOf": "{used} von {total} Credits verbraucht",
+      "planTitle": "Tarif {name} nach der Testphase",
+      "planPrice": "{usd} oder {eur} pro Monat",
+      "planIncludes": "{credits} KI-Credits jeden Monat. Das sind ungefähr {reels} Reels, jeweils mit Recherche, Skript, Teleprompter, Untertiteln, einigen Grafiken und einer erzeugten Videoaufnahme."
     },
     "ledger": {
       "trial_grant": "Test-Credits",
@@ -1202,7 +1206,9 @@
       "refund": "Erstattung",
       "thoughts": "Gedanken-Dump",
       "business_profile": "Unternehmensprofil",
-      "comment_reply": "Antwort auf Kommentar"
+      "comment_reply": "Antwort auf Kommentar",
+      "image_generation": "Erzeugte Grafik",
+      "video_generation": "Erzeugtes Video (5 s)"
     },
     "thoughts": {
       "navLabel": "Gedanken-Dump",
@@ -1310,7 +1316,32 @@
       "safeNote": "Gestrichelte Linien zeigen ungefähr, wo die App ihre Buttons und die Beschreibung einblendet. Sie sind nicht im Export.",
       "themeNote": "Farben und Schrift stammen aus deinem Brand Kit. Ändern kannst du sie in den Einstellungen.",
       "timelineZoom": "Zeitleisten-Skalierung",
-      "trackVideo": "Video"
+      "trackVideo": "Video",
+      "toolGraphics": "Grafik",
+      "toolEnhance": "Verbessern",
+      "gfxPrompt": "Beschreibe die Grafik",
+      "gfxPlaceholder": "Zum Beispiel: drei versteckte Kosten beim Wohnungskauf als einfache Infografik",
+      "gfxGenerate": "Grafik erzeugen (ca. {credits} Credits)",
+      "gfxBusy": "Wird erzeugt…",
+      "gfxUpload": "Eigene Grafik hochladen",
+      "gfxOwn": "Eigene Grafik",
+      "gfxCard": "Karte",
+      "gfxFull": "Vollbild",
+      "gfxVideo": "Ein erzeugtes Video kostet ca. {credits} Credits pro 5 Sekunden. Videoerzeugung ist im Editor noch nicht verfügbar.",
+      "gfxError": "Die Grafik konnte nicht erzeugt werden. Versuche es erneut.",
+      "gfxNoKey": "OpenAI ist noch nicht verbunden. Füge den API-Schlüssel im Admin-Bereich hinzu.",
+      "gfxCredits": "Du hast nicht genug KI-Credits dafür.",
+      "enhanceImage": "Bild verbessern",
+      "enhanceAudio": "Ton verbessern",
+      "enhanceNote": "Die Bildverbesserung hebt Helligkeit, Kontrast und Farben leicht an. Die Tonverbesserung entfernt Dröhnen und gleicht deine Stimme aus. Das Freistellen des Hintergrunds läuft auf deinem Gerät, daher können Vorschau und Export langsamer sein.",
+      "bgTitle": "Hintergrund hinter dir",
+      "bgNone": "Unverändert",
+      "bgBlur": "Unschärfe",
+      "bgColor": "Farbe",
+      "bgImage": "Bild",
+      "bgUpload": "Hintergrund hochladen",
+      "bgLoading": "Modell zum Freistellen wird geladen…",
+      "bgFailed": "Das Freistellen des Hintergrunds konnte auf diesem Gerät nicht starten."
     },
     "research": {
       "sub": "Was deine Zielgruppe fragt, was in deiner Nische funktioniert und was du als Nächstes aufnehmen solltest.",

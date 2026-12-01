@@ -1191,7 +1191,11 @@
       "deleteWorkspaceBody": "Borra tu cuenta, tus guiones y tus grabaciones de este navegador.",
       "deleteConfirm": "¿Eliminar tu espacio de trabajo y todas las grabaciones? Esta acción no se puede deshacer.",
       "logout": "Cerrar sesión",
-      "saved": "Guardado"
+      "saved": "Guardado",
+      "usedOf": "{used} de {total} créditos usados",
+      "planTitle": "Plan {name} tras la prueba",
+      "planPrice": "{usd} o {eur} al mes",
+      "planIncludes": "{credits} créditos de IA cada mes. Son aproximadamente {reels} reels, cada uno con investigación, guion, teleprompter, subtítulos, algunas imágenes y una toma de vídeo generada."
     },
     "ledger": {
       "trial_grant": "Créditos de prueba",
@@ -1202,7 +1206,9 @@
       "refund": "Reembolso",
       "thoughts": "Volcado de ideas",
       "business_profile": "Perfil del negocio",
-      "comment_reply": "Respuesta a comentario"
+      "comment_reply": "Respuesta a comentario",
+      "image_generation": "Imagen generada",
+      "video_generation": "Vídeo generado (5 s)"
     },
     "thoughts": {
       "navLabel": "Volcado de ideas",
@@ -1310,7 +1316,32 @@
       "safeNote": "Las líneas discontinuas muestran aproximadamente dónde la app coloca sus botones y la descripción. No aparecen en la exportación.",
       "themeNote": "Los colores y la fuente vienen de tu kit de marca. Cámbialos en Ajustes.",
       "timelineZoom": "Escala de la línea de tiempo",
-      "trackVideo": "Vídeo"
+      "trackVideo": "Vídeo",
+      "toolGraphics": "Gráficos",
+      "toolEnhance": "Mejorar",
+      "gfxPrompt": "Describe la imagen",
+      "gfxPlaceholder": "Por ejemplo: tres costes ocultos al comprar un piso como infografía sencilla",
+      "gfxGenerate": "Generar imagen (unos {credits} créditos)",
+      "gfxBusy": "Generando…",
+      "gfxUpload": "Subir tu propia imagen",
+      "gfxOwn": "Imagen propia",
+      "gfxCard": "Tarjeta",
+      "gfxFull": "Pantalla completa",
+      "gfxVideo": "Un vídeo generado cuesta unos {credits} créditos por 5 segundos. La generación de vídeo aún no está disponible en el editor.",
+      "gfxError": "No se pudo generar la imagen. Inténtalo de nuevo.",
+      "gfxNoKey": "OpenAI todavía no está conectado. Añade la clave de API en el panel de administración.",
+      "gfxCredits": "No tienes suficientes créditos de IA para esto.",
+      "enhanceImage": "Mejorar imagen",
+      "enhanceAudio": "Mejorar sonido",
+      "enhanceNote": "La mejora de imagen sube ligeramente el brillo, el contraste y el color. La mejora de sonido quita el retumbe e iguala tu voz. La eliminación del fondo se ejecuta en tu dispositivo, así que la vista previa y la exportación pueden ir más lentas.",
+      "bgTitle": "Fondo detrás de ti",
+      "bgNone": "Sin cambios",
+      "bgBlur": "Desenfoque",
+      "bgColor": "Color",
+      "bgImage": "Imagen",
+      "bgUpload": "Subir un fondo",
+      "bgLoading": "Cargando el modelo para quitar el fondo…",
+      "bgFailed": "No se pudo iniciar la eliminación del fondo en este dispositivo."
     },
     "research": {
       "sub": "Qué pregunta tu audiencia, qué funciona en tu nicho y qué grabar a continuación.",

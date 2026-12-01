@@ -100,18 +100,56 @@ function drawText(ctx: CanvasRenderingContext2D, o: TextOverlay, t: number, bran
   ctx.restore();
 }
 
-export function drawFrame(ctx: CanvasRenderingContext2D, video: HTMLVideoElement, t: number, edit: EditSettings, captions: Caption[], brand: BrandKit) {
+export interface FrameExtras { mask?: HTMLCanvasElement | null; background?: CanvasImageSource | null; images?: Map<string, ImageBitmap> }
+let scratch: HTMLCanvasElement | null = null;
+const cover = (ctx: CanvasRenderingContext2D, src: CanvasImageSource, sw: number, sh: number, x: number, y: number, w: number, h: number) => { const k = Math.max(w / sw, h / sh); ctx.drawImage(src, x + (w - sw * k) / 2, y + (h - sh * k) / 2, sw * k, sh * k); };
+
+export function drawFrame(ctx: CanvasRenderingContext2D, video: HTMLVideoElement, t: number, edit: EditSettings, captions: Caption[], brand: BrandKit, extra: FrameExtras = {}) {
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, OUT_W, OUT_H);
   const vw = video.videoWidth, vh = video.videoHeight;
   if (vw && vh) {
     const scale = Math.max(OUT_W / vw, OUT_H / vh) * zoomAt(edit.zooms, t);
     // Zooms push in towards the face area (slightly above the middle), not the geometric centre.
-    ctx.drawImage(video, (OUT_W - vw * scale) / 2, OUT_H * 0.42 - vh * scale * 0.42, vw * scale, vh * scale);
+    const dx = (OUT_W - vw * scale) / 2, dy = OUT_H * 0.42 - vh * scale * 0.42, dw = vw * scale, dh = vh * scale;
+    const fx = edit.enhance ? "brightness(1.05) contrast(1.08) saturate(1.14)" : "none";
+    const bg = edit.background ?? "none";
+    if (bg !== "none" && extra.mask) {
+      // Background first, then the person cut out with the mask on a scratch canvas.
+      if (bg === "blur") { ctx.filter = "blur(22px)"; ctx.drawImage(video, dx - 40, dy - 40, dw + 80, dh + 80); ctx.filter = "none"; }
+      else if (bg === "image" && extra.background) { const b = extra.background as ImageBitmap; cover(ctx, b, b.width, b.height, 0, 0, OUT_W, OUT_H); }
+      else { ctx.fillStyle = edit.bgColor ?? brand.primary; ctx.fillRect(0, 0, OUT_W, OUT_H); }
+      scratch ??= document.createElement("canvas");
+      if (scratch.width !== OUT_W) { scratch.width = OUT_W; scratch.height = OUT_H; }
+      const s = scratch.getContext("2d")!;
+      s.globalCompositeOperation = "source-over";
+      s.clearRect(0, 0, OUT_W, OUT_H);
+      s.filter = fx; s.drawImage(video, dx, dy, dw, dh);
+      s.globalCompositeOperation = "destination-in";
+      s.filter = "blur(3px)"; s.drawImage(extra.mask, dx, dy, dw, dh); s.filter = "none";
+      ctx.drawImage(scratch, 0, 0);
+    } else { ctx.filter = fx; ctx.drawImage(video, dx, dy, dw, dh); ctx.filter = "none"; }
   }
   const font = FONTS[brand.font];
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  for (const im of edit.images ?? []) {
+    const src = extra.images?.get(im.mediaId);
+    if (!src || t < im.start || t >= im.end) continue;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.3, Math.min(1, (t - im.start) / 0.2, (im.end - t) / 0.2));
+    if (im.mode === "full") cover(ctx, src, src.width, src.height, 0, 0, OUT_W, OUT_H);
+    else {
+      // A card in the upper half, so the speaker stays visible underneath.
+      const w = OUT_W - 110, h = Math.min(w * (src.height / src.width), 560), x = 55, y = 170;
+      ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+      roundRect(ctx, x, y, w, h, 28); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.shadowColor = "transparent";
+      roundRect(ctx, x, y, w, h, 28); ctx.clip();
+      cover(ctx, src, src.width, src.height, x, y, w, h);
+    }
+    ctx.restore();
+  }
   if (edit.texts) {
     for (const o of edit.texts) if (o.text.trim() && t >= o.start && t < o.end) drawText(ctx, o, t, brand, font);
   } else if (edit.hookOn && edit.hookText.trim() && t - edit.trimStart < HOOK_SECONDS) {
