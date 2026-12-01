@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Plus, Scissors, Search, Trash2, Video } from "lucide-react";
+import { BarChart3, CalendarDays, Download, Inbox, LogOut, Mic, Pencil, Plus, Scissors, Search, Trash2, Video } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/routing";
 import { targetMarkets } from "@/lib/config/site";
@@ -74,6 +74,8 @@ export function ContentScreen() {
   const { ws, update } = useWorkspace();
   const router = useRouter();
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  const tc = useTranslations("common");
   const [filter, setFilter] = useState<ContentStatus | "all">("all");
   const [selected, setSelected] = useState<string[]>([]);
   if (!ws) return null;
@@ -111,6 +113,7 @@ export function ContentScreen() {
           <ul className="space-y-3">
             {items.map((it) => (
               <li key={it.id}>
+                {editing === it.id ? <AddIdea item={it} onClose={() => setEditing(null)} /> : (
                 <Card className="p-4 sm:p-5">
                   <div className="flex items-start gap-3">
                     {it.status === "readyToRecord" && (
@@ -130,13 +133,15 @@ export function ContentScreen() {
                       <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-muted">{it.script}</p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         <Link href={recordHref([it.id])} className={buttonClass(it.status === "readyToRecord" ? "primary" : "secondary", "md")}><Video size={18} aria-hidden="true" />{it.takes.length ? t("studio.retake") : t("content.record")}</Link>
-                        {it.takes.some((x) => x.stored) && <Link href={`/app/edit?id=${it.id}`} className={buttonClass("primary", "md")}><Scissors size={18} aria-hidden="true" />{t("editor.edit")}</Link>}
+                        {it.takes.some((x) => x.stored) && <Link href={`/app/edit?id=${it.id}`} className={buttonClass("primary", "md")}><Scissors size={18} aria-hidden="true" />{t("editor.title")}</Link>}
                         {it.takes.some((x) => x.stored) && <Button variant="secondary" onClick={() => download(it)}><Download size={18} aria-hidden="true" />{t("content.download")}</Button>}
+                        <Button variant="secondary" onClick={() => setEditing(it.id)}><Pencil size={17} aria-hidden="true" />{tc("edit")}</Button>
                         <Button variant="ghost" onClick={() => remove(it)} aria-label={`${t("content.select")}: ${it.title} ×`}><Trash2 size={18} aria-hidden="true" /></Button>
                       </div>
                     </div>
                   </div>
                 </Card>
+                )}
               </li>
             ))}
           </ul>
@@ -177,15 +182,16 @@ function VideoPreview({ label, note, headline, caption, brand }: { label: string
   );
 }
 
-function AddIdea({ onClose }: { onClose: () => void }) {
+/** Add a new idea, or edit an existing one when `item` is given (recordings and editor settings are kept). */
+function AddIdea({ onClose, item }: { onClose: () => void; item?: ContentItem }) {
   const t = useTranslations("app.content");
   const tc = useTranslations("common");
   const { ws, update } = useWorkspace();
-  const [format, setFormat] = useState<"hook" | "qa">("hook");
-  const [title, setTitle] = useState("");
-  const [question, setQuestion] = useState("");
-  const [script, setScript] = useState("");
-  const [videoTitle, setVideoTitle] = useState("");
+  const [format, setFormat] = useState<"hook" | "qa">(item?.format ?? "hook");
+  const [title, setTitle] = useState(item?.title ?? "");
+  const [question, setQuestion] = useState(item?.question ?? "");
+  const [script, setScript] = useState(item?.script ?? "");
+  const [videoTitle, setVideoTitle] = useState(item?.videoTitle ?? "");
   const [err, setErr] = useState<{ title?: string; script?: string }>({});
   if (!ws) return null;
   const submit = (e: React.FormEvent) => {
@@ -195,15 +201,22 @@ function AddIdea({ onClose }: { onClose: () => void }) {
     if (wordCount(script) < 3) er.script = t("errScript");
     setErr(er);
     if (Object.keys(er).length) return;
-    const item: ContentItem = {
-      id: uid(), title: title.trim(), videoTitle: videoTitle.trim() || undefined, format, question: format === "qa" ? question.trim() || undefined : undefined, script: script.trim(),
-      language: ws.business?.contentLanguage ?? "en", status: "readyToRecord", source: "own", createdAt: new Date().toISOString(), takes: [],
-    };
-    update((w) => ({ ...w, items: [item, ...w.items] }));
+    const fields = { title: title.trim(), videoTitle: videoTitle.trim() || undefined, format, question: format === "qa" ? question.trim() || undefined : undefined, script: script.trim() };
+    if (item) {
+      update((w) => ({ ...w, items: w.items.map((x) => {
+        if (x.id !== item.id) return x;
+        // A changed script gets fresh captions; a changed video title replaces the headline already placed in the editor.
+        const edit = x.edit && { ...x.edit, captions: fields.script === x.script ? x.edit.captions : [], texts: x.edit.texts?.map((o, k) => (o.kind === "headline" && k === x.edit!.texts!.findIndex((h) => h.kind === "headline") && fields.videoTitle && fields.videoTitle !== x.videoTitle ? { ...o, text: fields.videoTitle } : o)) };
+        return { ...x, ...fields, edit };
+      }) }));
+    } else {
+      const created: ContentItem = { id: uid(), ...fields, language: ws.business?.contentLanguage ?? "en", status: "readyToRecord", source: "own", createdAt: new Date().toISOString(), takes: [] };
+      update((w) => ({ ...w, items: [created, ...w.items] }));
+    }
     onClose();
   };
   return (
-    <Card className="mb-6 p-5">
+    <Card className={item ? "p-5" : "mb-6 p-5"}>
       <div className="grid gap-6 lg:grid-cols-[1fr_230px]">
       <form onSubmit={submit} noValidate className="min-w-0 space-y-4">
         <fieldset>
