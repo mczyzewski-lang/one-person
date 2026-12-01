@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BarChart3, CalendarDays, Check, ChevronDown, Coins, Home, Inbox, LayoutList, Lightbulb, MessagesSquare, MoreHorizontal, Search, Settings, Video, X } from "lucide-react";
+import { BarChart3, CalendarDays, Coins, Home, Inbox, LayoutList, Lightbulb, MoreHorizontal, Search, Settings, Video, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LogoMark } from "@/components/brand/Logo";
+import { TeamSwitcher } from "@/components/brand/TeamSwitcher";
 import { useWorkspace, trialDaysLeft, trialExpired, type Workspace } from "@/lib/store/workspace";
 import { balance } from "@/lib/credits/ledger";
 import { Notice } from "@/components/ui/primitives";
@@ -49,21 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-1">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-subtle p-4 lg:flex">
         <Link href="/app" className="mb-3 flex items-center gap-2 px-2 text-lg font-semibold"><LogoMark size={28} />One-Person <span className="text-muted">AI</span></Link>
-        <details className="group relative mb-4">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 rounded-control border border-line-strong bg-surface px-2 shadow-sm transition-colors hover:border-brand group-open:border-brand [&::-webkit-details-marker]:hidden">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-grad-brand text-white"><MessagesSquare size={17} aria-hidden="true" /></span>
-            <span className="min-w-0 flex-1 text-[14px] font-semibold leading-tight" title={t("teams.label")}>{t("teams.smt")}</span>
-            <ChevronDown size={16} className="shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <ul className="absolute inset-x-0 top-full z-10 mt-1 rounded-control border border-line bg-surface p-1 shadow-card">
-            <li className="flex min-h-10 items-center justify-between gap-2 rounded-lg bg-brand-soft px-2.5 text-[15px] font-semibold text-brand-ink">{t("teams.smt")}<Check size={16} aria-hidden="true" /></li>
-            {(["marketing", "video", "sales", "finance", "support", "ops"] as const).map((k) => (
-              <li key={k} className="flex min-h-10 items-center justify-between gap-2 px-2.5 text-[15px] text-muted">
-                <span className="min-w-0 py-1.5 leading-tight">{t(`teams.${k}`)}</span><span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-wide">{tc("comingSoon")}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
+        <TeamSwitcher className="mb-4" label={t("teams.label")} current={t("teams.smt")} soon={(["marketing", "video", "sales", "finance", "support", "ops"] as const).map((k) => t(`teams.${k}`))} soonLabel={tc("comingSoon")} />
         <nav className="flex-1 space-y-1">
           {NAV.map(({ href, key, icon: Icon }) => (
             <Link key={key} href={href} aria-current={isActive(href) ? "page" : undefined}

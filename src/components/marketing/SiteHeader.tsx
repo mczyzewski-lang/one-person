@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import { Check, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/Logo";
+import { TeamSwitcher } from "@/components/brand/TeamSwitcher";
 import { ButtonLink } from "@/components/ui/Button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { industries } from "@/lib/config/site";
@@ -27,19 +28,7 @@ export async function SiteHeader() {
           <Logo size={24} />
         </Link>
         <nav aria-label={t("nav.menu")} className="hidden items-center gap-1 md:flex">
-          <div className="group relative">
-            <Link href="/social-media-team" aria-haspopup="true" className="flex min-h-10 items-center gap-1.5 rounded-control border border-line-strong bg-surface px-3 text-[15px] font-semibold text-ink hover:border-brand">
-              {t("app.teams.smt")}<ChevronDown size={16} className="text-muted" aria-hidden="true" />
-            </Link>
-            <ul className={panel}>
-              <li><Link href="/social-media-team" className="flex min-h-10 items-center justify-between gap-2 rounded-lg bg-brand-soft px-2.5 text-[15px] font-semibold text-brand-ink">{t("app.teams.smt")}<Check size={16} aria-hidden="true" /></Link></li>
-              {SOON.map((k) => (
-                <li key={k} className="flex min-h-10 items-center justify-between gap-2 px-2.5 text-[15px] text-muted">
-                  <span className="min-w-0 py-1.5 leading-tight">{t(`app.teams.${k}`)}</span><span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-wide">{t("common.comingSoon")}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <TeamSwitcher className="mr-1 w-56" label={t("app.teams.label")} current={t("app.teams.smt")} soon={SOON.map((k) => t(`app.teams.${k}`))} soonLabel={t("common.comingSoon")} />
           <Link href="/social-media-team#how" className={item}>{t("nav.how")}</Link>
           <div className="group relative">
             <Link href="/social-media-team#who" aria-haspopup="true" className={`${item} flex items-center gap-1`}>{t("nav.who")}<ChevronDown size={15} aria-hidden="true" /></Link>
