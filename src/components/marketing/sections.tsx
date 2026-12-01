@@ -22,7 +22,8 @@ async function offerValues() {
   return { credits: formatCreditsValue(locale), days: trialOffer.durationDays };
 }
 
-export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h1: ReactNode; sub: string; blueprint: ResolvedBlueprint }) {
+/** `photo`: a generated picture of the profession recording on a phone; the team map overlaps its lower edge. */
+export async function Hero({ eyebrow, h1, sub, blueprint, photo = "/media/hero/generic.jpg" }: { eyebrow: string; h1: ReactNode; sub: string; blueprint: ResolvedBlueprint; photo?: string }) {
   const t = await getTranslations();
   const v = await offerValues();
   return (
@@ -42,7 +43,9 @@ export async function Hero({ eyebrow, h1, sub, blueprint }: { eyebrow: string; h
           </ul>
         </div>
         <Link href="/social-media-team/blueprint" aria-label={t("common.exploreBlueprint")} className="hidden lg:block">
-          <BlueprintMini blueprint={blueprint} label={t("home.previewLabel")} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative, fixed-size, already compressed */}
+          <img src={photo} alt="" width={960} height={720} className="aspect-[4/3] w-full rounded-[1.6rem] object-cover shadow-card" />
+          <div className="relative -mt-24 px-4 [&>div]:shadow-[0_24px_50px_-18px_rgba(18,18,43,0.45)]"><BlueprintMini blueprint={blueprint} label={t("home.previewLabel")} /></div>
         </Link>
       </div>
     </section>
