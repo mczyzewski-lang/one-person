@@ -198,3 +198,14 @@ p { text-wrap: pretty; }
 h1, h2, h3, p, li, dt, dd { overflow-wrap: anywhere; }
 
 @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+
+/* App entrance: the monogram assembles, then the screen clears. */
+.splash { animation: splash-out 0.35s ease 1.55s both; }
+.splash-one { animation: splash-one 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.splash-person { animation: splash-person 0.85s cubic-bezier(0.5, 0, 0.15, 1) 0.3s both; }
+.splash-dome { animation: splash-swap 0.01s linear 1.15s both; }
+.splash-body { animation: splash-swap 0.01s linear 1.15s both reverse; }
+@keyframes splash-one { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes splash-person { 0% { opacity: 0; transform: translateX(190px); } 18% { opacity: 1; } 100% { opacity: 1; transform: translateX(0); } }
+@keyframes splash-swap { from { opacity: 1; } to { opacity: 0; } }
+@keyframes splash-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; pointer-events: none; } }
