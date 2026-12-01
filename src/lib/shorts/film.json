@@ -1,5 +1,5 @@
 {
- "end": 68.9,
+ "end": 70.1,
  "beats": [
   {
    "scene": "title",
@@ -39,38 +39,38 @@
   },
   {
    "scene": "content",
-   "text": "Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Then you add captions, titles and zooms in the editor.",
+   "text": "Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Captions and titles are added automatically, and you can adjust anything in the editor.",
    "start": 32.16,
-   "dur": 11.94
+   "dur": 13.15
   },
   {
    "scene": "publishing",
    "text": "Module three: Publishing and community. You pick the platforms and the time. Paste a comment, and it drafts your reply, and turns a good question into your next video.",
-   "start": 44.33,
+   "start": 45.53,
    "dur": 9.62
   },
   {
    "scene": "cut-laptop",
    "text": "And running the whole thing?",
-   "start": 54.17,
+   "start": 55.37,
    "dur": 1.12
   },
   {
    "scene": "brain",
    "text": "One brain. It remembers your business, your notes and your results, so every post makes the next one better.",
-   "start": 55.51,
+   "start": 56.72,
    "dur": 6.34
   },
   {
    "scene": "cut-typing",
    "text": "One person, zero employees,",
-   "start": 62.07,
+   "start": 63.27,
    "dur": 2.08
   },
   {
    "scene": "outro",
    "text": "a full social media team. Comment TEAM and I'll send you the link.",
-   "start": 64.36,
+   "start": 65.57,
    "dur": 3.52
   }
  ]

@@ -83,12 +83,12 @@ Odczytany z napisów wypalonych w obrazie. Zapisuję kolejność i funkcję zda�
 Ten sam szkielet, własne zdania i tylko to, co produkt faktycznie robi. Nie obiecujemy odpowiadania na DM-y, śledzenia przychodu ani porannego briefu, bo tego nie ma.
 
 1. I built an AI social media team for a one-person business. With zero employees.
-2. And today I'm showing you the whole system. Let me show you.
+2. It looks complicated. It isn't. Your part is three things: talk, record, approve.
 3. It handles everything: research, scripts, recording, editing and publishing.
 4. But nothing goes public until you approve it.
 5. Module one: Research. It starts with your website and your own voice notes. Then it finds what your audience keeps asking, and marks every finding as a fact with a source, or as a suggestion.
 6. No made-up numbers.
-7. Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Then you add captions, titles and zooms in the editor.
+7. Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Captions and titles are added automatically, and you can adjust anything in the editor.
 8. Module three: Publishing and community. You pick the platforms and the time. Paste a comment, and it drafts your reply, and turns a good question into your next video.
 9. And running the whole thing?
 10. One brain. It remembers your business, your notes and your results, so every post makes the next one better.

@@ -59,7 +59,7 @@ const TEXT = {
     groups: { research: "Research", content: "Content Studio", publishing: "Publishing & Community", growth: "Growth" } as Record<string, string>,
     handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
     roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
-    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], easeTitle: "Your part", ease: ["Talk", "Record", "Approve"], stamp: "Approved by you", module: "Module", cta: "Comment “TEAM”",
+    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], easeTitle: "Your part", ease: ["Talk", "Record", "Accept & publish"], accept: "Accept & publish", accepted: "Approved by you", module: "Module", cta: "Comment “TEAM”",
     outcome: { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" } as Record<string, string>,
     key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM", "isnt", "three", "talk", "record"],
     card: {
@@ -76,7 +76,7 @@ const TEXT = {
     groups: { research: "Research", content: "Studio treści", publishing: "Publikacja i społeczność", growth: "Wzrost" } as Record<string, string>,
     handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
     roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
-    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Zatwierdzasz"], stamp: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „ZESPÓŁ”",
+    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i publikuj"], accept: "Akceptuj i publikuj", accepted: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „ZESPÓŁ”",
     outcome: { research: "Wiesz, co nagrać", content: "Nagrane bez uczenia się na pamięć", publishing: "Wychodzi, gdy zatwierdzisz" } as Record<string, string>,
     key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "ZESPÓŁ", "Nie", "trzy", "mówisz", "nagrywasz", "zatwierdzasz"],
     card: {
@@ -97,11 +97,11 @@ const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 /** Camera for a scene at its local time: position on the map, zoom and tilt of the board. */
 function target(f: Film, i: number, local: number) {
   const b = f.beats[i], p = PLAN[b.scene], span = sceneEndOf(f, i) - b.start;
-  if (p.group) { const g = GROUPS.find((x) => x.id === p.group)!; return { x: g.x + GW / 2 + (g.x < 300 ? 40 : -40), y: g.y + GH / 2 - 60, s: 1.75 + 0.06 * (local / span), rx: 16 }; }
-  if (b.scene === "overview") return { x: W / 2, y: lerp(560, 1260, local / span), s: 1.5, rx: 26 };
-  if (b.scene === "approve") return { x: 330, y: 1400, s: 1.75, rx: 12 };
-  if (b.scene === "brain") return { x: W / 2, y: 760, s: 1.45 + 0.05 * (local / span), rx: 14 };
-  if (b.scene === "teaser") return { x: W / 2, y: H / 2 + 40, s: 1.04, rx: 10 };
+  if (p.group) { const g = GROUPS.find((x) => x.id === p.group)!; return { x: g.x + GW / 2 + (g.x < 300 ? 40 : -40), y: g.y + GH / 2 - 60, s: 1.75 + 0.06 * (local / span), rx: 0 }; }
+  if (b.scene === "overview") return { x: W / 2, y: lerp(560, 1260, local / span), s: 1.5, rx: 18 };
+  if (b.scene === "approve") return { x: 330, y: 1400, s: 1.75, rx: 0 };
+  if (b.scene === "brain") return { x: W / 2, y: 760, s: 1.45 + 0.05 * (local / span), rx: 0 };
+  if (b.scene === "teaser") return { x: W / 2, y: H / 2 + 40, s: 1.04, rx: 0 };
   return { x: W / 2, y: H / 2, s: 1, rx: 0 };
 }
 
@@ -256,7 +256,8 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
 
   const i = beatAtOf(F, t), beat = BEATS[i], plan = PLAN[beat.scene], local = Math.max(0, t - beat.start);
   const from = i > 0 ? target(F, i - 1, sceneEnd(i - 1) - BEATS[i - 1].start) : target(F, 0, 0), to = target(F, i, local), p = ease(local / 0.75);
-  const cam = { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), s: lerp(from.s, to.s, p), rx: lerp(from.rx, to.rx, p) };
+  const cam = { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), s: lerp(from.s, to.s, p), // Text is only sharp when the board is flat, so it tilts during the move and settles flat on arrival.
+    rx: lerp(from.rx, to.rx, p) + (p < 1 ? 11 * Math.sin(Math.PI * p) : 0) };
   const dimAll = beat.scene === "teaser";
   const brainOn = beat.scene === "brain" || beat.scene === "outro";
   const groupOpacity = (id: string) => (dimAll ? 0.3 : plan.group ? (plan.group === id ? 1 : 0.2) : beat.scene === "brain" ? 0.45 : 1);
@@ -403,12 +404,19 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
             {X.scope.map((x, k) => { const at = 1.5 + k * ((sceneEnd(i) - beat.start - 2.2) / X.scope.length), a = ease((local - at) / 0.2); return <li key={x} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] font-extrabold text-white" style={{ opacity: a, transform: `scale(${0.7 + 0.3 * a})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 24px -8px rgba(91,46,229,0.9)" }}><Check size={13} className="text-[#b9f5cd]" />{x}</li>; })}
           </ul>
         )}
-        {/* objection: a stamp on the handoff */}
-        {beat.scene === "approve" && slot < 0 && (
-          <p className="absolute inset-x-0 top-[30%] flex justify-center" style={{ opacity: ease((local - 1.55) / 0.15), transform: `scale(${1.6 - 0.6 * ease((local - 1.55) / 0.18)}) rotate(-7deg)` }}>
-            <span className="rounded-lg border-[3px] border-[#1f9d55] bg-white/90 px-3 py-1 text-[17px] font-extrabold uppercase tracking-wider text-[#1f9d55]">{X.stamp}</span>
-          </p>
-        )}
+        {/* objection: nothing leaves until the owner presses the button */}
+        {beat.scene === "approve" && slot < 0 && (() => {
+          const span = sceneEnd(i) - beat.start, click = span - 0.75, a = ease((local - 1.55) / 0.2), go = ease((local - 1.7) / (click - 1.7)), pressed = local > click && local < click + 0.14, done = local > click + 0.14;
+          return (
+            <div className="absolute inset-x-0 top-[27%] flex justify-center" style={{ opacity: a }}>
+              <p className="relative inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[18px] font-extrabold text-white" style={{ transform: `scale(${pressed ? 0.93 : 1})`, backgroundImage: done ? "linear-gradient(115deg, #16803f, #1f9d55 55%, #37c878)" : "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: `inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px ${done ? "rgba(31,157,85,0.9)" : "rgba(91,46,229,0.9)"}` }}>
+                {done && <Check size={19} />}{done ? X.accepted : X.accept}
+                {done && <span className="absolute inset-0 rounded-2xl border-2 border-[#1f9d55]" style={{ opacity: 1 - ease((local - click - 0.14) / 0.45), transform: `scale(${1 + 0.35 * ease((local - click - 0.14) / 0.45)})` }} />}
+                <svg viewBox="0 0 28 42" className="absolute h-7 w-5" style={{ left: `${lerp(118, 62, go)}%`, top: `${lerp(190, 52, go)}%` }}><path d="M1 1 L1 34 L9 26 L15 40 L21 37 L15 24 L27 24 Z" fill="#12122b" stroke="#fff" strokeWidth={3} strokeLinejoin="round" /></svg>
+              </p>
+            </div>
+          );
+        })()}
         {/* where we are: module counter and progress */}
         {plan.group && (() => {
           const order = ["research", "content", "publishing"], n = order.indexOf(plan.group), a = ease(local / 0.3);

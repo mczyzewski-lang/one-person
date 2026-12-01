@@ -1,5 +1,5 @@
 {
- "end": 79.81,
+ "end": 81.08,
  "beats": [
   {
    "scene": "title",
@@ -39,38 +39,38 @@
   },
   {
    "scene": "content",
-   "text": "Moduł drugi: treści. Z tych wniosków powstają scenariusze w twoim stylu. Czytasz je z promptera, który podąża za twoim głosem, więc niczego nie uczysz się na pamięć. Potem dodajesz napisy, tytuły i zbliżenia w edytorze.",
+   "text": "Moduł drugi: treści. Z tych wniosków powstają scenariusze w twoim stylu. Czytasz je z promptera, który podąża za twoim głosem, więc niczego nie uczysz się na pamięć. Napisy i tytuły dodają się automatycznie, a w edytorze możesz wszystko poprawić.",
    "start": 37.33,
-   "dur": 14.02
+   "dur": 15.3
   },
   {
    "scene": "publishing",
    "text": "Moduł trzeci: publikacja i społeczność. Wybierasz platformy i godzinę. Wklejasz komentarz, a system pisze szkic odpowiedzi i zamienia dobre pytanie w twój następny film.",
-   "start": 51.57,
+   "start": 52.84,
    "dur": 10.76
   },
   {
    "scene": "cut-laptop",
    "text": "A kto tym wszystkim kieruje?",
-   "start": 62.55,
+   "start": 63.83,
    "dur": 1.59
   },
   {
    "scene": "brain",
    "text": "Jeden mózg. Pamięta twoją firmę, twoje notatki i twoje wyniki, więc każda publikacja poprawia następną.",
-   "start": 64.36,
+   "start": 65.64,
    "dur": 7.19
   },
   {
    "scene": "cut-typing",
    "text": "Jedna osoba, zero pracowników,",
-   "start": 71.77,
+   "start": 73.04,
    "dur": 2.27
   },
   {
    "scene": "outro",
    "text": "cały zespół social media. Napisz w komentarzu ZESPÓŁ, a wyślę ci link.",
-   "start": 74.26,
+   "start": 75.54,
    "dur": 4.52
   }
  ]
