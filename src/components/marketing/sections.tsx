@@ -210,7 +210,8 @@ export async function BeforeAfter() {
   );
 }
 
-export async function PrompterSection() {
+/** `person`: industry slug whose generated person (the one from the hero photo) is shown in the demo. */
+export async function PrompterSection({ person }: { person?: string } = {}) {
   const t = await getTranslations("smt");
   return (
     <Section>
@@ -223,7 +224,7 @@ export async function PrompterSection() {
             ))}
           </ul>
         </div>
-        <PrompterDemo script={t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} />
+        <PrompterDemo script={t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} person={person} />
       </div>
     </Section>
   );

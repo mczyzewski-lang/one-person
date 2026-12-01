@@ -223,3 +223,6 @@ h1, h2, h3, p, li, dt, dd { overflow-wrap: anywhere; }
 /* Sample results: the lines are drawn across four laps of the signal, hold, then start again. */
 .result-line { stroke-dasharray: 100; animation: result-line 32s linear infinite; }
 @keyframes result-line { 0% { stroke-dashoffset: 100; } 88%, 97% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
+
+/* A still photo in the prompter demo breathes slightly, so the phone does not look frozen. */
+@keyframes breathe { 0%, 100% { transform: scale(1.03); } 50% { transform: scale(1.09) translateY(-1%); } }

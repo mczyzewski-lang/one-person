@@ -97,7 +97,7 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
       </Section>
 
       <StagesSection />
-      <PrompterSection />
+      <PrompterSection person={def.slug} />
       <BlueprintSection blueprint={blueprint} title={t("industries.blueprintH2")} />
 
       <Section className="bg-subtle">
