@@ -1581,7 +1581,7 @@
     "notConnected": "Not connected",
     "needsReconnect": "Reconnect needed",
     "error": "We could not open the connection page. Please try again.",
-    "limit": "No more accounts can be connected on the current publishing plan. Please contact support.",
+    "limit": "The publishing provider refused to create the connection (most often: the plan's profile limit). Contact support.",
     "refresh": "Refresh",
     "hint": "The connection page opens in a new tab. Come back here when you are done.",
     "doneTitle": "Accounts updated",

@@ -1581,7 +1581,7 @@
     "notConnected": "Non connecté",
     "needsReconnect": "Reconnexion nécessaire",
     "error": "Impossible d’ouvrir la page de connexion. Veuillez réessayer.",
-    "limit": "La formule de publication actuelle ne permet pas de connecter d’autres comptes. Contactez le support.",
+    "limit": "Le prestataire de publication a refusé de créer la connexion (le plus souvent : limite de profils de l’offre). Contactez le support.",
     "refresh": "Actualiser",
     "hint": "La page de connexion s’ouvre dans un nouvel onglet. Revenez ici une fois terminé.",
     "doneTitle": "Comptes mis à jour",

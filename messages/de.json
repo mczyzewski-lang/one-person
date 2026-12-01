@@ -1581,7 +1581,7 @@
     "notConnected": "Nicht verbunden",
     "needsReconnect": "Neu verbinden nötig",
     "error": "Die Verbindungsseite ließ sich nicht öffnen. Bitte versuch es noch einmal.",
-    "limit": "Mit dem aktuellen Publishing-Tarif lassen sich keine weiteren Konten verbinden. Bitte wende dich an den Support.",
+    "limit": "Der Veröffentlichungsanbieter hat die Verbindung abgelehnt (meist: Profil-Limit des Tarifs). Wende dich an den Support.",
     "refresh": "Aktualisieren",
     "hint": "Die Verbindungsseite öffnet sich in einem neuen Tab. Komm danach hierher zurück.",
     "doneTitle": "Konten aktualisiert",

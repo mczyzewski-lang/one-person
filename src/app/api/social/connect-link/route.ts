@@ -19,7 +19,7 @@ export const POST = authed(async (req, user) => {
     const link = await provider.createConnectLink(user.id, {
       redirectUrl: `${origin}/${locale}/social-connected`,
       platforms: ["youtube", "instagram", "tiktok", "facebook", "linkedin"],
-      language: locale, displayName: `${user.name} (${user.email})`, logoUrl: `${origin}/logo.png`,
+      language: locale, displayName: user.name, logoUrl: `${origin}/logo.png`,
       title: typeof body?.title === "string" ? body.title.slice(0, 80) : undefined,
       buttonText: typeof body?.buttonText === "string" ? body.buttonText.slice(0, 40) : undefined,
     });
@@ -27,7 +27,8 @@ export const POST = authed(async (req, user) => {
   } catch (e) {
     if (e instanceof UploadPostError) {
       console.error("[upload-post]", e.status, e.message);
-      return json({ error: e.status === 403 ? "profile_limit" : e.status === 401 ? "invalid_key" : "provider_error" }, 502);
+      // The provider answers 403 for several reasons (profile limit of the plan, a feature the plan lacks). Admins see its own words.
+      return json({ error: e.status === 403 ? "profile_limit" : e.status === 401 ? "invalid_key" : "provider_error", ...(user.role === "admin" ? { detail: `${e.status}: ${e.message}`.slice(0, 300) } : {}) }, 502);
     }
     throw e;
   }

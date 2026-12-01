@@ -21,6 +21,7 @@ export function SocialConnect({ onChange }: { onChange?: (connected: number) => 
   const [state, setState] = useState<{ configured: boolean; accounts: Account[] } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<"error" | "limit" | null>(null);
+  const [detail, setDetail] = useState("");
   const lastCount = useRef(0);
 
   const load = useCallback(async () => {
@@ -51,8 +52,8 @@ export function SocialConnect({ onChange }: { onChange?: (connected: number) => 
     setBusy(true);
     try {
       const r = await fetch("/api/social/connect-link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ locale, title: "One-Person AI", buttonText: t("closeTab") }) });
-      const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
-      if (!r.ok || !d.url) { tab?.close(); setError(d.error === "profile_limit" ? "limit" : "error"); return; }
+      const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string; detail?: string };
+      if (!r.ok || !d.url) { tab?.close(); setDetail(d.detail ?? ""); setError(d.error === "profile_limit" ? "limit" : "error"); return; }
       if (tab) tab.location.href = d.url; else window.location.href = d.url;
     } catch { tab?.close(); setError("error"); }
     finally { setBusy(false); }
@@ -81,7 +82,7 @@ export function SocialConnect({ onChange }: { onChange?: (connected: number) => 
           </li>
         ))}
       </ul>
-      {error && <div className="mt-3"><Notice tone="danger">{t(error === "limit" ? "limit" : "error")}</Notice></div>}
+      {error && <div className="mt-3"><Notice tone="danger">{t(error === "limit" ? "limit" : "error")}{detail && <span className="mt-1 block break-words font-mono text-sm">{detail}</span>}</Notice></div>}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant={any ? "secondary" : "primary"} onClick={connect} disabled={busy} aria-busy={busy}><ExternalLink size={18} aria-hidden="true" />{any ? t("manage") : t("connect")}</Button>
         <Button variant="ghost" onClick={() => void load()}><RefreshCw size={18} aria-hidden="true" />{t("refresh")}</Button>

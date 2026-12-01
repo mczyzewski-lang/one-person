@@ -1581,7 +1581,7 @@
     "notConnected": "Sin conectar",
     "needsReconnect": "Hay que reconectar",
     "error": "No pudimos abrir la página de conexión. Inténtalo de nuevo.",
-    "limit": "No se pueden conectar más cuentas con el plan de publicación actual. Contacta con soporte.",
+    "limit": "El proveedor de publicación rechazó crear la conexión (lo más habitual: el límite de perfiles del plan). Contacta con soporte.",
     "refresh": "Actualizar",
     "hint": "La página de conexión se abre en una pestaña nueva. Vuelve aquí cuando termines.",
     "doneTitle": "Cuentas actualizadas",

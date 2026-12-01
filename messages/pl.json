@@ -1581,7 +1581,7 @@
     "notConnected": "Niepołączone",
     "needsReconnect": "Wymaga ponownego połączenia",
     "error": "Nie udało się otworzyć strony łączenia kont. Spróbuj ponownie.",
-    "limit": "W obecnym planie publikacji nie można połączyć kolejnych kont. Skontaktuj się z pomocą.",
+    "limit": "Dostawca publikacji odmówił utworzenia połączenia (najczęściej: limit profili w planie). Skontaktuj się z pomocą.",
     "refresh": "Odśwież",
     "hint": "Strona łączenia kont otworzy się w nowej karcie. Wróć tutaj, gdy skończysz.",
     "doneTitle": "Konta zaktualizowane",
