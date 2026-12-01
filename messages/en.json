@@ -1058,7 +1058,11 @@
       "download": "Download recording",
       "deleteConfirm": "Delete this item and its recordings?",
       "errTitle": "Add a title.",
-      "errScript": "Write a script of at least a few words."
+      "errScript": "Write a script of at least a few words.",
+      "videoTitle": "Title in the video",
+      "videoTitleHint": "Shown in the first seconds of the video. Leave it empty to use the title. You can also change it in the editor.",
+      "preview": "Preview",
+      "previewNote": "This is how the title and captions will look on the video, in your brand colours."
     },
     "status": {
       "idea": "Idea",

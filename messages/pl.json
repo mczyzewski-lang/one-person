@@ -1058,7 +1058,11 @@
       "download": "Pobierz nagranie",
       "deleteConfirm": "Usunąć tę pozycję i jej nagrania?",
       "errTitle": "Dodaj tytuł.",
-      "errScript": "Napisz scenariusz — choćby kilka słów."
+      "errScript": "Napisz scenariusz — choćby kilka słów.",
+      "videoTitle": "Tytuł w wideo",
+      "videoTitleHint": "Pokazuje się na pierwszych sekundach filmu. Jeśli zostawisz puste, użyjemy tytułu. Zmienisz go też w edytorze.",
+      "preview": "Podgląd",
+      "previewNote": "Tak tytuł i napisy będą wyglądać na filmie, w kolorach twojej marki."
     },
     "status": {
       "idea": "Pomysł",

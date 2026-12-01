@@ -1058,7 +1058,11 @@
       "download": "Descargar grabación",
       "deleteConfirm": "¿Eliminar este elemento y sus grabaciones?",
       "errTitle": "Añade un título.",
-      "errScript": "Escribe un guion de al menos unas pocas palabras."
+      "errScript": "Escribe un guion de al menos unas pocas palabras.",
+      "videoTitle": "Título en el vídeo",
+      "videoTitleHint": "Aparece en los primeros segundos del vídeo. Déjalo vacío para usar el título. También puedes cambiarlo en el editor.",
+      "preview": "Vista previa",
+      "previewNote": "Así se verán el título y los subtítulos en el vídeo, con los colores de tu marca."
     },
     "status": {
       "idea": "Idea",

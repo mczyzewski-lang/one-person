@@ -1058,7 +1058,11 @@
       "download": "Aufnahme herunterladen",
       "deleteConfirm": "Diesen Eintrag und seine Aufnahmen löschen?",
       "errTitle": "Gib einen Titel ein.",
-      "errScript": "Schreib ein Skript mit mindestens ein paar Wörtern."
+      "errScript": "Schreib ein Skript mit mindestens ein paar Wörtern.",
+      "videoTitle": "Titel im Video",
+      "videoTitleHint": "Erscheint in den ersten Sekunden des Videos. Leer lassen, um den Titel zu verwenden. Du kannst ihn auch im Editor ändern.",
+      "preview": "Vorschau",
+      "previewNote": "So sehen Titel und Untertitel im Video aus, in deinen Markenfarben."
     },
     "status": {
       "idea": "Idee",

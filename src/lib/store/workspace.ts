@@ -31,6 +31,8 @@ export interface TakeMeta {
 export interface ContentItem {
   id: string;
   title: string;
+  /** Headline shown on the first seconds of the video; falls back to the title. */
+  videoTitle?: string;
   format: ContentFormat;
   question?: string;
   script: string;

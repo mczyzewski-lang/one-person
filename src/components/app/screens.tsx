@@ -8,7 +8,7 @@ import { targetMarkets } from "@/lib/config/site";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Badge, Card, EmptyState, Field, Notice, inputClass } from "@/components/ui/primitives";
 import { PageTitle, formatCredits } from "./AppShell";
-import { useWorkspace, estSeconds, wordCount, uid, deleteAccount, logout, type ContentItem, type ContentStatus } from "@/lib/store/workspace";
+import { useWorkspace, estSeconds, wordCount, uid, deleteAccount, logout, type BrandKit, type ContentItem, type ContentStatus } from "@/lib/store/workspace";
 import { clearTakes, deleteTake, downloadBlob, extensionFor, loadTake } from "@/lib/store/media";
 import { balance } from "@/lib/credits/ledger";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -153,6 +153,30 @@ export function ContentScreen() {
   );
 }
 
+/** How the headline and the captions will sit on the finished vertical video, in the brand's colours and caption style. */
+function VideoPreview({ label, note, headline, caption, brand }: { label: string; note: string; headline: string; caption: string; brand: BrandKit }) {
+  const font = brand.font === "serif" ? "Georgia, serif" : brand.font === "mono" ? "ui-monospace, monospace" : "inherit";
+  const text = brand.captionStyle === "bold" ? caption.toUpperCase() : caption;
+  return (
+    <aside aria-label={label} className="mx-auto w-full max-w-[230px]">
+      <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">{label}</p>
+      <div className="relative aspect-[9/16] overflow-hidden rounded-[1.4rem] border-[5px] border-[#1b1b2a] bg-[linear-gradient(160deg,#3a3a52,#16161f)]" style={{ fontFamily: font }}>
+        <span className="absolute left-1/2 top-[38%] size-16 -translate-x-1/2 rounded-full bg-white/15" aria-hidden="true" />
+        <span className="absolute left-1/2 top-[52%] h-[40%] w-[62%] -translate-x-1/2 rounded-t-[45%] bg-white/10" aria-hidden="true" />
+        <p className="absolute inset-x-3 top-[9%] rounded-xl px-2.5 py-2 text-center text-[13px] font-extrabold uppercase leading-tight text-white" style={{ background: brand.primary, overflowWrap: "anywhere" }}>{headline}</p>
+        {text && (
+          <p className="absolute inset-x-2 top-[70%] text-center text-[15px] font-extrabold leading-tight">
+            {brand.captionStyle === "highlight"
+              ? <span className="rounded px-1.5 py-0.5 text-[#111]" style={{ background: brand.accent }}>{text}</span>
+              : <span className="text-white" style={{ WebkitTextStroke: brand.captionStyle === "bold" ? "4px #000" : "3px #000", paintOrder: "stroke fill" }}>{text}</span>}
+          </p>
+        )}
+      </div>
+      <p className="mt-2 text-sm leading-snug text-muted">{note}</p>
+    </aside>
+  );
+}
+
 function AddIdea({ onClose }: { onClose: () => void }) {
   const t = useTranslations("app.content");
   const tc = useTranslations("common");
@@ -161,6 +185,7 @@ function AddIdea({ onClose }: { onClose: () => void }) {
   const [title, setTitle] = useState("");
   const [question, setQuestion] = useState("");
   const [script, setScript] = useState("");
+  const [videoTitle, setVideoTitle] = useState("");
   const [err, setErr] = useState<{ title?: string; script?: string }>({});
   if (!ws) return null;
   const submit = (e: React.FormEvent) => {
@@ -171,7 +196,7 @@ function AddIdea({ onClose }: { onClose: () => void }) {
     setErr(er);
     if (Object.keys(er).length) return;
     const item: ContentItem = {
-      id: uid(), title: title.trim(), format, question: format === "qa" ? question.trim() || undefined : undefined, script: script.trim(),
+      id: uid(), title: title.trim(), videoTitle: videoTitle.trim() || undefined, format, question: format === "qa" ? question.trim() || undefined : undefined, script: script.trim(),
       language: ws.business?.contentLanguage ?? "en", status: "readyToRecord", source: "own", createdAt: new Date().toISOString(), takes: [],
     };
     update((w) => ({ ...w, items: [item, ...w.items] }));
@@ -179,7 +204,8 @@ function AddIdea({ onClose }: { onClose: () => void }) {
   };
   return (
     <Card className="mb-6 p-5">
-      <form onSubmit={submit} noValidate className="space-y-4">
+      <div className="grid gap-6 lg:grid-cols-[1fr_230px]">
+      <form onSubmit={submit} noValidate className="min-w-0 space-y-4">
         <fieldset>
           <legend className="mb-1.5 text-[15px] font-medium">{t("format")}</legend>
           <div className="grid grid-cols-2 gap-2">
@@ -191,6 +217,7 @@ function AddIdea({ onClose }: { onClose: () => void }) {
           </div>
         </fieldset>
         <Field label={t("ideaTitle")} htmlFor="idea-title" error={err.title}><input id="idea-title" value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} /></Field>
+        <Field label={t("videoTitle")} htmlFor="idea-video-title" hint={t("videoTitleHint")}><input id="idea-video-title" value={videoTitle} onChange={(e) => setVideoTitle(e.target.value)} placeholder={title} maxLength={80} className={inputClass} /></Field>
         {format === "qa" && <Field label={t("question")} htmlFor="idea-q"><input id="idea-q" value={question} onChange={(e) => setQuestion(e.target.value)} className={inputClass} /></Field>}
         <Field label={t("scriptText")} htmlFor="idea-script" error={err.script}>
           <textarea id="idea-script" rows={6} value={script} onChange={(e) => setScript(e.target.value)} placeholder={t("scriptPlaceholder")} className={`${inputClass} py-3`} />
@@ -200,6 +227,8 @@ function AddIdea({ onClose }: { onClose: () => void }) {
           <Button type="button" variant="ghost" onClick={onClose}>{tc("cancel")}</Button>
         </div>
       </form>
+      <VideoPreview label={t("preview")} note={t("previewNote")} headline={videoTitle.trim() || (format === "qa" && question.trim() ? question.trim() : title.trim()) || t("videoTitle")} caption={script.trim().split(/\s+/).slice(0, 3).join(" ")} brand={ws.brandKit} />
+      </div>
     </Card>
   );
 }

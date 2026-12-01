@@ -94,7 +94,7 @@ export function Editor() {
     setEdit((prev) => {
       if (prev) return prev;
       const base: EditSettings = item.edit ?? {
-        trimStart: 0, trimEnd: d, hookOn: true, hookText: item.format === "qa" && item.question ? item.question : item.title,
+        trimStart: 0, trimEnd: d, hookOn: true, hookText: item.videoTitle?.trim() || (item.format === "qa" && item.question ? item.question : item.title),
         captionsOn: true, captionStyle: ws.brandKit.captionStyle, captions: chunks.map((c) => c.text),
       };
       // Older edits had a single hook; it becomes a headline clip on the timeline.

@@ -1058,7 +1058,11 @@
       "download": "Télécharger l’enregistrement",
       "deleteConfirm": "Supprimer cet élément et ses enregistrements ?",
       "errTitle": "Ajoutez un titre.",
-      "errScript": "Écrivez un script d’au moins quelques mots."
+      "errScript": "Écrivez un script d’au moins quelques mots.",
+      "videoTitle": "Titre dans la vidéo",
+      "videoTitleHint": "S’affiche dans les premières secondes de la vidéo. Laissez vide pour utiliser le titre. Vous pouvez aussi le modifier dans l’éditeur.",
+      "preview": "Aperçu",
+      "previewNote": "Voici à quoi ressembleront le titre et les sous-titres dans la vidéo, aux couleurs de votre marque."
     },
     "status": {
       "idea": "Idée",
