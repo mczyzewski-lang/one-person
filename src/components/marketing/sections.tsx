@@ -34,6 +34,9 @@ export async function Hero({ eyebrow, h1, sub, blueprint, photo = "/media/hero/g
           <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink">{eyebrow}</p>
           <h1 className="text-[36px] font-semibold leading-[1.03] sm:text-6xl lg:text-[58px]">{h1}</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{sub}</p>
+          {/* Phones have no side column: the photo of the profession sits right under the promise, so the page reads as "this is for me". */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative, fixed-size, already compressed */}
+          <img src={photo} alt="" width={960} height={720} className="mt-5 aspect-[16/9] w-full rounded-card object-cover object-[50%_25%] shadow-card lg:hidden" />
           <div className="mt-6">
             <HeroStart label={t("smt.heroInputLabel")} placeholder={t("onboarding.websitePlaceholder")} cta={t("smt.heroInputCta")} noSite={t("smt.heroNoSite")} previewNote={t("smt.heroPreviewNote")} />
           </div>
@@ -213,7 +216,7 @@ export async function BeforeAfter() {
 /** `person`: industry slug whose generated person (the one from the hero photo) is shown in the demo. */
 /** Professions whose prompter demo already has moving clips; the rest show stills of the same person. */
 const PROMPTER_CLIPS = new Set(["real-estate", "freelancers", "lawyers", "therapists", "coaches"]);
-export async function PrompterSection({ person }: { person?: string } = {}) {
+export async function PrompterSection({ person, script }: { person?: string; script?: string } = {}) {
   const t = await getTranslations("smt");
   return (
     <Section>
@@ -226,7 +229,7 @@ export async function PrompterSection({ person }: { person?: string } = {}) {
             ))}
           </ul>
         </div>
-        <PrompterDemo script={t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} person={person} motion={!person || PROMPTER_CLIPS.has(person)} />
+        <PrompterDemo script={script ?? t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} person={person} motion={!person || PROMPTER_CLIPS.has(person)} />
       </div>
     </Section>
   );
@@ -235,7 +238,7 @@ export async function PrompterSection({ person }: { person?: string } = {}) {
 export async function WhoFor({ exclude }: { exclude?: string }) {
   const t = await getTranslations();
   return (
-    <Section id="who" className="scroll-mt-16 bg-subtle">
+    <Section id="who" className="bg-subtle">
       <SectionHeading title={t("smt.whoH2")} sub={t("smt.whoSub")} />
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {industries.filter((i) => i.slug !== exclude).map((i) => (
@@ -312,7 +315,7 @@ export async function Faq() {
     mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
   return (
-    <Section id="faq" className="scroll-mt-16">
+    <Section id="faq">
       <SectionHeading title={t("smt.faqH2")} />
       <div className="max-w-3xl divide-y divide-line border-y border-line">
         {items.map((i) => (

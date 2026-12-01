@@ -567,7 +567,8 @@
         "Ile powinien trwać taki projekt?"
       ],
       "for": "dla freelancerów",
-      "you": "Jesteś freelancerem."
+      "you": "Jesteś freelancerem.",
+      "prompterRest": "Zapytaj, jak wygląda jego proces od pierwszej rozmowy do oddania pracy. Po odpowiedzi poznasz, czy ktoś pracuje według planu, czy improwizuje. To oszczędza obu stronom tygodni poprawek."
     },
     "lawyers": {
       "name": "Prawnicy",
@@ -614,7 +615,8 @@
         "Co zabrać na pierwsze spotkanie?"
       ],
       "for": "dla prawników",
-      "you": "Jesteś prawnikiem."
+      "you": "Jesteś prawnikiem.",
+      "prompterRest": "Chodzi o kary umowne: kiedy się naliczają i czy mają górny limit. To informacja ogólna, nie porada w twojej sprawie. Jeśli masz wątpliwości, pokaż umowę prawnikowi przed podpisem."
     },
     "therapists": {
       "name": "Terapeuci i psycholodzy",
@@ -661,7 +663,8 @@
         "A jeśli nie wiem, o czym mówić?"
       ],
       "for": "dla terapeutów",
-      "you": "Jesteś terapeutą."
+      "you": "Jesteś terapeutą.",
+      "prompterRest": "To spokojna rozmowa, nie egzamin. Opowiadasz tyle, ile chcesz, a terapeuta pyta, z czym przychodzisz. Na koniec ustalacie, czy i jak chcecie pracować dalej."
     },
     "coaches": {
       "name": "Coachowie",
@@ -708,7 +711,8 @@
         "Po czym poznam, że coaching działa?"
       ],
       "for": "dla coachów",
-      "you": "Jesteś coachem."
+      "you": "Jesteś coachem.",
+      "prompterRest": "Duży cel na cały rok zwykle kończy się w lutym. Wybierz jedną rzecz na najbliższe dwa tygodnie i zapisz, kiedy dokładnie ją zrobisz. Potem sprawdź, co zadziałało, i dopiero wtedy planuj dalej."
     },
     "consultants": {
       "name": "Konsultanci",
@@ -755,7 +759,8 @@
         "Co powinniśmy przygotować przed startem?"
       ],
       "for": "dla konsultantów",
-      "you": "Jesteś konsultantem."
+      "you": "Jesteś konsultantem.",
+      "prompterRest": "Liczą, ile zrobili, zamiast tego, co się dzięki temu zmieniło. Wybierz jeden wskaźnik, który pokazuje efekt dla klienta. Sprawdzaj go co tydzień i podejmuj decyzje na jego podstawie."
     },
     "localBusinesses": {
       "name": "Właściciele lokalnych firm",
@@ -802,7 +807,8 @@
         "Czy trzeba się wcześniej umawiać?"
       ],
       "for": "dla lokalnych firm",
-      "you": "Prowadzisz lokalną firmę."
+      "you": "Prowadzisz lokalną firmę.",
+      "prompterRest": "Zapytaj, skąd pochodzi produkt i kiedy został przygotowany. U nas wszystko powstaje na miejscu, tego samego dnia. Wpadnij rano, wtedy wybór jest największy."
     },
     "soloFounders": {
       "name": "Solo founderzy",
@@ -849,7 +855,8 @@
         "Co jest najtrudniejsze w budowaniu w pojedynkę?"
       ],
       "for": "dla solo founderów",
-      "you": "Jesteś solo founderem."
+      "you": "Jesteś solo founderem.",
+      "prompterRest": "Przez lata widziałem, ile czasu ludzie tracą na to samo zadanie. Buduję narzędzie, które robi to za nich. Co tydzień pokażę tutaj, co działa, a co nie."
     }
   },
   "pricing": {

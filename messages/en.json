@@ -567,7 +567,8 @@
         "How long should this kind of project take?"
       ],
       "for": "for Freelancers",
-      "you": "You're a freelancer."
+      "you": "You're a freelancer.",
+      "prompterRest": "Ask what their process looks like from the first call to the final handover. The answer tells you whether they work to a plan or improvise. It saves both sides weeks of revisions."
     },
     "lawyers": {
       "name": "Lawyers",
@@ -614,7 +615,8 @@
         "What should I bring to the first meeting?"
       ],
       "for": "for Lawyers",
-      "you": "You're a lawyer."
+      "you": "You're a lawyer.",
+      "prompterRest": "It is the penalty clause: when penalties apply and whether they are capped. This is general information, not advice on your case. If you have doubts, show the contract to a lawyer before you sign."
     },
     "therapists": {
       "name": "Therapists & Psychologists",
@@ -661,7 +663,8 @@
         "What if I do not know what to talk about?"
       ],
       "for": "for Therapists",
-      "you": "You're a therapist."
+      "you": "You're a therapist.",
+      "prompterRest": "It is a calm conversation, not an exam. You share as much as you want, and the therapist asks what brings you in. At the end you decide together whether and how to continue."
     },
     "coaches": {
       "name": "Coaches",
@@ -708,7 +711,8 @@
         "How do I know coaching is working?"
       ],
       "for": "for Coaches",
-      "you": "You're a coach."
+      "you": "You're a coach.",
+      "prompterRest": "A big goal for the whole year usually ends in February. Pick one thing for the next two weeks and write down exactly when you will do it. Then check what worked, and only then plan further."
     },
     "consultants": {
       "name": "Consultants",
@@ -755,7 +759,8 @@
         "What should we prepare before we start?"
       ],
       "for": "for Consultants",
-      "you": "You're a consultant."
+      "you": "You're a consultant.",
+      "prompterRest": "They count how much they did instead of what changed because of it. Pick one metric that shows the effect for the customer. Check it every week and make decisions based on it."
     },
     "localBusinesses": {
       "name": "Local Business Owners",
@@ -802,7 +807,8 @@
         "Do I need to book in advance?"
       ],
       "for": "for Local Businesses",
-      "you": "You run a local business."
+      "you": "You run a local business.",
+      "prompterRest": "Ask where the product comes from and when it was made. Here everything is made on site, the same day. Drop by in the morning, when the choice is widest."
     },
     "soloFounders": {
       "name": "Solo Founders",
@@ -849,7 +855,8 @@
         "What is the hardest part of building alone?"
       ],
       "for": "for Solo Founders",
-      "you": "You're a solo founder."
+      "you": "You're a solo founder.",
+      "prompterRest": "For years I watched people lose hours on the same task. I am building a tool that does it for them. Every week I will show here what works and what does not."
     }
   },
   "pricing": {

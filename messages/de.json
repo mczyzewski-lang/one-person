@@ -567,7 +567,8 @@
         "Wie lange sollte so ein Projekt dauern?"
       ],
       "for": "für Freelancer",
-      "you": "Du bist Freelancer."
+      "you": "Du bist Freelancer.",
+      "prompterRest": "Frag, wie der Ablauf vom ersten Gespräch bis zur Übergabe aussieht. An der Antwort erkennst du, ob jemand nach Plan arbeitet oder improvisiert. Das spart beiden Seiten wochenlange Korrekturen."
     },
     "lawyers": {
       "name": "Anwälte",
@@ -614,7 +615,8 @@
         "Was sollte ich zum ersten Termin mitbringen?"
       ],
       "for": "für Anwälte",
-      "you": "Du bist Anwalt."
+      "you": "Du bist Anwalt.",
+      "prompterRest": "Es geht um Vertragsstrafen: wann sie anfallen und ob sie gedeckelt sind. Das ist eine allgemeine Information, keine Beratung in deinem Fall. Wenn du unsicher bist, zeig den Vertrag vor der Unterschrift einer Anwältin oder einem Anwalt."
     },
     "therapists": {
       "name": "Therapeuten & Psychologen",
@@ -661,7 +663,8 @@
         "Was, wenn ich nicht weiß, worüber ich reden soll?"
       ],
       "for": "für Therapeuten",
-      "you": "Du bist Therapeut."
+      "you": "Du bist Therapeut.",
+      "prompterRest": "Es ist ein ruhiges Gespräch, keine Prüfung. Du erzählst so viel, wie du möchtest, und die Therapeutin fragt, was dich herführt. Am Ende entscheidet ihr gemeinsam, ob und wie es weitergeht."
     },
     "coaches": {
       "name": "Coaches",
@@ -708,7 +711,8 @@
         "Woran merke ich, dass das Coaching wirkt?"
       ],
       "for": "für Coaches",
-      "you": "Du bist Coach."
+      "you": "Du bist Coach.",
+      "prompterRest": "Ein großes Jahresziel endet meist im Februar. Wähl eine Sache für die nächsten zwei Wochen und schreib auf, wann genau du sie erledigst. Dann schau, was funktioniert hat, und plane erst danach weiter."
     },
     "consultants": {
       "name": "Berater",
@@ -755,7 +759,8 @@
         "Was sollten wir vor dem Start vorbereiten?"
       ],
       "for": "für Berater",
-      "you": "Du bist Berater."
+      "you": "Du bist Berater.",
+      "prompterRest": "Sie zählen, wie viel sie getan haben, statt was sich dadurch verändert hat. Wähl eine Kennzahl, die den Effekt für den Kunden zeigt. Prüf sie jede Woche und triff deine Entscheidungen danach."
     },
     "localBusinesses": {
       "name": "Lokale Unternehmen",
@@ -802,7 +807,8 @@
         "Muss ich vorher einen Termin machen?"
       ],
       "for": "für lokale Unternehmen",
-      "you": "Du führst ein lokales Unternehmen."
+      "you": "Du führst ein lokales Unternehmen.",
+      "prompterRest": "Frag, woher das Produkt kommt und wann es hergestellt wurde. Bei uns entsteht alles vor Ort, am selben Tag. Komm morgens vorbei, dann ist die Auswahl am größten."
     },
     "soloFounders": {
       "name": "Solo-Gründer",
@@ -849,7 +855,8 @@
         "Was ist das Schwierigste daran, allein zu gründen?"
       ],
       "for": "für Solo-Gründer",
-      "you": "Du bist Solo-Gründer."
+      "you": "Du bist Solo-Gründer.",
+      "prompterRest": "Jahrelang habe ich gesehen, wie viel Zeit Menschen mit derselben Aufgabe verlieren. Ich baue ein Werkzeug, das sie ihnen abnimmt. Jede Woche zeige ich hier, was funktioniert und was nicht."
     }
   },
   "pricing": {

@@ -144,6 +144,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* The site header is sticky (4rem): anything scrolled into view, including the top of a new page, stops below it. */
+  scroll-padding-top: 4rem;
 }
 
 body {

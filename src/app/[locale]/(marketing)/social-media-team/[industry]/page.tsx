@@ -97,7 +97,7 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
       </Section>
 
       <StagesSection />
-      <PrompterSection person={def.slug} />
+      <PrompterSection person={def.slug} script={ti.has("prompterRest") ? `${(ti.raw("hooks") as string[])[0]} ${ti("prompterRest")}` : undefined} />
       <BlueprintSection blueprint={blueprint} title={t("industries.blueprintH2")} />
 
       <Section className="bg-subtle">

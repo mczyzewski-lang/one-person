@@ -567,7 +567,8 @@
         "¿Cuánto debería tardar un proyecto así?"
       ],
       "for": "para freelancers",
-      "you": "Eres freelancer."
+      "you": "Eres freelancer.",
+      "prompterRest": "Pregunta cómo es su proceso desde la primera llamada hasta la entrega. La respuesta te dice si trabaja con un plan o improvisa. Ahorra semanas de correcciones a ambas partes."
     },
     "lawyers": {
       "name": "Abogados",
@@ -614,7 +615,8 @@
         "¿Qué debo llevar a la primera reunión?"
       ],
       "for": "para abogados",
-      "you": "Eres abogado."
+      "you": "Eres abogado.",
+      "prompterRest": "Se trata de las penalizaciones: cuándo se aplican y si tienen un tope. Es información general, no asesoramiento sobre tu caso. Si tienes dudas, enseña el contrato a un abogado antes de firmar."
     },
     "therapists": {
       "name": "Terapeutas y psicólogos",
@@ -661,7 +663,8 @@
         "¿Y si no sé de qué hablar?"
       ],
       "for": "para terapeutas",
-      "you": "Eres terapeuta."
+      "you": "Eres terapeuta.",
+      "prompterRest": "Es una conversación tranquila, no un examen. Cuentas lo que quieras y el terapeuta pregunta qué te trae. Al final decidís juntos si seguir y cómo."
     },
     "coaches": {
       "name": "Coaches",
@@ -708,7 +711,8 @@
         "¿Cómo sé si el coaching está funcionando?"
       ],
       "for": "para coaches",
-      "you": "Eres coach."
+      "you": "Eres coach.",
+      "prompterRest": "Un gran objetivo para todo el año suele acabar en febrero. Elige una sola cosa para las próximas dos semanas y apunta cuándo la harás exactamente. Luego revisa qué funcionó y solo entonces sigue planificando."
     },
     "consultants": {
       "name": "Consultores",
@@ -755,7 +759,8 @@
         "¿Qué debemos preparar antes de empezar?"
       ],
       "for": "para consultores",
-      "you": "Eres consultor."
+      "you": "Eres consultor.",
+      "prompterRest": "Cuentan cuánto han hecho en lugar de qué ha cambiado gracias a ello. Elige un indicador que muestre el efecto para el cliente. Revísalo cada semana y decide a partir de él."
     },
     "localBusinesses": {
       "name": "Dueños de negocios locales",
@@ -802,7 +807,8 @@
         "¿Tengo que reservar con antelación?"
       ],
       "for": "para negocios locales",
-      "you": "Tienes un negocio local."
+      "you": "Tienes un negocio local.",
+      "prompterRest": "Pregunta de dónde viene el producto y cuándo se preparó. Aquí todo se hace en el local, el mismo día. Pásate por la mañana, cuando hay más para elegir."
     },
     "soloFounders": {
       "name": "Fundadores en solitario",
@@ -849,7 +855,8 @@
         "¿Qué es lo más difícil de emprender en solitario?"
       ],
       "for": "para fundadores en solitario",
-      "you": "Eres fundador en solitario."
+      "you": "Eres fundador en solitario.",
+      "prompterRest": "Durante años vi cuánto tiempo pierde la gente en la misma tarea. Estoy creando una herramienta que lo hace por ellos. Cada semana enseñaré aquí qué funciona y qué no."
     }
   },
   "pricing": {
