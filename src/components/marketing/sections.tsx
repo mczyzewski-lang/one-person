@@ -211,6 +211,8 @@ export async function BeforeAfter() {
 }
 
 /** `person`: industry slug whose generated person (the one from the hero photo) is shown in the demo. */
+/** Professions whose prompter demo already has moving clips; the rest show stills of the same person. */
+const PROMPTER_CLIPS = new Set(["real-estate", "freelancers", "lawyers", "therapists", "coaches"]);
 export async function PrompterSection({ person }: { person?: string } = {}) {
   const t = await getTranslations("smt");
   return (
@@ -224,7 +226,7 @@ export async function PrompterSection({ person }: { person?: string } = {}) {
             ))}
           </ul>
         </div>
-        <PrompterDemo script={t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} person={person} />
+        <PrompterDemo script={t("prompterDemoScript")} listening={t("prompterListening")} frontCaption={t("prompterFrontCaption")} sideCaption={t("prompterSideCaption")} person={person} motion={!person || PROMPTER_CLIPS.has(person)} />
       </div>
     </Section>
   );
