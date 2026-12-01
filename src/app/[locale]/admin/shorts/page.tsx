@@ -27,12 +27,14 @@ const CLIPS = [
  * drawn from the real product blueprint, plus a sample b-roll library.
  * The film is English by design; it is the content, not the interface.
  */
-export default async function ShortsStudioPage({ params }: PageProps<"/[locale]/admin/shorts">) {
+export default async function ShortsStudioPage({ params, searchParams }: PageProps<"/[locale]/admin/shorts">) {
   const { locale } = await params;
+  // The film has its own language, independent of the interface: ?film=pl plays the Polish version.
+  const film = (await searchParams).film === "pl" ? "pl" : "en";
   const me = await getSessionUser().catch(() => null);
   if (!me || me.role !== "admin") redirect(`/${locale}/login`);
   const t = await getTranslations({ locale, namespace: "admin.shorts" });
-  const blueprint = await getResolvedBlueprint("en");
+  const blueprint = await getResolvedBlueprint(film);
   const clips = CLIPS.map((c) => ({ ...c, src: `/media/shorts/${c.id}.mp4`, poster: `/media/shorts/${c.id}.jpg` }));
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
@@ -43,10 +45,10 @@ export default async function ShortsStudioPage({ params }: PageProps<"/[locale]/
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[400px_1fr]">
         <section>
-          <h2 className="mb-3 text-xl font-semibold">{t("demoH")}</h2>
+          <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-xl font-semibold">{t("demoH")}</h2><p className="flex gap-1 text-sm font-semibold">{(["en", "pl"] as const).map((l) => <Link key={l} href={{ pathname: "/admin/shorts", query: { film: l } }} aria-current={film === l ? "true" : undefined} className={`rounded-full px-3 py-1 uppercase ${film === l ? "bg-ink text-bg" : "bg-subtle text-muted hover:text-ink"}`}>{l}</Link>)}</p></div>
           <ShortsDemo
             nodes={blueprint.nodes.map((n) => ({ id: n.id, icon: n.icon, name: n.name, summary: n.summary, output: n.output }))}
-            clips={clips.slice(0, 5)} labels={{ play: t("play"), pause: t("pause") }}
+            key={film} lang={film} clips={clips.slice(0, 5)} labels={{ play: t("play"), pause: t("pause") }}
           />
           <p className="mt-3 text-sm leading-relaxed text-muted">{t("demoNote")}</p>
         </section>

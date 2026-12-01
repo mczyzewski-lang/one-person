@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Brain, Check, Mic, Pause, Play } from "lucide-react";
 import type { BlueprintIcon } from "@/lib/blueprint/types";
 import { blueprintIcons } from "@/components/blueprint/icons";
-import film from "@/lib/shorts/film.json";
+import filmEn from "@/lib/shorts/film.json";
+import filmPl from "@/lib/shorts/film.pl.json";
 
 export interface DemoNode { id: string; icon: BlueprintIcon; name: string; summary: string; output: string }
 export interface DemoClip { id: string; src: string; poster: string }
@@ -19,7 +20,6 @@ const GROUPS = [
   { id: "publishing", label: "Publishing & Community", x: 60, y: 1046, nodes: [5, 6] },
   { id: "growth", label: "Growth", x: 555, y: 1046, nodes: [7] },
 ];
-const INPUTS = ["Your website", "Your thoughts", "Your results"];
 const pos = (i: number) => {
   const g = GROUPS.find((x) => x.nodes.includes(i))!, k = g.nodes.indexOf(i);
   return { x: g.x + 18 + NW / 2 + (k % 2) * (NW + 17), y: g.y + 62 + NH / 2 + Math.floor(k / 2) * (NH + 10) };
@@ -27,10 +27,12 @@ const pos = (i: number) => {
 
 type Scene = "title" | "teaser" | "overview" | "approve" | "research" | "cut-point" | "content" | "publishing" | "cut-laptop" | "brain" | "cut-typing" | "outro";
 type CardId = "site" | "thoughts" | "research" | "script" | "prompter" | "editor" | "calendar" | "comment" | "next";
-const BEATS = film.beats as { scene: Scene; text: string; start: number; dur: number }[];
-const END = film.end;
-const sceneEnd = (i: number) => (i + 1 < BEATS.length ? BEATS[i + 1].start : END);
-const beatAt = (t: number) => Math.max(0, BEATS.findLastIndex((b) => t >= b.start - 0.1));
+export type FilmLang = "en" | "pl";
+interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number }[] }
+/** One timeline per language: the picture is the same, the beat lengths follow each voice-over. */
+const FILMS: Record<FilmLang, Film> = { en: filmEn as Film, pl: filmPl as Film };
+const sceneEndOf = (f: Film, i: number) => (i + 1 < f.beats.length ? f.beats[i + 1].start : f.end);
+const beatAtOf = (f: Film, t: number) => Math.max(0, f.beats.findLastIndex((b) => t >= b.start - 0.1));
 
 /** What each scene shows. Clips index the b-roll list: gesture, hands on head, typing, pointing, laptop. */
 const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; clipFor?: number }> = {
@@ -47,22 +49,53 @@ const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; cli
   "cut-typing": { clip: 2 },
   outro: {},
 };
-export const SLOTS = BEATS.flatMap((b, i) => { const p = PLAN[b.scene]; return p.clip === undefined ? [] : [{ from: b.start - 0.1, to: p.clipFor ? b.start - 0.1 + p.clipFor : sceneEnd(i) - 0.1, clip: p.clip }]; });
+const slotsOf = (f: Film) => f.beats.flatMap((b, i) => { const p = PLAN[b.scene]; return p.clip === undefined ? [] : [{ from: b.start - 0.1, to: p.clipFor ? b.start - 0.1 + p.clipFor : sceneEndOf(f, i) - 0.1, clip: p.clip }]; });
 
-/** The jobs a social media team is made of; crossed out in the hook. */
-const ROLES = ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"];
-const SCOPE = ["Research", "Scripts", "Recording", "Editing", "Publishing"];
-/** Each module ends on what the owner gets, not on a feature. */
-const OUTCOME: Record<string, string> = { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" };
-/** Words the captions put in the accent colour. */
-const KEY = new Set(["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM"]);
+/** Everything written on screen, per language. `outcome`: each module ends on what the owner gets, not on a feature. */
+const TEXT = {
+  en: {
+    title: ["ONE-PERSON", "SOCIAL MEDIA TEAM"], titleSize: [112, 88], inputs: ["Your website", "Your thoughts", "Your results"], input: "INPUT", brain: "The Team Brain",
+    groups: { research: "Research", content: "Content Studio", publishing: "Publishing & Community", growth: "Growth" } as Record<string, string>,
+    handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
+    roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
+    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], stamp: "Approved by you", module: "Module", cta: "Comment “TEAM”",
+    outcome: { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" } as Record<string, string>,
+    key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM"],
+    card: {
+      profile: "Business profile", site: "yourbusiness.com", chips: ["Ideal customer", "Tone of voice", "Topics"], thoughts: "Thoughts dump", note: "Clients keep asking me the same question before they book…", fresh: "New", saved: "saved to your thoughts",
+      research: "Research", findings: [["What does it cost before the first visit?", "ok", "Fact · source"], ["Three mistakes people make first", "brand", "AI suggestion"], ["How long does it really take?", "ok", "Fact · source"]],
+      script: "Script · hook", hook: "Don’t book anything before you check these three things.", ready: "Ready to record", prompter: "Don’t book anything before you check these three things. First, ask about", listening: "Listening",
+      editor: "Editor · timeline", tracks: ["Text", "Captions", "Zooms", "Video"], publish: "Publish", when: "Thursday · 18:30", schedule: "Schedule", waiting: "Waiting for your approval",
+      community: "Community", comment: "“Do I need to prepare anything before the first call?”", question: "Question", draft: "reply draft ready", toVideo: "Turn into a video",
+      next: "Next round", memory: ["Your business", "Your thoughts", "Your results"], nextTag: "What to record next",
+    },
+  },
+  pl: {
+    title: ["JEDNO-OSOBOWY", "ZESPÓŁ SOCIAL MEDIA"], titleSize: [96, 80], inputs: ["Twoja strona", "Twoje myśli", "Twoje wyniki"], input: "WEJŚCIE", brain: "Mózg zespołu",
+    groups: { research: "Research", content: "Studio treści", publishing: "Publikacja i społeczność", growth: "Wzrost" } as Record<string, string>,
+    handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
+    roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
+    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], stamp: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „ZESPÓŁ”",
+    outcome: { research: "Wiesz, co nagrać", content: "Nagrane bez uczenia się na pamięć", publishing: "Wychodzi, gdy zatwierdzisz" } as Record<string, string>,
+    key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "ZESPÓŁ"],
+    card: {
+      profile: "Profil firmy", site: "twojafirma.pl", chips: ["Idealny klient", "Ton", "Tematy"], thoughts: "Zrzut myśli", note: "Klienci ciągle pytają mnie o to samo, zanim się umówią…", fresh: "Nowa", saved: "zapisano w twoich myślach",
+      research: "Research", findings: [["Ile to kosztuje przed pierwszą wizytą?", "ok", "Fakt · źródło"], ["Trzy błędy na samym początku", "brand", "Sugestia AI"], ["Ile to naprawdę trwa?", "ok", "Fakt · źródło"]],
+      script: "Scenariusz · hook", hook: "Nie umawiaj niczego, zanim nie sprawdzisz tych trzech rzeczy.", ready: "Gotowy do nagrania", prompter: "Nie umawiaj niczego, zanim nie sprawdzisz tych trzech rzeczy. Po pierwsze, zapytaj o", listening: "Słucham",
+      editor: "Edytor · oś czasu", tracks: ["Tekst", "Napisy", "Zbliżenia", "Wideo"], publish: "Publikacja", when: "Czwartek · 18:30", schedule: "Zaplanuj", waiting: "Czeka na twoją akceptację",
+      community: "Społeczność", comment: "„Czy muszę coś przygotować przed pierwszą rozmową?”", question: "Pytanie", draft: "szkic odpowiedzi gotowy", toVideo: "Zamień w film",
+      next: "Kolejna runda", memory: ["Twoja firma", "Twoje myśli", "Twoje wyniki"], nextTag: "Co nagrać dalej",
+    },
+  },
+};
+type Tx = (typeof TEXT)["en"];
 
 const ease = (p: number) => { const x = Math.min(1, Math.max(0, p)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 
 /** Camera for a scene at its local time: position on the map, zoom and tilt of the board. */
-function target(i: number, local: number) {
-  const b = BEATS[i], p = PLAN[b.scene], span = sceneEnd(i) - b.start;
+function target(f: Film, i: number, local: number) {
+  const b = f.beats[i], p = PLAN[b.scene], span = sceneEndOf(f, i) - b.start;
   if (p.group) { const g = GROUPS.find((x) => x.id === p.group)!; return { x: g.x + GW / 2 + (g.x < 300 ? 40 : -40), y: g.y + GH / 2 - 60, s: 1.75 + 0.06 * (local / span), rx: 16 }; }
   if (b.scene === "overview") return { x: W / 2, y: lerp(560, 1260, local / span), s: 1.5, rx: 26 };
   if (b.scene === "approve") return { x: 330, y: 1400, s: 1.75, rx: 12 };
@@ -72,8 +105,8 @@ function target(i: number, local: number) {
 }
 
 /** Captions: one to three words at a time, timed across the beat by text length. */
-function captionAt(t: number) {
-  const i = beatAt(t), b = BEATS[i];
+function captionAt(f: Film, t: number) {
+  const i = beatAtOf(f, t), b = f.beats[i];
   if (t < b.start || t > b.start + b.dur + 0.15) return "";
   const chunks: string[] = [];
   let cur: string[] = [];
@@ -91,40 +124,40 @@ const tag = (tone: "ok" | "brand" | "muted") => `inline-block rounded-full px-1.
 const bar = (w: string, tone = "#e6e6ef") => <span className="block h-[5px] rounded-full" style={{ width: w, background: tone }} />;
 
 /** Simplified views of real product screens. The text is sample content, not customer data. */
-function UiCard({ id, local }: { id: CardId; local: number }) {
+function UiCard({ id, local, c }: { id: CardId; local: number; c: Tx["card"] }) {
   const head = (label: string) => <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.12em] text-[#6b6b80]">{label}</p>;
   if (id === "site") return (
-    <div className={card}>{head("Business profile")}
-      <p className="rounded-md bg-[#f4f4f9] px-2 py-1 text-[10px] text-[#6b6b80]">yourbusiness.com</p>
+    <div className={card}>{head(c.profile)}
+      <p className="rounded-md bg-[#f4f4f9] px-2 py-1 text-[10px] text-[#6b6b80]">{c.site}</p>
       <div className="mt-2 space-y-1.5">{bar("92%")}{bar("70%")}{bar("84%")}</div>
-      <div className="mt-2 flex flex-wrap gap-1">{["Ideal customer", "Tone of voice", "Topics"].map((x) => <span key={x} className={tag("brand")}>{x}</span>)}</div>
+      <div className="mt-2 flex flex-wrap gap-1">{c.chips.map((x) => <span key={x} className={tag("brand")}>{x}</span>)}</div>
     </div>
   );
   if (id === "thoughts") return (
-    <div className={card}>{head("Thoughts dump")}
+    <div className={card}>{head(c.thoughts)}
       <div className="flex items-center gap-2.5">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e5484d] text-white shadow-[0_0_0_5px_rgba(229,72,77,0.18)]"><Mic size={18} /></span>
-        <p className="text-[11px] font-medium leading-snug">Clients keep asking me the same question before they book…</p>
+        <p className="text-[11px] font-medium leading-snug">{c.note}</p>
       </div>
-      <p className="mt-2 flex items-center gap-1.5 text-[9.5px] text-[#6b6b80]"><span className={tag("brand")}>New</span>saved to your thoughts</p>
+      <p className="mt-2 flex items-center gap-1.5 text-[9.5px] text-[#6b6b80]"><span className={tag("brand")}>{c.fresh}</span>{c.saved}</p>
     </div>
   );
   if (id === "research") return (
-    <div className={card}>{head("Research")}
-      {[["What does it cost before the first visit?", "ok", "Fact · source"], ["Three mistakes people make first", "brand", "AI suggestion"], ["How long does it really take?", "ok", "Fact · source"]].map(([q, tone, label]) => (
+    <div className={card}>{head(c.research)}
+      {c.findings.map(([q, tone, label]) => (
         <div key={q} className="flex items-center justify-between gap-2 border-t border-[#ececf3] py-1.5 first:border-t-0"><span className="text-[10.5px] font-medium leading-tight">{q}</span><span className={`${tag(tone as "ok")} shrink-0`}>{label}</span></div>
       ))}
     </div>
   );
   if (id === "script") return (
-    <div className={card}>{head("Script · hook")}
-      <p className="text-[12px] font-bold leading-snug">Don’t book anything before you check these three things.</p>
+    <div className={card}>{head(c.script)}
+      <p className="text-[12px] font-bold leading-snug">{c.hook}</p>
       <div className="mt-2 space-y-1.5">{bar("96%")}{bar("88%")}{bar("62%")}</div>
-      <p className="mt-2"><span className={tag("ok")}>Ready to record</span></p>
+      <p className="mt-2"><span className={tag("ok")}>{c.ready}</span></p>
     </div>
   );
   if (id === "prompter") {
-    const words = "Don’t book anything before you check these three things. First, ask about".split(" "), on = Math.floor(local * 3.2);
+    const words = c.prompter.split(" "), on = Math.floor(local * 3.2);
     return (
       <div className="flex w-[84%] items-end justify-center gap-2">
         {/* What you see: yourself behind the script, right under the lens */}
@@ -132,7 +165,7 @@ function UiCard({ id, local }: { id: CardId; local: number }) {
           <video data-card-video src="/media/shorts/phone-front.mp4" poster="/media/shorts/phone-front.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" />
           <span className="absolute left-1/2 top-1.5 size-1.5 -translate-x-1/2 rounded-full bg-black" />
           <p className="absolute inset-x-1.5 top-4 rounded-lg bg-black/75 p-1.5 text-[9.5px] font-semibold leading-[1.35] text-white">{words.map((w, i) => <span key={i} className={i < on ? "text-white/40" : i === on ? "underline decoration-[#a990ff] decoration-2 underline-offset-2" : ""}>{w} </span>)}</p>
-          <p className="absolute inset-x-0 bottom-9 flex items-center justify-center gap-1 text-[8.5px] text-white"><span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5"><Mic size={9} className="text-[#a990ff]" />Listening</span></p>
+          <p className="absolute inset-x-0 bottom-9 flex items-center justify-center gap-1 text-[8.5px] text-white"><span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5"><Mic size={9} className="text-[#a990ff]" />{c.listening}</span></p>
           <span className="absolute bottom-2 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full border-2 border-white"><span className="size-2.5 rounded-sm bg-[#e5484d]" /></span>
         </div>
         {/* The same moment from the side: phone in hand, eyes on the lens */}
@@ -143,31 +176,31 @@ function UiCard({ id, local }: { id: CardId; local: number }) {
     );
   }
   if (id === "editor") return (
-    <div className={card}>{head("Editor · timeline")}
-      {[["Text", "8%", "34%", "#7c3aed"], ["Captions", "0%", "92%", "#f59e0b"], ["Zooms", "30%", "40%", "#0284c7"], ["Video", "0%", "100%", "#8f7af0"]].map(([l, left, w, c]) => (
-        <div key={l} className="mb-1 flex items-center gap-2"><span className="w-11 text-[8.5px] text-[#6b6b80]">{l}</span><span className="relative h-3 flex-1 rounded bg-[#f1f1f6]"><span className="absolute inset-y-0 rounded" style={{ left, width: w, background: c }} /></span></div>
-      ))}
+    <div className={card}>{head(c.editor)}
+      {[["8%", "34%", "#7c3aed"], ["0%", "92%", "#f59e0b"], ["30%", "40%", "#0284c7"], ["0%", "100%", "#8f7af0"]].map(([left, w, col], k) => { const l = c.tracks[k]; return (
+        <div key={l} className="mb-1 flex items-center gap-2"><span className="w-11 text-[8.5px] text-[#6b6b80]">{l}</span><span className="relative h-3 flex-1 rounded bg-[#f1f1f6]"><span className="absolute inset-y-0 rounded" style={{ left, width: w, background: col }} /></span></div>
+      ); })}
     </div>
   );
   if (id === "calendar") return (
-    <div className={card}>{head("Publish")}
+    <div className={card}>{head(c.publish)}
       <div className="flex flex-wrap gap-1">{["TikTok", "Instagram", "YouTube"].map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-[#5b2ee5] bg-[#efeafe] px-2 py-0.5 text-[9.5px] font-semibold text-[#5b2ee5]"><Check size={9} />{x}</span>)}</div>
-      <p className="mt-2 rounded-md bg-[#f4f4f9] px-2 py-1 text-[10px]">Thursday · 18:30</p>
-      <p className="mt-2 flex gap-1.5"><span className="rounded-md bg-[#5b2ee5] px-2 py-1 text-[9.5px] font-bold text-white">Schedule</span><span className={tag("muted")}>Waiting for your approval</span></p>
+      <p className="mt-2 rounded-md bg-[#f4f4f9] px-2 py-1 text-[10px]">{c.when}</p>
+      <p className="mt-2 flex gap-1.5"><span className="rounded-md bg-[#5b2ee5] px-2 py-1 text-[9.5px] font-bold text-white">{c.schedule}</span><span className={tag("muted")}>{c.waiting}</span></p>
     </div>
   );
   if (id === "comment") return (
-    <div className={card}>{head("Community")}
-      <p className="rounded-lg bg-[#f4f4f9] px-2 py-1.5 text-[10.5px]">“Do I need to prepare anything before the first call?”</p>
-      <p className="mt-1.5 flex items-center gap-1.5"><span className={tag("brand")}>Question</span><span className="text-[9.5px] text-[#6b6b80]">reply draft ready</span></p>
+    <div className={card}>{head(c.community)}
+      <p className="rounded-lg bg-[#f4f4f9] px-2 py-1.5 text-[10.5px]">{c.comment}</p>
+      <p className="mt-1.5 flex items-center gap-1.5"><span className={tag("brand")}>{c.question}</span><span className="text-[9.5px] text-[#6b6b80]">{c.draft}</span></p>
       <div className="mt-1.5 space-y-1.5">{bar("90%")}{bar("58%")}</div>
-      <p className="mt-2"><span className="rounded-md bg-[#12122b] px-2 py-1 text-[9.5px] font-bold text-white">Turn into a video</span></p>
+      <p className="mt-2"><span className="rounded-md bg-[#12122b] px-2 py-1 text-[9.5px] font-bold text-white">{c.toVideo}</span></p>
     </div>
   );
   return (
-    <div className={card}>{head("Next round")}
-      {["Your business", "Your thoughts", "Your results"].map((x) => <p key={x} className="flex items-center gap-1.5 border-t border-[#ececf3] py-1.5 text-[10.5px] font-medium first:border-t-0"><Check size={11} className="text-[#1f9d55]" />{x}</p>)}
-      <p className="mt-1"><span className={tag("brand")}>What to record next</span></p>
+    <div className={card}>{head(c.next)}
+      {c.memory.map((x) => <p key={x} className="flex items-center gap-1.5 border-t border-[#ececf3] py-1.5 text-[10.5px] font-medium first:border-t-0"><Check size={11} className="text-[#1f9d55]" />{x}</p>)}
+      <p className="mt-1"><span className={tag("brand")}>{c.nextTag}</span></p>
     </div>
   );
 }
@@ -180,7 +213,11 @@ function UiCard({ id, local }: { id: CardId; local: number }) {
  * inserts cut in between sections. Every scene reads one clock, so the film
  * can be scrubbed and captured frame by frame.
  */
-export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips: DemoClip[]; labels: { play: string; pause: string } }) {
+export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoNode[]; clips: DemoClip[]; labels: { play: string; pause: string }; lang?: FilmLang }) {
+  const F = FILMS[lang], X = TEXT[lang], BEATS = F.beats, END = F.end;
+  const SLOTS = useMemo(() => slotsOf(F), [F]);
+  const sceneEnd = (n: number) => sceneEndOf(F, n);
+  const KEY = useMemo(() => new Set(X.key), [X]);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
@@ -188,10 +225,10 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
   useEffect(() => {
     if (!playing) return;
     let raf = 0, last = performance.now();
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setT((x) => (x + dt >= END ? 0 : x + dt)); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setT((x) => (x + dt >= F.end ? 0 : x + dt)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing]);
+  }, [playing, F]);
   // The voice-over is one track laid out on the same clock as the picture.
   useEffect(() => {
     const a = audio.current;
@@ -214,16 +251,16 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
       if (!v) return;
       if (i === SLOTS[slot]?.clip && playing) { v.currentTime = 1; void v.play().catch(() => {}); } else v.pause();
     });
-  }, [slot, playing]);
+  }, [slot, playing, SLOTS]);
 
-  const i = beatAt(t), beat = BEATS[i], plan = PLAN[beat.scene], local = Math.max(0, t - beat.start);
-  const from = i > 0 ? target(i - 1, sceneEnd(i - 1) - BEATS[i - 1].start) : target(0, 0), to = target(i, local), p = ease(local / 0.75);
+  const i = beatAtOf(F, t), beat = BEATS[i], plan = PLAN[beat.scene], local = Math.max(0, t - beat.start);
+  const from = i > 0 ? target(F, i - 1, sceneEnd(i - 1) - BEATS[i - 1].start) : target(F, 0, 0), to = target(F, i, local), p = ease(local / 0.75);
   const cam = { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), s: lerp(from.s, to.s, p), rx: lerp(from.rx, to.rx, p) };
   const dimAll = beat.scene === "teaser";
   const brainOn = beat.scene === "brain" || beat.scene === "outro";
   const groupOpacity = (id: string) => (dimAll ? 0.3 : plan.group ? (plan.group === id ? 1 : 0.2) : beat.scene === "brain" ? 0.45 : 1);
   const restOpacity = dimAll ? 0.3 : plan.group ? 0.28 : 1;
-  const caption = captionAt(t);
+  const caption = captionAt(F, t);
 
   // Cards share the scene's time equally; each flies in, holds, and fades.
   const cardsT = Math.max(0, local - 0.5), each = plan.cards ? (sceneEnd(i) - beat.start - 0.6) / plan.cards.length : 1;
@@ -246,15 +283,15 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
           <g transform={`translate(${W / 2} ${H / 2}) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`}>
             <rect x={-1400} y={-1400} width={W + 2800} height={H + 2800} fill="url(#dots)" />
             <g opacity={restOpacity}>
-              <text x={W / 2} y={170} textAnchor="middle" fontSize={112} fontWeight={800} fill={C.ink} letterSpacing={-3}>ONE-PERSON</text>
-              <text x={W / 2} y={278} textAnchor="middle" fontSize={88} fontWeight={800} fill={C.ink} letterSpacing={-2}>SOCIAL MEDIA TEAM</text>
-              {INPUTS.map((label, k) => {
+              <text x={W / 2} y={170} textAnchor="middle" fontSize={X.titleSize[0]} fontWeight={800} fill={C.ink} letterSpacing={-3}>{X.title[0]}</text>
+              <text x={W / 2} y={278} textAnchor="middle" fontSize={X.titleSize[1]} fontWeight={800} fill={C.ink} letterSpacing={-2}>{X.title[1]}</text>
+              {X.inputs.map((label, k) => {
                 const x = 60 + k * 325;
                 return (
                   <g key={label}>
                     <path d={`M${x + 155} 450 V490 H${BRAIN.x} V${BRAIN.y - 55}`} {...dash} />
                     <rect x={x} y={340} width={310} height={110} rx={18} fill={C.bg} stroke={C.line} strokeWidth={2.5} />
-                    <text x={x + 22} y={382} fontSize={19} fontWeight={600} fill={C.muted} letterSpacing={1.5}>{`0${k + 1} · INPUT`}</text>
+                    <text x={x + 22} y={382} fontSize={19} fontWeight={600} fill={C.muted} letterSpacing={1.5}>{`0${k + 1} · ${X.input}`}</text>
                     <text x={x + 22} y={422} fontSize={30} fontWeight={700} fill={C.ink}>{label}</text>
                   </g>
                 );
@@ -269,7 +306,7 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
               {brainOn && <rect x={-492} y={-67} width={984} height={134} rx={34} fill="none" stroke={C.brand} strokeWidth={5} opacity={0.5 + 0.4 * Math.sin(t * 6)} />}
               <rect x={-480} y={-55} width={960} height={110} rx={26} fill={C.ink} />
               <Brain x={-250} y={-32} width={64} height={64} color="#fff" strokeWidth={1.7} />
-              <text x={-165} y={14} fontSize={42} fontWeight={700} fill="#fff">The Team Brain</text>
+              <text x={-165} y={14} fontSize={42} fontWeight={700} fill="#fff">{X.brain}</text>
             </g>
             {/* group panels with the real departments inside */}
             {GROUPS.map((g) => {
@@ -278,7 +315,7 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
                 <g key={g.id} opacity={groupOpacity(g.id)}>
                   <rect x={g.x} y={g.y} width={GW} height={GH} rx={22} fill={on ? "#ffffff" : "#fafafd"} stroke={on ? C.brand : C.line} strokeWidth={on ? 4 : 2.5} filter={on ? "drop-shadow(0 18px 30px rgba(91,46,229,0.28))" : undefined} />
                   <circle cx={g.x + 32} cy={g.y + 33} r={8} fill={C.brand} />
-                  <text x={g.x + 52} y={g.y + 42} fontSize={25} fontWeight={700} fill={C.ink}>{g.label}</text>
+                  <text x={g.x + 52} y={g.y + 42} fontSize={25} fontWeight={700} fill={C.ink}>{X.groups[g.id]}</text>
                   {g.nodes.map((n, k) => {
                     const { x, y } = pos(n), node = nodes[n], Icon = blueprintIcons[node.icon];
                     // Inside the active module the departments light up one after another.
@@ -307,13 +344,13 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
             {/* human handoff and a status terminal */}
             <g opacity={beat.scene === "approve" ? 1 : restOpacity}>
               <rect x={60} y={1390} width={480} height={150} rx={22} fill="#f1fbf4" stroke={beat.scene === "approve" ? C.ok : "#bfe5cc"} strokeWidth={beat.scene === "approve" ? 5 : 2.5} />
-              <text x={86} y={1438} fontSize={19} fontWeight={600} fill={C.muted} letterSpacing={1.5}>HUMAN HANDOFF</text>
-              <text x={86} y={1486} fontSize={34} fontWeight={800} fill={C.ink}>You approve</text>
-              <text x={86} y={1518} fontSize={21} fill={C.muted}>Nothing goes live before that</text>
+              <text x={86} y={1438} fontSize={19} fontWeight={600} fill={C.muted} letterSpacing={1.5}>{X.handoff[0]}</text>
+              <text x={86} y={1486} fontSize={34} fontWeight={800} fill={C.ink}>{X.handoff[1]}</text>
+              <text x={86} y={1518} fontSize={21} fill={C.muted}>{X.handoff[2]}</text>
             </g>
             <g opacity={restOpacity}>
               <rect x={570} y={1390} width={450} height={150} rx={22} fill={C.ink} />
-              {["$ team status", "scripts      ready", "waiting on   you"].map((line, k) => <text key={line} x={596} y={1436 + k * 38} fontSize={24} fontFamily="ui-monospace, Menlo, monospace" fill={k ? "#b7f0c8" : "#fff"}>{line}</text>)}
+              {X.terminal.map((line, k) => <text key={line} x={596} y={1436 + k * 38} fontSize={24} fontFamily="ui-monospace, Menlo, monospace" fill={k ? "#b7f0c8" : "#fff"}>{line}</text>)}
             </g>
           </g>
         </svg>
@@ -321,32 +358,32 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
         {plan.cards && ci >= 0 && slot < 0 && (
           <div className="pointer-events-none absolute inset-x-0 top-[13%] flex justify-center" style={{ perspective: 700 }}>
             <div className="flex w-full justify-center" style={{ opacity: Math.min(inP, outP), transform: `translateY(${(1 - inP) * 46}px) rotateX(${(1 - inP) * -38}deg) rotateY(${(1 - inP) * (ci % 2 ? -22 : 22)}deg) scale(${0.86 + 0.14 * inP})`, transformOrigin: "50% 100%" }}>
-              <UiCard id={plan.cards[ci]} local={cl} />
+              <UiCard id={plan.cards[ci]} local={cl} c={X.card} />
             </div>
           </div>
         )}
         {beat.scene === "outro" && local > 1.3 && (
-          <p className="absolute inset-x-0 top-[84%] flex justify-center" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">Comment “TEAM”</span></p>
+          <p className="absolute inset-x-0 top-[84%] flex justify-center" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">{X.cta}</span></p>
         )}
         {/* hook: the eight jobs of a team, crossed out as "zero employees" lands */}
-        {beat.scene === "title" && local > 3.2 && (
-          <div className="absolute inset-0 flex flex-col items-center bg-white/95 pt-[22%]" style={{ opacity: Math.min(ease((local - 3.2) / 0.2), ease((sceneEnd(i) - beat.start - local) / 0.2)) }}>
-            <p className="mb-4 rounded-full bg-[#12122b] px-4 py-1.5 text-[15px] font-extrabold text-white">employees: {Math.max(0, ROLES.length - Math.max(0, Math.floor((local - 3.45) / 0.17) + 1))}</p>
+        {beat.scene === "title" && local > beat.dur - 1.9 && (
+          <div className="absolute inset-0 flex flex-col items-center bg-white/95 pt-[22%]" style={{ opacity: Math.min(ease((local - (beat.dur - 1.9)) / 0.2), ease((sceneEnd(i) - beat.start - local) / 0.2)) }}>
+            <p className="mb-4 rounded-full bg-[#12122b] px-4 py-1.5 text-[15px] font-extrabold text-white">{X.employees}: {Math.max(0, X.roles.length - Math.max(0, Math.floor((local - (beat.dur - 1.65)) / 0.17) + 1))}</p>
             <ul className="space-y-1.5 text-center">
-              {ROLES.map((r, k) => { const done = local > 3.45 + k * 0.17; return <li key={r} className="relative px-2 text-[19px] font-bold text-[#12122b]" style={{ opacity: done ? 0.5 : 1 }}>{r}{done && <span className="absolute inset-x-0 top-1/2 h-[3px] rounded-full bg-[#e5484d]" />}</li>; })}
+              {X.roles.map((r, k) => { const done = local > beat.dur - 1.65 + k * 0.17; return <li key={r} className="relative px-2 text-[19px] font-bold text-[#12122b]" style={{ opacity: done ? 0.5 : 1 }}>{r}{done && <span className="absolute inset-x-0 top-1/2 h-[3px] rounded-full bg-[#e5484d]" />}</li>; })}
             </ul>
           </div>
         )}
         {/* scope: one tick per thing the system handles */}
         {beat.scene === "overview" && slot < 0 && (
           <ul className="absolute inset-x-0 top-[10%] flex flex-wrap justify-center gap-1.5 px-5">
-            {SCOPE.map((x, k) => { const at = 1.5 + k * 0.62, a = ease((local - at) / 0.2); return <li key={x} className="inline-flex items-center gap-1 rounded-full bg-[#12122b] px-2.5 py-1 text-[12px] font-bold text-white" style={{ opacity: a, transform: `scale(${0.7 + 0.3 * a})` }}><Check size={12} className="text-[#7ee2a0]" />{x}</li>; })}
+            {X.scope.map((x, k) => { const at = 1.5 + k * ((sceneEnd(i) - beat.start - 2.2) / X.scope.length), a = ease((local - at) / 0.2); return <li key={x} className="inline-flex items-center gap-1 rounded-full bg-[#12122b] px-2.5 py-1 text-[12px] font-bold text-white" style={{ opacity: a, transform: `scale(${0.7 + 0.3 * a})` }}><Check size={12} className="text-[#7ee2a0]" />{x}</li>; })}
           </ul>
         )}
         {/* objection: a stamp on the handoff */}
         {beat.scene === "approve" && slot < 0 && (
           <p className="absolute inset-x-0 top-[30%] flex justify-center" style={{ opacity: ease((local - 1.55) / 0.15), transform: `scale(${1.6 - 0.6 * ease((local - 1.55) / 0.18)}) rotate(-7deg)` }}>
-            <span className="rounded-lg border-[3px] border-[#1f9d55] bg-white/90 px-3 py-1 text-[17px] font-extrabold uppercase tracking-wider text-[#1f9d55]">Approved by you</span>
+            <span className="rounded-lg border-[3px] border-[#1f9d55] bg-white/90 px-3 py-1 text-[17px] font-extrabold uppercase tracking-wider text-[#1f9d55]">{X.stamp}</span>
           </p>
         )}
         {/* where we are: module counter and progress */}
@@ -354,14 +391,14 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
           const order = ["research", "content", "publishing"], n = order.indexOf(plan.group), a = ease(local / 0.3);
           return (
             <div className="absolute inset-x-0 top-[4.5%] flex flex-col items-center gap-1.5" style={{ opacity: a }}>
-              <p className="rounded-full bg-[#12122b] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">Module {n + 1} / 3</p>
+              <p className="rounded-full bg-[#12122b] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">{X.module} {n + 1} / 3</p>
               <p className="flex w-[46%] gap-1">{order.map((o, k) => <span key={o} className="h-1 flex-1 overflow-hidden rounded-full bg-[#dcdcea]"><span className="block h-full rounded-full bg-[#5b2ee5]" style={{ width: `${k < n ? 100 : k === n ? Math.min(100, (local / (sceneEnd(i) - beat.start)) * 100) : 0}%` }} /></span>)}</p>
             </div>
           );
         })()}
         {plan.group && sceneEnd(i) - beat.start - local < 1.9 && (
           <p className="absolute inset-x-0 top-[61%] flex justify-center" style={{ opacity: ease((1.9 - (sceneEnd(i) - beat.start - local)) / 0.2) }}>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1f9d55] px-3.5 py-1.5 text-[14px] font-extrabold text-white shadow-[0_10px_24px_-8px_rgba(31,157,85,0.8)]"><ArrowRight size={15} />{OUTCOME[plan.group]}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1f9d55] px-3.5 py-1.5 text-[14px] font-extrabold text-white shadow-[0_10px_24px_-8px_rgba(31,157,85,0.8)]"><ArrowRight size={15} />{X.outcome[plan.group]}</span>
           </p>
         )}
         {clips.map((c, k) => (
@@ -369,10 +406,10 @@ export function ShortsDemo({ nodes, clips, labels }: { nodes: DemoNode[]; clips:
         ))}
         {/* burned-in caption, in the safe zone above the platform UI */}
         <p className="pointer-events-none absolute inset-x-3 top-[71%] text-center text-[24px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "5px #000", paintOrder: "stroke fill" }}>
-          {caption.split(" ").map((w, k) => { const bare = w.replace(/[^A-Za-z]/g, ""); return <span key={k} style={KEY.has(bare) || KEY.has(bare.toLowerCase()) && bare !== "team" ? { color: "#ffd84d" } : undefined}>{w} </span>; })}
+          {caption.split(" ").map((w, k) => { const bare = w.replace(/[^\p{L}]/gu, ""); return <span key={k} style={KEY.has(bare) || (KEY.has(bare.toLowerCase()) && bare !== "team" && bare !== "zespół") ? { color: "#ffd84d" } : undefined}>{w} </span>; })}
         </p>
       </div>
-      <audio ref={audio} src="/media/shorts/voice.mp3" preload="auto" />
+      <audio ref={audio} src={lang === "pl" ? "/media/shorts/voice-pl.mp3" : "/media/shorts/voice.mp3"} preload="auto" />
       <div className="mx-auto mt-3 flex w-full max-w-[360px] items-center gap-3">
         <button type="button" onClick={() => setPlaying((x) => !x)} aria-label={playing ? labels.pause : labels.play} className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-bg">{playing ? <Pause size={20} /> : <Play size={20} />}</button>
         <input type="range" aria-label={labels.play} min={0} max={END} step={0.05} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} className="h-8 min-w-0 flex-1 accent-[var(--brand)]" />
