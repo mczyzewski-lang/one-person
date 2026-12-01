@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Brain, Check, Mic, Pause, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, Brain, Check, Mic, Pause, PenLine, Play, Pointer, Scissors, Search, Send, Video } from "lucide-react";
 import type { BlueprintIcon } from "@/lib/blueprint/types";
 import { blueprintIcons } from "@/components/blueprint/icons";
 import filmEn from "@/lib/shorts/film.json";
@@ -28,7 +28,7 @@ const pos = (i: number) => {
 type Scene = "title" | "promise" | "teaser" | "approve" | "research" | "content" | "publishing" | "brain" | "cut-typing" | "outro";
 type CardId = "site" | "thoughts" | "research" | "script" | "prompter" | "editor" | "calendar" | "comment" | "next";
 export type FilmLang = "en" | "pl";
-interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number; caps?: [number, number, string][] }[] }
+interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number; rest?: number; caps?: [number, number, string][] }[] }
 /** One timeline per language: the picture is the same, the beat lengths follow each voice-over. */
 const FILMS: Record<FilmLang, Film> = { en: filmEn as unknown as Film, pl: filmPl as unknown as Film };
 const sceneEndOf = (f: Film, i: number) => (i + 1 < f.beats.length ? f.beats[i + 1].start : f.end);
@@ -40,7 +40,7 @@ const PLAN: Record<Scene, { group?: string; cards?: CardId[]; clip?: number; cli
   // What the viewer gets, said to "you" right after the hook.
   promise: { clip: 0, clipFor: 1.2 },
   teaser: {},
-  approve: { clip: 1, clipFor: 1.2 },
+  approve: { clip: 1, clipFor: 0.9 },
   // One sentence, one screen per module.
   research: { group: "research", cards: ["research"] },
   content: { group: "content", cards: ["prompter"], clip: 3, clipFor: 1.0 },
@@ -59,7 +59,7 @@ const TEXT = {
     groups: { research: "Research", content: "Content Studio", publishing: "Publishing & Community", growth: "Growth" } as Record<string, string>,
     handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
     roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
-    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The team does the rest", easeTitle: "Your part", ease: ["Talk", "Record", "Accept & publish"], accept: "Accept & publish", accepted: "Approved by you", module: "Module", cta: "Comment “TEAM”",
+    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The AI team does the rest:", ctaSub: "video walkthrough + starter AI credits", mini: { title: "3 things before you book", info: ["Price", "Time", "First step"], cap: "check these three" }, easeTitle: "Your part", ease: ["Talk", "Record", "Accept & publish"], accept: "Accept & publish", accepted: "Approved by you", module: "Module", cta: "Comment “TEAM”",
     outcome: { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" } as Record<string, string>,
     key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM", "customers", "hour", "minute", "automatically", "isnt", "three", "talk", "record"],
     card: {
@@ -68,7 +68,7 @@ const TEXT = {
       script: "Script · hook", hook: "Don’t book anything before you check these three things.", ready: "Ready to record", prompter: "Don’t book anything before you check these three things. First, ask about", listening: "Listening",
       editor: "Editor · timeline", tracks: ["Text", "Captions", "Zooms", "Video"], publish: "Publish", when: "Thursday · 18:30", schedule: "Schedule", waiting: "Waiting for your approval",
       community: "Community", comment: "“Do I need to prepare anything before the first call?”", question: "Question", draft: "reply draft ready", toVideo: "Turn into a video",
-      next: "Next round", memory: ["Your business", "Your thoughts", "Your results"], nextTag: "What to record next",
+      next: "Next round", results: "Your results", topics: ["Cost before the first visit", "Three first mistakes", "How long it takes"], best: "Works best", nextTag: "What to record next", nextIdea: "Cost, part two: what is included",
     },
   },
   pl: {
@@ -76,7 +76,7 @@ const TEXT = {
     groups: { research: "Research", content: "Studio treści", publishing: "Publikacja i społeczność", growth: "Wzrost" } as Record<string, string>,
     handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
     roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
-    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół", easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i publikuj"], accept: "Akceptuj i publikuj", accepted: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „TEAM”",
+    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół AI:", ctaSub: "instrukcja wideo + budżet na start na tokeny AI", mini: { title: "3 rzeczy, zanim się umówisz", info: ["Cena", "Czas", "Pierwszy krok"], cap: "sprawdź te trzy" }, easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i publikuj"], accept: "Akceptuj i publikuj", accepted: "Zatwierdzone przez ciebie", module: "Moduł", cta: "Napisz „TEAM”",
     outcome: { research: "Wiesz, co nagrać", content: "Nagrane bez uczenia się na pamięć", publishing: "Wychodzi, gdy zatwierdzisz" } as Record<string, string>,
     key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "TEAM", "klientów", "godziny", "minutę", "automatycznie", "Nie", "trzy", "mówisz", "nagrywasz", "zatwierdzasz"],
     card: {
@@ -85,7 +85,7 @@ const TEXT = {
       script: "Scenariusz · hook", hook: "Nie umawiaj niczego, zanim nie sprawdzisz tych trzech rzeczy.", ready: "Gotowy do nagrania", prompter: "Nie umawiaj niczego, zanim nie sprawdzisz tych trzech rzeczy. Po pierwsze, zapytaj o", listening: "Słucham",
       editor: "Edytor · oś czasu", tracks: ["Tekst", "Napisy", "Zbliżenia", "Wideo"], publish: "Publikacja", when: "Czwartek · 18:30", schedule: "Zaplanuj", waiting: "Czeka na twoją akceptację",
       community: "Społeczność", comment: "„Czy muszę coś przygotować przed pierwszą rozmową?”", question: "Pytanie", draft: "szkic odpowiedzi gotowy", toVideo: "Zamień w film",
-      next: "Kolejna runda", memory: ["Twoja firma", "Twoje myśli", "Twoje wyniki"], nextTag: "Co nagrać dalej",
+      next: "Kolejna runda", results: "Twoje wyniki", topics: ["Koszt przed pierwszą wizytą", "Trzy błędy na start", "Ile to trwa"], best: "Działa najlepiej", nextTag: "Co nagrać dalej", nextIdea: "Koszt, część druga: co jest w cenie",
     },
   },
 };
@@ -98,9 +98,8 @@ const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 function target(f: Film, i: number, local: number) {
   const b = f.beats[i], p = PLAN[b.scene], span = sceneEndOf(f, i) - b.start;
   if (p.group) { const g = GROUPS.find((x) => x.id === p.group)!; return { x: g.x + GW / 2 + (g.x < 300 ? 40 : -40), y: g.y + GH / 2 - 60, s: 1.75 + 0.06 * (local / span), rx: 0 }; }
-  if (b.scene === "approve") return { x: 330, y: 1400, s: 1.75, rx: 0 };
   if (b.scene === "brain") return { x: W / 2, y: 760, s: 1.45 + 0.05 * (local / span), rx: 0 };
-  if (b.scene === "teaser" || b.scene === "promise") return { x: W / 2, y: H / 2 + 40, s: 1.04, rx: 0 };
+  if (b.scene === "teaser" || b.scene === "promise" || b.scene === "approve") return { x: W / 2, y: H / 2 + 40, s: 1.04, rx: 0 };
   return { x: W / 2, y: H / 2, s: 1, rx: 0 };
 }
 
@@ -191,10 +190,22 @@ function UiCard({ id, local, c }: { id: CardId; local: number; c: Tx["card"] }) 
       <p className="mt-2"><span className="rounded-md bg-[#12122b] px-2 py-1 text-[9.5px] font-bold text-white">{c.toVideo}</span></p>
     </div>
   );
+  // The brain learns: results come in, the best topic is singled out, and it becomes the next thing to record.
+  const widths = [86, 38, 57], pick = ease((local - 1.9) / 0.25), idea = ease((local - 2.7) / 0.3);
   return (
     <div className={card}>{head(c.next)}
-      {c.memory.map((x) => <p key={x} className="flex items-center gap-1.5 border-t border-[#ececf3] py-1.5 text-[10.5px] font-medium first:border-t-0"><Check size={11} className="text-[#1f9d55]" />{x}</p>)}
-      <p className="mt-1"><span className={tag("brand")}>{c.nextTag}</span></p>
+      <p className="mb-1 text-[9.5px] font-bold text-[#6b6b80]">{c.results}</p>
+      {c.topics.map((x, k) => { const g = ease((local - 0.5 - k * 0.3) / 0.6), top = k === 0; return (
+        <div key={x} className="mb-1.5 rounded-lg px-1.5 py-1" style={{ background: top ? `rgba(31,157,85,${0.13 * pick})` : "transparent", opacity: top ? 1 : 1 - 0.45 * pick }}>
+          <p className="flex items-center justify-between gap-2 text-[10.5px] font-semibold leading-tight"><span>{x}</span>{top && <span className={`${tag("ok")} shrink-0`} style={{ opacity: pick, transform: `scale(${0.6 + 0.4 * pick})` }}>{c.best}</span>}</p>
+          <span className="mt-1 block h-[7px] overflow-hidden rounded-full bg-[#ececf3]"><span className="block h-full rounded-full" style={{ width: `${widths[k] * g}%`, background: top && pick > 0.5 ? "#1f9d55" : "#8f7af0" }} /></span>
+        </div>
+      ); })}
+      <p className="flex justify-center text-[#5b2ee5]" style={{ opacity: ease((local - 2.3) / 0.25), transform: `translateY(${(1 - ease((local - 2.3) / 0.25)) * -8}px)` }}><ArrowDown size={16} strokeWidth={3} /></p>
+      <div className="mt-0.5 rounded-xl border-2 border-[#5b2ee5] bg-[#efeafe] px-2 py-1.5" style={{ opacity: idea, transform: `scale(${0.88 + 0.12 * idea})`, boxShadow: `0 0 0 ${4 * Math.max(0, Math.sin((local - 2.7) * 5))}px rgba(91,46,229,0.18)` }}>
+        <p className="text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-[#5b2ee5]">{c.nextTag}</p>
+        <p className="text-[11px] font-bold leading-tight">{c.nextIdea}</p>
+      </div>
     </div>
   );
 }
@@ -251,7 +262,7 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
   const from = i > 0 ? target(F, i - 1, sceneEnd(i - 1) - BEATS[i - 1].start) : target(F, 0, 0), to = target(F, i, local), p = ease(local / 0.75);
   const cam = { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), s: lerp(from.s, to.s, p), // Text is only sharp when the board is flat, so it tilts during the move and settles flat on arrival.
     rx: p < 1 && Math.hypot(to.x - from.x, to.y - from.y) + Math.abs(to.s - from.s) * 600 > 120 ? 9 * Math.sin(Math.PI * p) : 0 };
-  const dimAll = beat.scene === "teaser" || beat.scene === "promise";
+  const dimAll = beat.scene === "teaser" || beat.scene === "promise" || beat.scene === "approve";
   const brainOn = beat.scene === "brain" || beat.scene === "outro";
   const groupOpacity = (id: string) => (dimAll ? 0.3 : plan.group ? (plan.group === id ? 1 : 0.2) : beat.scene === "brain" ? 0.45 : 1);
   const restOpacity = dimAll ? 0.3 : plan.group ? 0.28 : 1;
@@ -358,7 +369,7 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
           </div>
         )}
         {beat.scene === "outro" && local > 1.3 && (
-          <p className="absolute inset-x-0 top-[84%] flex justify-center" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">{X.cta}</span></p>
+          <p className="absolute inset-x-0 top-[81%] flex flex-col items-center gap-1.5" style={{ opacity: ease((local - 1.3) / 0.3) }}><span className="rounded-full bg-[#5b2ee5] px-6 py-2.5 text-[17px] font-extrabold text-white shadow-[0_10px_28px_-8px_rgba(91,46,229,0.8)]">{X.cta}</span><span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#12122b] shadow-[0_6px_18px_-6px_rgba(18,18,43,0.4)]">{X.ctaSub}</span></p>
         )}
         {/* hook: the eight jobs of a team, crossed out as "zero employees" lands */}
         {beat.scene === "title" && local > beat.dur - 2.2 && (
@@ -385,7 +396,7 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
           <div className="absolute inset-x-0 top-[24%] flex flex-col items-center gap-2.5">
             <p className="rounded-full bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5b2ee5] shadow-[0_6px_18px_-6px_rgba(18,18,43,0.4)]" style={{ opacity: ease((local - beat.dur * 0.42) / 0.2) }}>{X.easeTitle}</p>
             {X.ease.map((x, k) => { const a = ease((local - beat.dur * (0.6 + k * 0.13)) / 0.2); return (
-              <p key={x} className="flex w-[62%] items-center gap-3 rounded-2xl px-4 py-2.5 text-[20px] font-extrabold text-white" style={{ opacity: a, transform: `translateY(${(1 - a) * 14}px) scale(${0.9 + 0.1 * a})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 14px 28px -10px rgba(91,46,229,0.85)" }}>
+              <p key={x} className="flex w-[62%] items-center gap-3 rounded-2xl px-4 py-2.5 text-[20px] font-extrabold leading-[1.05] text-white" style={{ opacity: a, transform: `translateY(${(1 - a) * 14}px) scale(${0.9 + 0.1 * a})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 14px 28px -10px rgba(91,46,229,0.85)" }}>
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/25 text-[14px]">{k + 1}</span>{x}
               </p>
             ); })}
@@ -393,27 +404,48 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
         )}
         {/* promise: the outcome and the time it costs, then what the team takes off the owner's plate */}
         {beat.scene === "promise" && slot < 0 && (() => {
-          const span = sceneEnd(i) - beat.start, a = ease((local - 1.25) / 0.2), b2 = ease((local - 1.25 - (span - 1.25) * 0.4) / 0.2);
+          const rest = beat.rest ?? beat.dur * 0.75, a = ease((local - 1.25) / 0.2), b2 = ease((local - 1.25 - (rest - 1.25) * 0.5) / 0.2), r = ease((local - rest + 0.1) / 0.25);
+          const icons = [Search, PenLine, Video, Scissors, Send];
           return (
-            <div className="absolute inset-x-0 top-[20%] flex flex-col items-center gap-2.5 px-4">
-              <p className="rounded-2xl bg-white px-4 py-2 text-center text-[21px] font-extrabold leading-tight text-[#12122b] shadow-[0_14px_30px_-12px_rgba(18,18,43,0.5)]" style={{ opacity: a, transform: `translateY(${(1 - a) * 14}px)` }}>{X.promise[0]}</p>
-              <p className="rounded-2xl px-5 py-2.5 text-center text-[24px] font-extrabold leading-tight text-white" style={{ opacity: b2, transform: `scale(${0.85 + 0.15 * b2})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px rgba(91,46,229,0.9)" }}>{X.promise[1]}</p>
-              <p className="mt-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5b2ee5]" style={{ opacity: b2 }}>{X.rest}</p>
-              <ul className="flex flex-wrap justify-center gap-1.5">
-                {X.scope.map((x, k) => { const c = ease((local - 1.25 - (span - 1.25) * (0.5 + k * 0.08)) / 0.18); return <li key={x} className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-extrabold text-white" style={{ opacity: c, transform: `scale(${0.7 + 0.3 * c})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 20px -8px rgba(91,46,229,0.9)" }}><Check size={12} className="text-[#b9f5cd]" />{x}</li>; })}
+            <div className="absolute inset-x-0 top-[8%] flex flex-col items-center px-4">
+              {/* outcome and price in time; they fold into one line when the team's list arrives */}
+              <div className="flex flex-col items-center gap-2.5" style={{ transform: `translateY(${-r * 22}px) scale(${1 - 0.3 * r})`, transformOrigin: "50% 0%" }}>
+                <p className="rounded-2xl bg-white px-4 py-2 text-center text-[21px] font-extrabold leading-tight text-[#12122b] shadow-[0_14px_30px_-12px_rgba(18,18,43,0.5)]" style={{ opacity: a * (1 - r), transform: `translateY(${(1 - a) * 14}px)`, marginBottom: -r * 52 }}>{X.promise[0]}</p>
+                <p className="rounded-2xl px-5 py-2.5 text-center text-[24px] font-extrabold leading-tight text-white" style={{ opacity: b2, transform: `scale(${0.85 + 0.15 * b2})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px rgba(91,46,229,0.9)" }}>{X.promise[1]}</p>
+              </div>
+              <p className="-mt-1 mb-2 rounded-full bg-white px-3 py-1 text-[13px] font-extrabold uppercase tracking-[0.1em] text-[#5b2ee5] shadow-[0_6px_18px_-6px_rgba(18,18,43,0.4)]" style={{ opacity: r }}>{X.rest}</p>
+              <ul className="flex w-[70%] flex-col gap-1.5">
+                {X.scope.map((x, k) => { const c = ease((local - rest - 0.1 - k * 0.24) / 0.16), Icon = icons[k]; return (
+                  <li key={x} className="flex items-center gap-3 rounded-2xl px-3 py-1.5 text-[19px] font-extrabold leading-none text-white" style={{ opacity: c, transform: `translateX(${(1 - c) * -26}px) scale(${0.9 + 0.1 * c})`, backgroundImage: "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 24px -10px rgba(91,46,229,0.9)" }}>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white/22"><Icon size={18} strokeWidth={2.4} /></span>{x}
+                  </li>
+                ); })}
               </ul>
             </div>
           );
         })()}
-        {/* objection: nothing leaves until the owner presses the button */}
+        {/* objection: the finished film waits in the phone; nothing leaves until the owner taps the green button */}
         {beat.scene === "approve" && slot < 0 && (() => {
-          const span = sceneEnd(i) - beat.start, click = span - 0.75, a = ease((local - 1.25) / 0.2), go = ease((local - 1.4) / Math.max(0.2, click - 1.4)), pressed = local > click && local < click + 0.14, done = local > click + 0.14;
+          const span = sceneEnd(i) - beat.start, click = span - 0.75, m = local - 0.95, a = ease(m / 0.25), go = ease((local - (click - 0.9)) / 0.8), pressed = local > click && local < click + 0.14, done = local > click + 0.14;
+          // The mini film has its own edit: a punch-in, a cut back, a headline, an infographic and captions.
+          const cut = m < 0.9 ? 0 : m < 2.0 ? 1 : 2, zoom = [1.02 + 0.03 * m, 1.42, 1.16][cut], flash = Math.max(0, 1 - Math.abs(m - 0.9) / 0.09, 1 - Math.abs(m - 2.0) / 0.09), info = ease((m - 0.95) / 0.25) * (1 - ease((m - 1.95) / 0.15));
           return (
-            <div className="absolute inset-x-0 top-[27%] flex justify-center" style={{ opacity: a }}>
-              <p className="relative inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[18px] font-extrabold text-white" style={{ transform: `scale(${pressed ? 0.93 : 1})`, backgroundImage: done ? "linear-gradient(115deg, #16803f, #1f9d55 55%, #37c878)" : "linear-gradient(115deg, #4520c8 0%, #5b2ee5 30%, #7a45ee 62%, #a266f5 100%)", boxShadow: `inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px ${done ? "rgba(31,157,85,0.9)" : "rgba(91,46,229,0.9)"}` }}>
-                {done && <Check size={19} />}{done ? X.accepted : X.accept}
+            <div className="absolute inset-x-0 top-[7%] flex flex-col items-center gap-3" style={{ opacity: a }}>
+              <div className="relative aspect-[9/16] w-[47%] overflow-hidden rounded-[22px] border-[4px] border-[#1b1b2a] bg-[#0d0d16] shadow-[0_22px_44px_-12px_rgba(18,18,43,0.7)]" style={{ transform: `translateY(${(1 - a) * 18}px)` }}>
+                <video data-card-video src="/media/shorts/phone-front.mp4" poster="/media/shorts/phone-front.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" style={{ transform: `scale(${zoom}) translateY(${cut === 1 ? 6 : 0}%)` }} />
+                <span className="absolute inset-0 bg-white" style={{ opacity: flash * 0.85 }} />
+                <p className="absolute inset-x-2 top-3 rounded-lg bg-[#5b2ee5] px-2 py-1 text-center text-[11px] font-extrabold leading-tight text-white" style={{ opacity: ease((m - 0.2) / 0.2), transform: `translateY(${(1 - ease((m - 0.2) / 0.2)) * -10}px)` }}>{X.mini.title}</p>
+                <div className="absolute right-1.5 top-[30%] w-[52%] rounded-lg bg-white p-1.5 shadow-[0_8px_18px_-6px_rgba(0,0,0,0.6)]" style={{ opacity: info, transform: `translateX(${(1 - info) * 30}px)` }}>
+                  {X.mini.info.map((x, k) => <p key={x} className="flex items-center gap-1 py-[1px] text-[8.5px] font-bold text-[#12122b]"><span className="grid size-3 place-items-center rounded-full bg-[#5b2ee5] text-[7px] text-white">{k + 1}</span>{x}</p>)}
+                </div>
+                <p className="absolute inset-x-1 bottom-7 text-center text-[11px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "3px #000", paintOrder: "stroke fill" }}>{X.mini.cap.split(" ").slice(0, 1 + Math.floor(Math.max(0, m) * 1.6) % 3).join(" ")}</p>
+                <span className="absolute inset-x-2 bottom-2.5 h-[3px] overflow-hidden rounded-full bg-white/30"><span className="block h-full rounded-full bg-white" style={{ width: `${Math.min(100, Math.max(0, m / (span - 0.95)) * 100)}%` }} /></span>
+              </div>
+              <p className="relative inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[18px] font-extrabold leading-none text-white" style={{ transform: `scale(${pressed ? 0.92 : 1})`, backgroundImage: done ? "linear-gradient(115deg, #0f6b33, #16803f 55%, #1f9d55)" : "linear-gradient(115deg, #16803f, #1f9d55 55%, #37c878)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 30px -10px rgba(31,157,85,0.9)" }}>
+                {done ? <Check size={19} strokeWidth={3} /> : <Send size={17} strokeWidth={2.6} />}{done ? X.accepted : X.accept}
                 {done && <span className="absolute inset-0 rounded-2xl border-2 border-[#1f9d55]" style={{ opacity: 1 - ease((local - click - 0.14) / 0.45), transform: `scale(${1 + 0.35 * ease((local - click - 0.14) / 0.45)})` }} />}
-                <svg viewBox="0 0 28 42" className="absolute h-7 w-5" style={{ left: `${lerp(118, 62, go)}%`, top: `${lerp(190, 52, go)}%` }}><path d="M1 1 L1 34 L9 26 L15 40 L21 37 L15 24 L27 24 Z" fill="#12122b" stroke="#fff" strokeWidth={3} strokeLinejoin="round" /></svg>
+                {/* a finger, not a mouse: this is tapped on a phone */}
+                <Pointer size={40} strokeWidth={1.8} className="absolute" style={{ left: `${lerp(100, 74, go)}%`, top: `${lerp(260, 58, go)}%`, color: "#12122b", fill: "#fff", filter: "drop-shadow(0 4px 6px rgba(18,18,43,0.45))", transform: `scale(${pressed ? 0.88 : 1})`, opacity: ease((local - (click - 1.0)) / 0.2) }} />
               </p>
             </div>
           );

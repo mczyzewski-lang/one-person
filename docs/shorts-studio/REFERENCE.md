@@ -85,7 +85,7 @@ Ten sam szkielet co wzorzec, jedno zdanie na moduł, od drugiego zdania mówi do
 | # | EN | PL |
 |---|---|---|
 | 1 | I built an AI social media team for a one-person business. With zero employees. | Zbudowałem zespół AI do social mediów dla jednoosobowej firmy. Bez żadnego pracownika. |
-| 2 | You get customers from posting, and your part takes about an hour a week. | Zdobywasz klientów z publikacji, a twoja część zajmuje około godziny w tygodniu. |
+| 2 | You get customers from posting, and your part takes about an hour a week. AI does the rest. | Zdobywasz klientów z publikacji, a twoja część zajmuje około godziny w tygodniu. Resztę robi AI. |
 | 3 | It looks complicated. It isn't. You talk, you record, you approve. | Wygląda na skomplikowane. Nie jest. Mówisz, nagrywasz, zatwierdzasz. |
 | 4 | Nothing goes public until you press approve. | Nic nie wychodzi do sieci, dopóki nie klikniesz „Akceptuj”. |
 | 5 | Module one: research. It finds what your audience keeps asking. Your first scripts are ready in about a minute. | Moduł pierwszy: research. Sprawdza, o co twoi odbiorcy pytają w kółko. Pierwsze scenariusze masz w około minutę. |
@@ -93,9 +93,9 @@ Ten sam szkielet co wzorzec, jedno zdanie na moduł, od drugiego zdania mówi do
 | 7 | Module three: publishing. You pick the platforms and the time, and it posts when you approve. | Moduł trzeci: publikacja. Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz. |
 | 8 | One brain learns from your results, so every post makes the next one better. | Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną. |
 | 9 | One person, zero employees, | Jedna osoba, zero pracowników, |
-| 10 | a full social media team. Comment TEAM, and I'll send you the video walkthrough and 14 days free. | cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i 14 dni za darmo. |
+| 10 | a full social media team. Comment TEAM, and I'll send you the video walkthrough and a starter budget of AI credits. | cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i budżet na start na tokeny AI. |
 
-Twierdzenia do potwierdzenia przez właściciela przed publikacją: „około godziny w tygodniu” (niezmierzone), „klienci z publikacji” (obietnica wyniku), „instrukcja wideo” (musi istnieć, zanim film ją obieca). Słowo-klucz w komentarzu jest bez polskich znaków i wspólne dla wersji językowych: TEAM.
+Twierdzenia do potwierdzenia przez właściciela przed publikacją: „około godziny w tygodniu” (niezmierzone), „klienci z publikacji” (obietnica wyniku), „instrukcja wideo” (musi istnieć, zanim film ją obieca), „budżet na start na tokeny AI” (konto próbne musi faktycznie dostawać kredyty). Słowo-klucz w komentarzu jest bez polskich znaków i wspólne dla wersji językowych: TEAM.
 
 Nie weszło do skryptu: automatyczne dodawanie infografik i wygenerowanych wideo przy montażu — edytor tego nie robi.
 
