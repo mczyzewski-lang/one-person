@@ -61,7 +61,7 @@ const TEXT = {
     groups: { research: "Research", content: "Content Studio", publishing: "Publishing & Community", growth: "Growth" } as Record<string, string>,
     handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
     roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
-    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The AI team does the rest:", ctaSub: "video walkthrough + starter AI credits", mini: { title: "3 things before you book", info: ["Price", "Time", "First step"], cap: "check these three" }, easeTitle: "Your part", ease: ["Talk", "Record", "Accept & schedule"], accept: "Accept & schedule", accepted: "Approved & scheduled", module: "Module", cta: "Comment “TEAM”",
+    scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The AI team does the rest:", ctaSub: "video walkthrough + starter AI credits", mini: { title: "3 things before you book", img: "/media/shorts/info-en.jpg", cap: "check these three" }, easeTitle: "Your part", ease: ["Talk", "Record", "Accept & schedule"], accept: "Accept & schedule", accepted: "Approved & scheduled", module: "Module", cta: "Comment “TEAM”",
     pain: { research: "Don’t know what to record?", content: "Hate memorizing lines?", publishing: "No time to post everywhere?" } as Record<string, string>,
     outcome: { research: "Off your plate: finding topics", content: "Off your plate: memorizing", publishing: "Off your plate: posting by hand" } as Record<string, string>,
     key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM", "customers", "hour", "minute", "automatically", "isnt", "three", "talk", "record"],
@@ -79,7 +79,7 @@ const TEXT = {
     groups: { research: "Research", content: "Studio treści", publishing: "Publikacja i społeczność", growth: "Wzrost" } as Record<string, string>,
     handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
     roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
-    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół AI:", ctaSub: "instrukcja wideo + budżet na start na tokeny AI", mini: { title: "3 rzeczy, zanim się umówisz", info: ["Cena", "Czas", "Pierwszy krok"], cap: "sprawdź te trzy" }, easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i zaplanuj"], accept: "Akceptuj i zaplanuj", accepted: "Zatwierdzone i zaplanowane", module: "Moduł", cta: "Napisz „TEAM”",
+    scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół AI:", ctaSub: "instrukcja wideo + budżet na start na tokeny AI", mini: { title: "3 rzeczy, zanim się umówisz", img: "/media/shorts/info-pl.jpg", cap: "sprawdź te trzy" }, easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i zaplanuj"], accept: "Akceptuj i zaplanuj", accepted: "Zatwierdzone i zaplanowane", module: "Moduł", cta: "Napisz „TEAM”",
     pain: { research: "Nie wiesz, co nagrać?", content: "Nie umiesz mówić z pamięci?", publishing: "Nie masz czasu wrzucać wszędzie?" } as Record<string, string>,
     outcome: { research: "Z głowy: wymyślanie tematów", content: "Z głowy: uczenie się tekstu", publishing: "Z głowy: ręczne wrzucanie" } as Record<string, string>,
     key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "TEAM", "klientów", "godziny", "minutę", "automatycznie", "Nie", "trzy", "mówisz", "nagrywasz", "zatwierdzasz"],
@@ -97,7 +97,7 @@ type Tx = (typeof TEXT)["en"];
 /** A niche version keeps the film and swaps only what is said about the viewer's own work. Sample content, not client data. */
 const THERAPIST: Tx = {
   ...TEXT.pl, promise: ["Klienci znajdują cię sami", TEXT.pl.promise[1]],
-  mini: { title: "3 rzeczy przed pierwszą sesją", info: ["Jak wygląda", "Ile trwa", "Co przygotować"], cap: "warto to wiedzieć" },
+  mini: { title: "3 rzeczy przed pierwszą sesją", img: "/media/shorts/info-pl-therapist.jpg", cap: "warto to wiedzieć" },
   pain: { research: "Nie wiesz, o czym mówić?", content: "Stresuje cię kamera?", publishing: "Między sesjami nie masz czasu?" },
   outcome: { research: "Z głowy: wymyślanie tematów", content: "Z głowy: stres przed kamerą", publishing: "Z głowy: ręczne wrzucanie" },
   key: [...TEXT.pl.key, "kamera", "psychoterapeuty"],
@@ -450,16 +450,16 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
         {beat.scene === "approve" && slot < 0 && (() => {
           const span = sceneEnd(i) - beat.start, click = span - 0.75, m = local - 0.95, a = ease(m / 0.25), go = ease((local - (click - 0.9)) / 0.8), pressed = local > click && local < click + 0.14, done = local > click + 0.14;
           // The mini film has its own edit: a punch-in, a cut back, a headline, an infographic and captions.
-          const cut = m < 0.9 ? 0 : m < 2.0 ? 1 : 2, zoom = [1.02 + 0.03 * m, 1.42, 1.16][cut], flash = Math.max(0, 1 - Math.abs(m - 0.9) / 0.09, 1 - Math.abs(m - 2.0) / 0.09), info = ease((m - 0.95) / 0.25) * (1 - ease((m - 1.95) / 0.15));
+          const cut = m < 0.9 ? 0 : m < 2.3 ? 1 : 2, zoom = [1.02 + 0.03 * m, 1.3, 1.3][cut], flash = 0, info = ease((m - 0.9) / 0.22) * (1 - ease((m - 2.25) / 0.18));
           return (
             <div className="absolute inset-x-0 top-[7%] flex flex-col items-center gap-3" style={{ opacity: a }}>
               <div className="relative aspect-[9/16] w-[47%] overflow-hidden rounded-[22px] border-[4px] border-[#1b1b2a] bg-[#0d0d16] shadow-[0_22px_44px_-12px_rgba(18,18,43,0.7)]" style={{ transform: `translateY(${(1 - a) * 18}px)` }}>
                 <video data-card-video src="/media/shorts/phone-front.mp4" poster="/media/shorts/phone-front.jpg" muted loop playsInline preload="auto" className="absolute inset-0 size-full object-cover" style={{ transform: `scale(${zoom}) translateY(${cut === 1 ? 6 : 0}%)` }} />
                 <span className="absolute inset-0 bg-white" style={{ opacity: flash * 0.85 }} />
-                <p className="absolute inset-x-2 top-3 rounded-lg bg-[#5b2ee5] px-2 py-1 text-center text-[11px] font-extrabold leading-tight text-white" style={{ opacity: ease((m - 0.2) / 0.2), transform: `translateY(${(1 - ease((m - 0.2) / 0.2)) * -10}px)` }}>{X.mini.title}</p>
-                <div className="absolute right-1.5 top-[30%] w-[52%] rounded-lg bg-white p-1.5 shadow-[0_8px_18px_-6px_rgba(0,0,0,0.6)]" style={{ opacity: info, transform: `translateX(${(1 - info) * 30}px)` }}>
-                  {X.mini.info.map((x, k) => <p key={x} className="flex items-center gap-1 py-[1px] text-[8.5px] font-bold text-[#12122b]"><span className="grid size-3 place-items-center rounded-full bg-[#5b2ee5] text-[7px] text-white">{k + 1}</span>{x}</p>)}
-                </div>
+                <p className="absolute inset-x-2 top-3 rounded-lg bg-[#5b2ee5] px-2 py-1 text-center text-[11px] font-extrabold leading-tight text-white" style={{ opacity: ease((m - 0.2) / 0.2) * (1 - info), transform: `translateY(${(1 - ease((m - 0.2) / 0.2)) * -10}px)` }}>{X.mini.title}</p>
+                {/* a generated infographic cuts in full-frame, the way the editor inserts graphics over a recording */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- a film frame, not page content */}
+                <img data-card-img src={X.mini.img} alt="" className="absolute inset-0 size-full bg-white object-contain" style={{ opacity: info > 0 ? 1 : 0, transform: `translateY(${(1 - info) * 100}%) scale(${1 + 0.03 * Math.max(0, m - 0.95)})` }} />
                 <p className="absolute inset-x-1 bottom-7 text-center text-[11px] font-extrabold leading-none text-white" style={{ WebkitTextStroke: "3px #000", paintOrder: "stroke fill" }}>{X.mini.cap.split(" ").slice(0, 1 + Math.floor(Math.max(0, m) * 1.6) % 3).join(" ")}</p>
                 <span className="absolute inset-x-2 bottom-2.5 h-[3px] overflow-hidden rounded-full bg-white/30"><span className="block h-full rounded-full bg-white" style={{ width: `${Math.min(100, Math.max(0, m / (span - 0.95)) * 100)}%` }} /></span>
               </div>
