@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Brain, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, PenLine, Scissors, Search, Send, Video } from "lucide-react";
+import { ArrowRight, BarChart3, Brain, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, PenLine, Scissors, Search, Send, Video, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -43,8 +43,16 @@ export async function Hero({ eyebrow, h1, sub, blueprint, photo = "/media/hero/g
           </ul>
         </div>
         <Link href="/social-media-team/blueprint" aria-label={t("common.exploreBlueprint")} className="hidden lg:block">
-          {/* eslint-disable-next-line @next/next/no-img-element -- decorative, fixed-size, already compressed */}
-          <img src={photo} alt="" width={960} height={720} className="aspect-[4/3] w-full rounded-[1.6rem] object-cover shadow-card" />
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative, fixed-size, already compressed */}
+            <img src={photo} alt="" width={960} height={720} className="aspect-[4/3] w-full rounded-[1.6rem] object-cover shadow-card" />
+            {/* An illustration of the loop paying off: one more bar with every lap of the signal. No numbers: it is not a measured result. */}
+            <div className="absolute left-4 top-4 rounded-2xl border border-white/60 bg-white/90 px-3.5 py-3 shadow-card backdrop-blur" aria-hidden="true">
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#12122b]"><TrendingUp size={15} className="text-ok" />{t("smt.heroChart")}</p>
+              <div className="mt-2 flex h-14 items-end gap-1.5">{[30, 48, 70, 100].map((h, k) => <span key={h} className={`lap-bar lap-bar-${k + 1} w-5 rounded-t-md bg-grad-brand`} style={{ height: `${h}%` }} />)}</div>
+              <p className="mt-1.5 text-[11px] text-[#6b6b80]">{t("smt.stage4Effect")}</p>
+            </div>
+          </div>
           <div className="relative -mt-24 px-4 [&>div]:shadow-[0_24px_50px_-18px_rgba(18,18,43,0.45)]"><BlueprintMini blueprint={blueprint} label={t("home.previewLabel")} /></div>
         </Link>
       </div>

@@ -31,11 +31,15 @@ export function BlueprintMini({ blueprint, label }: { blueprint: ResolvedBluepri
           );
         })}
       </div>
+      {/* The signal: one dot travels the loop without stopping, and each department lights up as it passes. */}
+      <div className="pointer-events-none absolute inset-3 hidden sm:inset-4 sm:block" aria-hidden="true"><span className="loop-dot" /></div>
       <div className="relative hidden grid-cols-4 gap-x-3 gap-y-6 sm:grid">
-        {wide.map((x) => {
+        {wide.map((x, i) => {
           const Icon = blueprintIcons[x.icon];
+          // Place in the loop: along the top row, then back along the bottom row.
+          const step = i < 4 ? i : 4 + (7 - i);
           return (
-            <div key={x.id} className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-line bg-surface px-1 py-3 text-center">
+            <div key={x.id} className="loop-tile flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-line bg-surface px-1 py-3 text-center" style={{ animationDelay: `${step}s` }}>
               <span className="grid size-8 place-items-center rounded-lg bg-brand-soft text-brand-ink"><Icon size={16} aria-hidden="true" /></span>
               <span className="w-full text-xs font-medium leading-tight" style={{ hyphens: "auto", overflowWrap: "break-word" }}>{x.name}</span>
             </div>
