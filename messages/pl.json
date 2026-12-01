@@ -1600,5 +1600,9 @@
     "doneBody": "Możesz zamknąć tę kartę i wrócić do One-Person AI.",
     "closeTab": "Zamknij tę kartę",
     "title": "Konta społecznościowe"
+  },
+  "copy": {
+    "heroLine": "AI robi research, scenariusze, montaż i publikację. Ty nagrywasz i zatwierdzasz.",
+    "stagesH2": "Trzy etapy, jedna pętla"
   }
 }

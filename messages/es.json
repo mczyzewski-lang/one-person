@@ -1600,5 +1600,9 @@
     "doneBody": "Puedes cerrar esta pestaña y volver a One-Person AI.",
     "closeTab": "Cerrar esta pestaña",
     "title": "Cuentas sociales"
+  },
+  "copy": {
+    "heroLine": "La IA investiga, escribe, edita y publica. Tú grabas y apruebas.",
+    "stagesH2": "Tres etapas, un ciclo"
   }
 }

@@ -1600,5 +1600,9 @@
     "doneBody": "Du kannst diesen Tab schließen und zu One-Person AI zurückkehren.",
     "closeTab": "Tab schließen",
     "title": "Social-Media-Konten"
+  },
+  "copy": {
+    "heroLine": "KI übernimmt Recherche, Skripte, Schnitt und Veröffentlichung. Du nimmst auf und gibst frei.",
+    "stagesH2": "Drei Phasen, ein Kreislauf"
   }
 }

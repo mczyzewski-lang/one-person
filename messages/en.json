@@ -1600,5 +1600,9 @@
     "doneBody": "You can close this tab and return to One-Person AI.",
     "closeTab": "Close this tab",
     "title": "Social accounts"
+  },
+  "copy": {
+    "heroLine": "AI handles research, scripts, editing and publishing. You record and approve.",
+    "stagesH2": "Three stages, one loop"
   }
 }

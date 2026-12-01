@@ -1600,5 +1600,9 @@
     "doneBody": "Vous pouvez fermer cet onglet et revenir à One-Person AI.",
     "closeTab": "Fermer cet onglet",
     "title": "Comptes sociaux"
+  },
+  "copy": {
+    "heroLine": "L’IA gère recherche, scripts, montage et publication. Vous filmez et validez.",
+    "stagesH2": "Trois étapes, une boucle"
   }
 }
