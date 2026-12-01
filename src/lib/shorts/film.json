@@ -1,5 +1,5 @@
 {
- "end": 53.86,
+ "end": 58.97,
  "beats": [
   {
    "scene": "title",
@@ -136,167 +136,203 @@
   },
   {
    "scene": "research",
-   "text": "Module one: research. It finds what your audience keeps asking. Your first scripts are ready in about a minute.",
+   "text": "Module one: research. Don't know what to record? It finds what your audience keeps asking, and hands you ready scripts.",
    "start": 19.98,
-   "dur": 6.32,
+   "dur": 6.77,
    "caps": [
     [
      19.98,
-     21.09,
+     21.11,
      "Module one:"
     ],
     [
-     21.09,
-     22.12,
+     21.11,
+     22.11,
      "research."
     ],
     [
-     22.12,
-     22.51,
+     22.11,
+     22.54,
+     "Don't know what"
+    ],
+    [
+     22.54,
+     23.34,
+     "to record?"
+    ],
+    [
+     23.34,
+     23.79,
      "It finds what"
     ],
     [
-     22.51,
-     23.68,
+     23.79,
+     25.13,
      "your audience keeps"
     ],
     [
-     23.68,
-     24.44,
-     "asking."
+     25.13,
+     25.46,
+     "asking,"
     ],
     [
-     24.44,
-     24.96,
-     "Your first scripts"
+     25.46,
+     26.16,
+     "and hands you"
     ],
     [
-     24.96,
-     25.59,
-     "are ready in"
-    ],
-    [
-     25.59,
-     26.42,
-     "about a minute."
+     26.16,
+     27.04,
+     "ready scripts."
     ]
+   ],
+   "marks": [
+    0,
+    2.13,
+    3.36
    ]
   },
   {
    "scene": "content",
-   "text": "Module two: content. You read from a teleprompter that follows your voice. Captions and titles are added automatically.",
-   "start": 26.5,
-   "dur": 6.85,
+   "text": "Module two: content. Hate memorizing lines? You read from a teleprompter that follows your voice. Captions and titles are added automatically.",
+   "start": 26.94,
+   "dur": 8.25,
    "caps": [
     [
-     26.5,
-     27.65,
+     26.94,
+     28.05,
      "Module two:"
     ],
     [
-     27.65,
-     28.59,
+     28.05,
+     29.08,
      "content."
     ],
     [
-     28.59,
-     29.27,
+     29.08,
+     30.53,
+     "Hate memorizing lines?"
+    ],
+    [
+     30.53,
+     31.21,
      "You read from"
     ],
     [
-     29.27,
-     29.95,
+     31.21,
+     31.89,
      "a teleprompter that"
     ],
     [
-     29.95,
-     31.21,
+     31.89,
+     33.07,
      "follows your voice."
     ],
     [
-     31.21,
-     31.99,
+     33.07,
+     33.84,
      "Captions and titles"
     ],
     [
-     31.99,
-     33.47,
+     33.84,
+     35.49,
      "are added automatically."
     ]
+   ],
+   "marks": [
+    0,
+    2.14,
+    3.59,
+    6.13
    ]
   },
   {
    "scene": "publishing",
-   "text": "Module three: publishing. You pick the platforms and the time, and it posts when you approve.",
-   "start": 33.55,
-   "dur": 5.47,
+   "text": "Module three: publishing. No time to post everywhere? You pick the platforms and the time, and it posts when you approve.",
+   "start": 35.39,
+   "dur": 6.81,
    "caps": [
     [
-     33.55,
-     34.75,
+     35.39,
+     36.55,
      "Module three:"
     ],
     [
-     34.75,
-     35.76,
+     36.55,
+     37.49,
      "publishing."
     ],
     [
-     35.76,
-     36.52,
+     37.49,
+     37.95,
+     "No time to"
+    ],
+    [
+     37.95,
+     39.06,
+     "post everywhere?"
+    ],
+    [
+     39.06,
+     39.79,
      "You pick the"
     ],
     [
-     36.52,
-     37.14,
+     39.79,
+     40.4,
      "platforms and the"
     ],
     [
-     37.14,
-     37.5,
+     40.4,
+     40.74,
      "time,"
     ],
     [
-     37.5,
-     37.99,
+     40.74,
+     41.21,
      "and it posts"
     ],
     [
-     37.99,
-     39.14,
+     41.21,
+     42.5,
      "when you approve."
     ]
+   ],
+   "marks": [
+    0,
+    2.09,
+    3.67
    ]
   },
   {
    "scene": "brain",
    "text": "One brain learns from your results, so every post makes the next one better.",
-   "start": 39.22,
+   "start": 42.4,
    "dur": 4.41,
    "caps": [
     [
-     39.22,
-     40.26,
+     42.4,
+     43.44,
      "One brain learns"
     ],
     [
-     40.26,
-     41.3,
+     43.44,
+     44.48,
      "from your results,"
     ],
     [
-     41.3,
-     42.18,
+     44.48,
+     45.36,
      "so every post"
     ],
     [
-     42.18,
-     42.91,
+     45.36,
+     46.09,
      "makes the next"
     ],
     [
-     42.91,
-     43.75,
+     46.09,
+     46.93,
      "one better."
     ]
    ]
@@ -304,67 +340,87 @@
   {
    "scene": "cut-typing",
    "text": "One person, zero employees,",
-   "start": 43.83,
+   "start": 47.01,
    "dur": 2.08,
    "caps": [
     [
-     43.83,
-     44.61,
+     47.01,
+     47.79,
      "One person,"
     ],
     [
-     44.61,
-     46.03,
+     47.79,
+     49.21,
      "zero employees,"
     ]
    ]
   },
   {
    "scene": "outro",
-   "text": "a full social media team. Comment TEAM, and I'll send you the video walkthrough and a starter budget of AI credits.",
-   "start": 46.1,
-   "dur": 6.26,
+   "text": "a full social media team. Comment TEAM, and I'll send you the video walkthrough and a starter budget of AI credits. You can record your first video today.",
+   "start": 49.29,
+   "dur": 8.18,
    "caps": [
     [
-     46.1,
-     46.78,
+     49.29,
+     50.04,
      "a full social"
     ],
     [
-     46.78,
-     47.86,
+     50.04,
+     51.17,
      "media team."
     ],
     [
-     47.86,
-     48.52,
+     51.17,
+     51.78,
      "Comment TEAM,"
     ],
     [
-     48.52,
-     49.03,
+     51.78,
+     52.26,
      "and I'll send"
     ],
     [
-     49.03,
-     50.11,
+     52.26,
+     53.27,
      "you the video"
     ],
     [
-     50.11,
-     50.91,
+     53.27,
+     54.01,
      "walkthrough and a"
     ],
     [
-     50.91,
-     51.71,
+     54.01,
+     54.76,
      "starter budget of"
     ],
     [
-     51.71,
-     52.66,
+     54.76,
+     55.65,
      "AI credits."
+    ],
+    [
+     55.65,
+     56.33,
+     "You can record"
+    ],
+    [
+     56.33,
+     57.1,
+     "your first video"
+    ],
+    [
+     57.1,
+     57.77,
+     "today."
     ]
+   ],
+   "marks": [
+    0,
+    1.88,
+    6.36
    ]
   }
  ]

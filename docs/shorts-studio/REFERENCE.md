@@ -88,14 +88,18 @@ Ten sam szkielet co wzorzec, jedno zdanie na moduł, od drugiego zdania mówi do
 | 2 | You get customers from posting, and your part takes about an hour a week. AI does the rest. | Zdobywasz klientów z publikacji, a twoja część zajmuje około godziny w tygodniu. Resztę robi AI. |
 | 3 | It looks complicated. It isn't. You talk, you record, you approve. | Wygląda na skomplikowane. Nie jest. Mówisz, nagrywasz, zatwierdzasz. |
 | 4 | Nothing goes public until you press approve. | Nic nie wychodzi do sieci, dopóki nie klikniesz „Akceptuj”. |
-| 5 | Module one: research. It finds what your audience keeps asking. Your first scripts are ready in about a minute. | Moduł pierwszy: research. Sprawdza, o co twoi odbiorcy pytają w kółko. Pierwsze scenariusze masz w około minutę. |
-| 6 | Module two: content. You read from a teleprompter that follows your voice. Captions and titles are added automatically. | Moduł drugi: treści. Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie. |
-| 7 | Module three: publishing. You pick the platforms and the time, and it posts when you approve. | Moduł trzeci: publikacja. Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz. |
+| 5 | Module one: research. Don't know what to record? It finds what your audience keeps asking, and hands you ready scripts. | Moduł pierwszy: research. Nie wiesz, co nagrać? Sprawdza, o co twoi odbiorcy pytają w kółko, i daje ci gotowe scenariusze. |
+| 6 | Module two: content. Hate memorizing lines? You read from a teleprompter that follows your voice. Captions and titles are added automatically. | Moduł drugi: treści. Nie umiesz mówić z pamięci? Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie. |
+| 7 | Module three: publishing. No time to post everywhere? You pick the platforms and the time, and it posts when you approve. | Moduł trzeci: publikacja. Nie masz czasu wrzucać wszędzie? Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz. |
 | 8 | One brain learns from your results, so every post makes the next one better. | Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną. |
 | 9 | One person, zero employees, | Jedna osoba, zero pracowników, |
-| 10 | a full social media team. Comment TEAM, and I'll send you the video walkthrough and a starter budget of AI credits. | cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i budżet na start na tokeny AI. |
+| 10 | a full social media team. Comment TEAM, and I'll send you the video walkthrough and a starter budget of AI credits. You can record your first video today. | cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i budżet na start na tokeny AI. Pierwszy film nagrasz jeszcze dziś. |
 
 Twierdzenia do potwierdzenia przez właściciela przed publikacją: „około godziny w tygodniu” (niezmierzone), „klienci z publikacji” (obietnica wyniku), „instrukcja wideo” (musi istnieć, zanim film ją obieca), „budżet na start na tokeny AI” (konto próbne musi faktycznie dostawać kredyty). Słowo-klucz w komentarzu jest bez polskich znaków i wspólne dla wersji językowych: TEAM.
+
+Każdy moduł: nazwa → ból widza (pytanie na ekranie) → co robi zespół → plakietka „Z głowy: …”. Powód „teraz” w CTA to zdanie „Pierwszy film nagrasz jeszcze dziś” — bez sztucznego limitu; prawdziwy limit (np. liczba miejsc) można dodać tylko, jeśli faktycznie istnieje.
+
+Wersja niszowa `film.pl-therapist.json` (psychoterapeuta): inne zdania 1, 2, 5, 6, 7 i przykładowe treści na kartach; reszta wspólna z wersją PL.
 
 Nie weszło do skryptu: automatyczne dodawanie infografik i wygenerowanych wideo przy montażu — edytor tego nie robi.
 

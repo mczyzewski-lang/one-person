@@ -5,6 +5,7 @@ import type { BlueprintIcon } from "@/lib/blueprint/types";
 import { blueprintIcons } from "@/components/blueprint/icons";
 import filmEn from "@/lib/shorts/film.json";
 import filmPl from "@/lib/shorts/film.pl.json";
+import filmPlTherapist from "@/lib/shorts/film.pl-therapist.json";
 
 export interface DemoNode { id: string; icon: BlueprintIcon; name: string; summary: string; output: string }
 export interface DemoClip { id: string; src: string; poster: string }
@@ -27,10 +28,11 @@ const pos = (i: number) => {
 
 type Scene = "title" | "promise" | "teaser" | "approve" | "research" | "content" | "publishing" | "brain" | "cut-typing" | "outro";
 type CardId = "site" | "thoughts" | "research" | "script" | "prompter" | "editor" | "calendar" | "comment" | "next";
-export type FilmLang = "en" | "pl";
-interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number; rest?: number; caps?: [number, number, string][] }[] }
+export type FilmLang = "en" | "pl" | "pl-therapist";
+interface Film { end: number; beats: { scene: Scene; text: string; start: number; dur: number; rest?: number; marks?: number[]; caps?: [number, number, string][] }[] }
 /** One timeline per language: the picture is the same, the beat lengths follow each voice-over. */
-const FILMS: Record<FilmLang, Film> = { en: filmEn as unknown as Film, pl: filmPl as unknown as Film };
+const FILMS: Record<FilmLang, Film> = { en: filmEn as unknown as Film, pl: filmPl as unknown as Film, "pl-therapist": filmPlTherapist as unknown as Film };
+const VOICE: Record<FilmLang, string> = { en: "/media/shorts/voice.mp3", pl: "/media/shorts/voice-pl.mp3", "pl-therapist": "/media/shorts/voice-pl-therapist.mp3" };
 const sceneEndOf = (f: Film, i: number) => (i + 1 < f.beats.length ? f.beats[i + 1].start : f.end);
 const beatAtOf = (f: Film, t: number) => Math.max(0, f.beats.findLastIndex((b) => t >= b.start - 0.1));
 
@@ -60,7 +62,8 @@ const TEXT = {
     handoff: ["HUMAN HANDOFF", "You approve", "Nothing goes live before that"], terminal: ["$ team status", "scripts      ready", "waiting on   you"],
     roles: ["Strategist", "Researcher", "Scriptwriter", "Video editor", "Designer", "Publisher", "Community manager", "Analyst"], employees: "employees",
     scope: ["Research", "Scripts", "Recording", "Editing", "Publishing"], promise: ["Customers from posting", "about 1 hour a week"], rest: "The AI team does the rest:", ctaSub: "video walkthrough + starter AI credits", mini: { title: "3 things before you book", info: ["Price", "Time", "First step"], cap: "check these three" }, easeTitle: "Your part", ease: ["Talk", "Record", "Accept & schedule"], accept: "Accept & schedule", accepted: "Approved & scheduled", module: "Module", cta: "Comment “TEAM”",
-    outcome: { research: "You know what to record", content: "Filmed without memorizing", publishing: "Posted when you approve" } as Record<string, string>,
+    pain: { research: "Don’t know what to record?", content: "Hate memorizing lines?", publishing: "No time to post everywhere?" } as Record<string, string>,
+    outcome: { research: "Off your plate: finding topics", content: "Off your plate: memorizing", publishing: "Off your plate: posting by hand" } as Record<string, string>,
     key: ["zero", "employees", "approve", "research", "content", "publishing", "teleprompter", "fact", "source", "never", "better", "brain", "TEAM", "customers", "hour", "minute", "automatically", "isnt", "three", "talk", "record"],
     card: {
       profile: "Business profile", site: "yourbusiness.com", chips: ["Ideal customer", "Tone of voice", "Topics"], thoughts: "Thoughts dump", note: "Clients keep asking me the same question before they book…", fresh: "New", saved: "saved to your thoughts",
@@ -77,7 +80,8 @@ const TEXT = {
     handoff: ["DECYZJA CZŁOWIEKA", "Ty zatwierdzasz", "Wcześniej nic nie wychodzi"], terminal: ["$ status zespołu", "scenariusze  gotowe", "czeka na     ciebie"],
     roles: ["Strateg", "Researcher", "Scenarzysta", "Montażysta", "Grafik", "Publikacja", "Opiekun społeczności", "Analityk"], employees: "pracowników",
     scope: ["Research", "Scenariusze", "Nagrywanie", "Montaż", "Publikacja"], promise: ["Klienci z publikacji", "ok. 1 godziny w tygodniu"], rest: "Resztę robi zespół AI:", ctaSub: "instrukcja wideo + budżet na start na tokeny AI", mini: { title: "3 rzeczy, zanim się umówisz", info: ["Cena", "Czas", "Pierwszy krok"], cap: "sprawdź te trzy" }, easeTitle: "Twoja część", ease: ["Mówisz", "Nagrywasz", "Akceptuj i zaplanuj"], accept: "Akceptuj i zaplanuj", accepted: "Zatwierdzone i zaplanowane", module: "Moduł", cta: "Napisz „TEAM”",
-    outcome: { research: "Wiesz, co nagrać", content: "Nagrane bez uczenia się na pamięć", publishing: "Wychodzi, gdy zatwierdzisz" } as Record<string, string>,
+    pain: { research: "Nie wiesz, co nagrać?", content: "Nie umiesz mówić z pamięci?", publishing: "Nie masz czasu wrzucać wszędzie?" } as Record<string, string>,
+    outcome: { research: "Z głowy: wymyślanie tematów", content: "Z głowy: uczenie się tekstu", publishing: "Z głowy: ręczne wrzucanie" } as Record<string, string>,
     key: ["zero", "pracowników", "pracownika", "zatwierdzisz", "research", "treści", "publikacja", "promptera", "fakt", "źródłem", "pamięć", "poprawia", "mózg", "TEAM", "klientów", "godziny", "minutę", "automatycznie", "Nie", "trzy", "mówisz", "nagrywasz", "zatwierdzasz"],
     card: {
       profile: "Profil firmy", site: "twojafirma.pl", chips: ["Idealny klient", "Ton", "Tematy"], thoughts: "Zrzut myśli", note: "Klienci ciągle pytają mnie o to samo, zanim się umówią…", fresh: "Nowa", saved: "zapisano w twoich myślach",
@@ -90,6 +94,22 @@ const TEXT = {
   },
 };
 type Tx = (typeof TEXT)["en"];
+/** A niche version keeps the film and swaps only what is said about the viewer's own work. Sample content, not client data. */
+const THERAPIST: Tx = {
+  ...TEXT.pl, promise: ["Klienci znajdują cię sami", TEXT.pl.promise[1]],
+  mini: { title: "3 rzeczy przed pierwszą sesją", info: ["Jak wygląda", "Ile trwa", "Co przygotować"], cap: "warto to wiedzieć" },
+  pain: { research: "Nie wiesz, o czym mówić?", content: "Stresuje cię kamera?", publishing: "Między sesjami nie masz czasu?" },
+  outcome: { research: "Z głowy: wymyślanie tematów", content: "Z głowy: stres przed kamerą", publishing: "Z głowy: ręczne wrzucanie" },
+  key: [...TEXT.pl.key, "kamera", "psychoterapeuty"],
+  card: {
+    ...TEXT.pl.card, site: "twojgabinet.pl",
+    findings: [["Jak wygląda pierwsza sesja?", "ok", "Fakt · źródło"], ["Psycholog a psychoterapeuta", "brand", "Sugestia AI"], ["Ile trwa terapia?", "ok", "Fakt · źródło"]],
+    hook: "Pierwsza sesja to nie egzamin. Oto, czego możesz się spodziewać.", prompter: "Pierwsza sesja to nie egzamin. Zanim przyjdziesz, warto wiedzieć trzy rzeczy. Po pierwsze,",
+    note: "Ludzie przed pierwszą wizytą pytają mnie ciągle o to samo…", comment: "„Czy na pierwszą sesję trzeba się jakoś przygotować?”",
+    topics: ["Jak wygląda pierwsza sesja", "Ile trwa terapia", "Psycholog a psychoterapeuta"], nextIdea: "Pierwsza sesja, część druga: o co zapytam",
+  },
+};
+const TEXTS: Record<FilmLang, Tx> = { en: TEXT.en, pl: TEXT.pl, "pl-therapist": THERAPIST };
 
 const ease = (p: number) => { const x = Math.min(1, Math.max(0, p)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
@@ -219,7 +239,7 @@ function UiCard({ id, local, c }: { id: CardId; local: number; c: Tx["card"] }) 
  * can be scrubbed and captured frame by frame.
  */
 export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoNode[]; clips: DemoClip[]; labels: { play: string; pause: string }; lang?: FilmLang }) {
-  const F = FILMS[lang], X = TEXT[lang], BEATS = F.beats, END = F.end;
+  const F = FILMS[lang], X = TEXTS[lang], BEATS = F.beats, END = F.end;
   const SLOTS = useMemo(() => slotsOf(F), [F]);
   const sceneEnd = (n: number) => sceneEndOf(F, n);
   const KEY = useMemo(() => new Set(X.key), [X]);
@@ -269,7 +289,9 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
   const caption = captionAt(F, t);
 
   // Cards share the scene's time equally; each flies in, holds, and fades.
-  const cardsT = Math.max(0, local - 0.5), each = plan.cards ? (sceneEnd(i) - beat.start - 0.6) / plan.cards.length : 1;
+  // In a module the viewer's problem is named first (second sentence of the voice-over); the product screen answers it.
+  const painFrom = plan.group ? beat.marks?.[1] : undefined, cardsFrom = plan.group && beat.marks?.[2] ? beat.marks[2] - 0.15 : 0.5;
+  const cardsT = Math.max(0, local - cardsFrom), each = plan.cards ? (sceneEnd(i) - beat.start - cardsFrom - 0.1) / plan.cards.length : 1;
   const ci = plan.cards ? Math.min(plan.cards.length - 1, Math.floor(cardsT / each)) : -1;
   const cl = cardsT - ci * each, inP = ease(cl / 0.35), outP = plan.cards && ci < plan.cards.length - 1 ? ease((each - cl) / 0.2) : 1;
 
@@ -361,7 +383,7 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
           </g>
         </svg>
         {/* product screens above the active module */}
-        {plan.cards && ci >= 0 && slot < 0 && (
+        {plan.cards && ci >= 0 && slot < 0 && local >= cardsFrom && (
           <div className="pointer-events-none absolute inset-x-0 top-[13%] flex justify-center" style={{ perspective: 700 }}>
             <div className="flex w-full justify-center" style={{ opacity: Math.min(inP, outP), transform: `translateY(${(1 - inP) * 46}px) rotateX(${(1 - inP) * -38}deg) rotateY(${(1 - inP) * (ci % 2 ? -22 : 22)}deg) scale(${0.86 + 0.14 * inP})`, transformOrigin: "50% 100%" }}>
               <UiCard id={plan.cards[ci]} local={cl} c={X.card} />
@@ -450,6 +472,14 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
             </div>
           );
         })()}
+        {plan.group && painFrom !== undefined && slot < 0 && local >= painFrom - 0.1 && local < cardsFrom + 0.2 && (() => {
+          const a = Math.min(ease((local - painFrom + 0.1) / 0.18), ease((cardsFrom + 0.2 - local) / 0.2));
+          return (
+            <p className="absolute inset-x-0 top-[22%] flex justify-center px-5" style={{ opacity: a, transform: `scale(${0.85 + 0.15 * a}) rotate(${(1 - a) * -3}deg)` }}>
+              <span className="rounded-2xl border-2 border-[#e5484d] bg-white px-4 py-2.5 text-center text-[21px] font-extrabold leading-[1.1] text-[#12122b] shadow-[0_16px_34px_-12px_rgba(229,72,77,0.6)]">{X.pain[plan.group]}</span>
+            </p>
+          );
+        })()}
         {/* where we are: module counter and progress */}
         {plan.group && (() => {
           const order = ["research", "content", "publishing"], n = order.indexOf(plan.group), a = ease(local / 0.3);
@@ -473,7 +503,7 @@ export function ShortsDemo({ nodes, clips, labels, lang = "en" }: { nodes: DemoN
           {caption.split(" ").map((w, k) => { const bare = w.replace(/[^\p{L}]/gu, ""); return <span key={k} style={KEY.has(bare) || (KEY.has(bare.toLowerCase()) && bare !== "team" && bare !== "zespół") ? { color: "#ffd84d" } : undefined}>{w} </span>; })}
         </p>
       </div>
-      <audio ref={audio} src={lang === "pl" ? "/media/shorts/voice-pl.mp3" : "/media/shorts/voice.mp3"} preload="auto" />
+      <audio ref={audio} src={VOICE[lang]} preload="auto" />
       <div className="mx-auto mt-3 flex w-full max-w-[360px] items-center gap-3">
         <button type="button" onClick={() => setPlaying((x) => !x)} aria-label={playing ? labels.pause : labels.play} className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-bg">{playing ? <Pause size={20} /> : <Play size={20} />}</button>
         <input type="range" aria-label={labels.play} min={0} max={END} step={0.05} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} className="h-8 min-w-0 flex-1 accent-[var(--brand)]" />

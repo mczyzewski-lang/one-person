@@ -1,5 +1,5 @@
 {
- "end": 60.42,
+ "end": 66.4,
  "beats": [
   {
    "scene": "title",
@@ -131,162 +131,208 @@
   },
   {
    "scene": "research",
-   "text": "Moduł pierwszy: research. Sprawdza, o co twoi odbiorcy pytają w kółko. Pierwsze scenariusze masz w około minutę.",
+   "text": "Moduł pierwszy: research. Nie wiesz, co nagrać? Sprawdza, o co twoi odbiorcy pytają w kółko, i daje ci gotowe scenariusze.",
    "start": 22.47,
-   "dur": 7.36,
+   "dur": 7.8,
    "caps": [
     [
      22.47,
-     23.63,
+     23.64,
      "Moduł pierwszy:"
     ],
     [
-     23.63,
+     23.64,
      24.62,
      "research."
     ],
     [
      24.62,
-     25.01,
+     25.1,
+     "Nie wiesz,"
+    ],
+    [
+     25.1,
+     25.84,
+     "co nagrać?"
+    ],
+    [
+     25.84,
+     26.22,
      "Sprawdza,"
     ],
     [
-     25.01,
-     25.71,
+     26.22,
+     26.88,
      "o co twoi"
     ],
     [
-     25.71,
-     26.86,
+     26.88,
+     27.98,
      "odbiorcy pytają w"
     ],
     [
-     26.86,
-     27.62,
-     "kółko."
+     27.98,
+     28.36,
+     "kółko,"
     ],
     [
-     27.62,
-     28.93,
-     "Pierwsze scenariusze masz"
+     28.36,
+     29.03,
+     "i daje ci"
     ],
     [
-     28.93,
-     29.95,
-     "w około minutę."
+     29.03,
+     30.57,
+     "gotowe scenariusze."
     ]
+   ],
+   "marks": [
+    0,
+    2.16,
+    3.38
    ]
   },
   {
    "scene": "content",
-   "text": "Moduł drugi: treści. Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie.",
-   "start": 30.03,
-   "dur": 7.66,
+   "text": "Moduł drugi: treści. Nie umiesz mówić z pamięci? Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie.",
+   "start": 30.47,
+   "dur": 9.41,
    "caps": [
     [
-     30.03,
-     31.14,
+     30.47,
+     31.58,
      "Moduł drugi:"
     ],
     [
-     31.14,
-     32.07,
+     31.58,
+     32.54,
      "treści."
     ],
     [
-     32.07,
-     32.96,
+     32.54,
+     33.36,
+     "Nie umiesz mówić"
+    ],
+    [
+     33.36,
+     34.26,
+     "z pamięci?"
+    ],
+    [
+     34.26,
+     35.13,
      "Czytasz z promptera,"
     ],
     [
-     32.96,
-     34.0,
+     35.13,
+     36.15,
      "który podąża za"
     ],
     [
-     34.0,
-     35.14,
+     36.15,
+     37.34,
      "twoim głosem."
     ],
     [
-     35.14,
-     36.1,
+     37.34,
+     38.29,
      "Napisy i tytuły"
     ],
     [
-     36.1,
-     37.81,
+     38.29,
+     40.18,
      "dodają się automatycznie."
     ]
+   ],
+   "marks": [
+    0,
+    2.07,
+    3.8,
+    6.87
    ]
   },
   {
    "scene": "publishing",
-   "text": "Moduł trzeci: publikacja. Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz.",
-   "start": 37.89,
-   "dur": 5.89,
+   "text": "Moduł trzeci: publikacja. Nie masz czasu wrzucać wszędzie? Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz.",
+   "start": 40.08,
+   "dur": 7.61,
    "caps": [
     [
-     37.89,
-     39.04,
+     40.08,
+     41.23,
      "Moduł trzeci:"
     ],
     [
-     39.04,
-     40.22,
+     41.23,
+     42.37,
      "publikacja."
     ],
     [
-     40.22,
-     41.53,
+     42.37,
+     43.09,
+     "Nie masz czasu"
+    ],
+    [
+     43.09,
+     44.14,
+     "wrzucać wszędzie?"
+    ],
+    [
+     44.14,
+     45.44,
      "Wybierasz platformy i"
     ],
     [
-     41.53,
-     42.08,
+     45.44,
+     45.99,
      "godzinę,"
     ],
     [
-     42.08,
-     42.93,
+     45.99,
+     46.84,
      "a film wychodzi,"
     ],
     [
-     42.93,
-     43.9,
+     46.84,
+     47.98,
      "gdy zatwierdzisz."
     ]
+   ],
+   "marks": [
+    0,
+    2.3,
+    4.06
    ]
   },
   {
    "scene": "brain",
    "text": "Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną.",
-   "start": 43.97,
+   "start": 47.88,
    "dur": 5.0,
    "caps": [
     [
-     43.97,
-     44.87,
+     47.88,
+     48.78,
      "Jeden mózg uczy"
     ],
     [
-     44.87,
-     45.78,
+     48.78,
+     49.69,
      "się na twoich"
     ],
     [
-     45.78,
-     46.36,
+     49.69,
+     50.27,
      "wynikach,"
     ],
     [
-     46.36,
-     47.74,
+     50.27,
+     51.65,
      "więc każda publikacja"
     ],
     [
-     47.74,
-     49.09,
+     51.65,
+     53.0,
      "poprawia następną."
     ]
    ]
@@ -294,67 +340,82 @@
   {
    "scene": "cut-typing",
    "text": "Jedna osoba, zero pracowników,",
-   "start": 49.17,
+   "start": 53.08,
    "dur": 2.27,
    "caps": [
     [
-     49.17,
-     50.21,
+     53.08,
+     54.12,
      "Jedna osoba,"
     ],
     [
-     50.21,
-     51.56,
+     54.12,
+     55.47,
      "zero pracowników,"
     ]
    ]
   },
   {
    "scene": "outro",
-   "text": "cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i budżet na start na tokeny AI.",
-   "start": 51.64,
-   "dur": 7.28,
+   "text": "cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i budżet na start na tokeny AI. Pierwszy film nagrasz jeszcze dziś.",
+   "start": 55.55,
+   "dur": 9.35,
    "caps": [
     [
-     51.64,
-     52.64,
+     55.55,
+     56.56,
      "cały zespół social"
     ],
     [
-     52.64,
-     53.52,
+     56.56,
+     57.36,
      "media."
     ],
     [
-     53.52,
-     54.61,
+     57.36,
+     58.44,
      "Napisz w komentarzu"
     ],
     [
-     54.61,
-     55.04,
+     58.44,
+     58.87,
      "TEAM,"
     ],
     [
-     55.04,
-     55.8,
+     58.87,
+     59.62,
      "a wyślę ci"
     ],
     [
-     55.8,
-     57.06,
+     59.62,
+     60.87,
      "instrukcję wideo i"
     ],
     [
-     57.06,
-     57.82,
+     60.87,
+     61.62,
      "budżet na start"
     ],
     [
-     57.82,
-     59.22,
+     61.62,
+     63.07,
      "na tokeny AI."
+    ],
+    [
+     63.07,
+     64.26,
+     "Pierwszy film nagrasz"
+    ],
+    [
+     64.26,
+     65.2,
+     "jeszcze dziś."
     ]
+   ],
+   "marks": [
+    0,
+    1.81,
+    7.52
    ]
   }
  ]

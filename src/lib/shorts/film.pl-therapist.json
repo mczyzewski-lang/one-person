@@ -1,0 +1,435 @@
+{
+ "end": 68.52,
+ "beats": [
+  {
+   "scene": "title",
+   "text": "Zbudowałem zespół AI do social mediów dla psychoterapeuty z własnym gabinetem. Bez żadnego pracownika.",
+   "start": 0.2,
+   "dur": 6.5,
+   "caps": [
+    [
+     0.2,
+     1.49,
+     "Zbudowałem zespół AI"
+    ],
+    [
+     1.49,
+     2.63,
+     "do social mediów"
+    ],
+    [
+     2.63,
+     3.92,
+     "dla psychoterapeuty z"
+    ],
+    [
+     3.92,
+     5.27,
+     "własnym gabinetem."
+    ],
+    [
+     5.27,
+     7.0,
+     "Bez żadnego pracownika."
+    ]
+   ],
+   "marks": [
+    0,
+    5.07
+   ]
+  },
+  {
+   "scene": "promise",
+   "text": "Klienci znajdują cię dzięki publikacjom, a twoja część zajmuje około godziny w tygodniu. Resztę robi AI.",
+   "start": 6.9,
+   "dur": 6.85,
+   "caps": [
+    [
+     6.9,
+     8.14,
+     "Klienci znajdują cię"
+    ],
+    [
+     8.14,
+     9.24,
+     "dzięki publikacjom,"
+    ],
+    [
+     9.24,
+     9.91,
+     "a twoja część"
+    ],
+    [
+     9.91,
+     11.3,
+     "zajmuje około godziny"
+    ],
+    [
+     11.3,
+     12.35,
+     "w tygodniu."
+    ],
+    [
+     12.35,
+     14.25,
+     "Resztę robi AI."
+    ]
+   ],
+   "rest": 5.45,
+   "marks": [
+    0,
+    5.45
+   ]
+  },
+  {
+   "scene": "teaser",
+   "text": "Wygląda na skomplikowane. Nie jest. Mówisz, nagrywasz, zatwierdzasz.",
+   "start": 14.5,
+   "dur": 4.75,
+   "caps": [
+    [
+     14.5,
+     16.33,
+     "Wygląda na skomplikowane."
+    ],
+    [
+     16.33,
+     17.22,
+     "Nie jest."
+    ],
+    [
+     17.22,
+     17.71,
+     "Mówisz,"
+    ],
+    [
+     17.71,
+     18.38,
+     "nagrywasz,"
+    ],
+    [
+     18.38,
+     19.37,
+     "zatwierdzasz."
+    ]
+   ]
+  },
+  {
+   "scene": "approve",
+   "text": "Nic nie wychodzi do sieci, dopóki nie klikniesz „Akceptuj”.",
+   "start": 19.45,
+   "dur": 3.48,
+   "caps": [
+    [
+     19.45,
+     20.43,
+     "Nic nie wychodzi"
+    ],
+    [
+     20.43,
+     21.12,
+     "do sieci,"
+    ],
+    [
+     21.12,
+     22.39,
+     "dopóki nie klikniesz"
+    ],
+    [
+     22.39,
+     23.05,
+     "„Akceptuj”."
+    ]
+   ]
+  },
+  {
+   "scene": "research",
+   "text": "Moduł pierwszy: research. Nie wiesz, o czym mówić? Sprawdza, o co ludzie pytają przed pierwszą wizytą, i daje ci gotowe scenariusze.",
+   "start": 23.75,
+   "dur": 8.3,
+   "caps": [
+    [
+     23.75,
+     24.92,
+     "Moduł pierwszy:"
+    ],
+    [
+     24.92,
+     25.98,
+     "research."
+    ],
+    [
+     25.98,
+     26.48,
+     "Nie wiesz,"
+    ],
+    [
+     26.48,
+     27.34,
+     "o czym mówić?"
+    ],
+    [
+     27.34,
+     27.72,
+     "Sprawdza,"
+    ],
+    [
+     27.72,
+     28.53,
+     "o co ludzie"
+    ],
+    [
+     28.53,
+     29.62,
+     "pytają przed pierwszą"
+    ],
+    [
+     29.62,
+     30.14,
+     "wizytą,"
+    ],
+    [
+     30.14,
+     30.81,
+     "i daje ci"
+    ],
+    [
+     30.81,
+     32.35,
+     "gotowe scenariusze."
+    ]
+   ],
+   "marks": [
+    0,
+    2.23,
+    3.59
+   ]
+  },
+  {
+   "scene": "content",
+   "text": "Moduł drugi: treści. Stresuje cię kamera? Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie.",
+   "start": 32.25,
+   "dur": 9.2,
+   "caps": [
+    [
+     32.25,
+     33.43,
+     "Moduł drugi:"
+    ],
+    [
+     33.43,
+     34.41,
+     "treści."
+    ],
+    [
+     34.41,
+     35.89,
+     "Stresuje cię kamera?"
+    ],
+    [
+     35.89,
+     36.75,
+     "Czytasz z promptera,"
+    ],
+    [
+     36.75,
+     37.76,
+     "który podąża za"
+    ],
+    [
+     37.76,
+     38.84,
+     "twoim głosem."
+    ],
+    [
+     38.84,
+     39.82,
+     "Napisy i tytuły"
+    ],
+    [
+     39.82,
+     41.75,
+     "dodają się automatycznie."
+    ]
+   ],
+   "marks": [
+    0,
+    2.16,
+    3.64,
+    6.59
+   ]
+  },
+  {
+   "scene": "publishing",
+   "text": "Moduł trzeci: publikacja. Między sesjami nie masz czasu na wrzucanie? Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz.",
+   "start": 41.65,
+   "dur": 8.15,
+   "caps": [
+    [
+     41.65,
+     42.8,
+     "Moduł trzeci:"
+    ],
+    [
+     42.8,
+     43.97,
+     "publikacja."
+    ],
+    [
+     43.97,
+     44.92,
+     "Między sesjami nie"
+    ],
+    [
+     44.92,
+     45.43,
+     "masz czasu na"
+    ],
+    [
+     45.43,
+     46.27,
+     "wrzucanie?"
+    ],
+    [
+     46.27,
+     47.56,
+     "Wybierasz platformy i"
+    ],
+    [
+     47.56,
+     48.11,
+     "godzinę,"
+    ],
+    [
+     48.11,
+     48.95,
+     "a film wychodzi,"
+    ],
+    [
+     48.95,
+     50.1,
+     "gdy zatwierdzisz."
+    ]
+   ],
+   "marks": [
+    0,
+    2.32,
+    4.62
+   ]
+  },
+  {
+   "scene": "brain",
+   "text": "Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną.",
+   "start": 50.0,
+   "dur": 5.0,
+   "caps": [
+    [
+     50.0,
+     50.9,
+     "Jeden mózg uczy"
+    ],
+    [
+     50.9,
+     51.81,
+     "się na twoich"
+    ],
+    [
+     51.81,
+     52.39,
+     "wynikach,"
+    ],
+    [
+     52.39,
+     53.77,
+     "więc każda publikacja"
+    ],
+    [
+     53.77,
+     55.12,
+     "poprawia następną."
+    ]
+   ]
+  },
+  {
+   "scene": "cut-typing",
+   "text": "Jedna osoba, zero pracowników,",
+   "start": 55.19,
+   "dur": 2.27,
+   "caps": [
+    [
+     55.19,
+     56.23,
+     "Jedna osoba,"
+    ],
+    [
+     56.23,
+     57.58,
+     "zero pracowników,"
+    ]
+   ]
+  },
+  {
+   "scene": "outro",
+   "text": "cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i budżet na start na tokeny AI. Pierwszy film nagrasz jeszcze dziś.",
+   "start": 57.67,
+   "dur": 9.35,
+   "caps": [
+    [
+     57.67,
+     58.68,
+     "cały zespół social"
+    ],
+    [
+     58.68,
+     59.48,
+     "media."
+    ],
+    [
+     59.48,
+     60.56,
+     "Napisz w komentarzu"
+    ],
+    [
+     60.56,
+     60.99,
+     "TEAM,"
+    ],
+    [
+     60.99,
+     61.74,
+     "a wyślę ci"
+    ],
+    [
+     61.74,
+     62.99,
+     "instrukcję wideo i"
+    ],
+    [
+     62.99,
+     63.74,
+     "budżet na start"
+    ],
+    [
+     63.74,
+     65.19,
+     "na tokeny AI."
+    ],
+    [
+     65.19,
+     66.38,
+     "Pierwszy film nagrasz"
+    ],
+    [
+     66.38,
+     67.32,
+     "jeszcze dziś."
+    ]
+   ],
+   "marks": [
+    0,
+    1.81,
+    7.52
+   ]
+  }
+ ]
+}
