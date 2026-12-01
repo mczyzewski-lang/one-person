@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 import { industries } from "@/lib/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { getResolvedBlueprint } from "@/lib/blueprint/server";
-import { BlueprintSection, FinalCta, FlowSection, Hero, PrompterSection, RolesSection, StagesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
+import { BlueprintSection, FinalCta, FlowSection, Hero, PrompterSection, RolesSection, TrialSection, WhoFor } from "@/components/marketing/sections";
 import { Section, SectionHeading } from "@/components/ui/primitives";
 import { StickyCta } from "@/components/marketing/StickyCta";
 import { TrackView } from "@/components/marketing/TrackView";
@@ -96,7 +96,6 @@ export default async function IndustryPage({ params }: PageProps<"/[locale]/soci
         </div>
       </Section>
 
-      <StagesSection />
       <PrompterSection person={def.slug} script={ti.has("prompterRest") ? `${(ti.raw("hooks") as string[])[0]} ${ti("prompterRest")}` : undefined} />
       <BlueprintSection blueprint={blueprint} title={t("industries.blueprintH2")} />
 

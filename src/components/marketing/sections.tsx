@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Brain, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, PenLine, Scissors, Search, Send, Video, TrendingUp } from "lucide-react";
+import { ArrowRight, BarChart3, CalendarDays, Check, ChevronDown, Inbox, KanbanSquare, Lightbulb, Mic, Scissors, Video, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -96,47 +96,16 @@ export async function RolesSection() {
 export async function FlowSection({ blueprint }: { blueprint: ResolvedBlueprint }) {
   const t = await getTranslations();
   return (
-    <FlowScroller
-      title={t("smt.flowH2")} sub={t("smt.flowSub")} outputLabel={blueprint.labels.output}
-      steps={blueprint.nodes.map((n) => ({ id: n.id, icon: n.icon, name: n.name, summary: n.summary, output: n.output }))}
-      brain={{ title: t("smt.stage4"), effect: t("smt.stage4Effect"), body: t("smt.stage4Body") }}
-      loopBack={blueprint.loopBackLabel} loopNote={t("smt.flowLoop")}
-    />
-  );
-}
-
-const stageIcons = [Search, PenLine, Send, Brain];
-
-/** The system in three modules plus the brain. Each one ends with an outcome, not a feature list. */
-export async function StagesSection({ withBlueprintLink = true }: { withBlueprintLink?: boolean }) {
-  const t = await getTranslations();
-  return (
-    <Section id="modules" className="!py-12 sm:!py-20">
-      <SectionHeading title={t("smt.stagesH2")} sub={t("smt.stagesApprove")} />
-      <ol className="grid gap-3 lg:grid-cols-4">
-        {[1, 2, 3, 4].map((i) => {
-          const Icon = stageIcons[i - 1];
-          return (
-            <li key={i} className={`rounded-card border p-5 ${i === 4 ? "border-transparent bg-brand-soft" : "border-line bg-surface"}`}>
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand text-on-brand"><Icon size={21} aria-hidden="true" /></span>
-                <div>
-                  {i < 4 && <p className="font-mono text-xs text-muted">{String(i).padStart(2, "0")}</p>}
-                  <h3 className="text-lg font-semibold leading-tight">{t(`smt.stage${i}`)}</h3>
-                </div>
-              </div>
-              <p className="mt-3 text-[17px] font-semibold leading-snug">{t(`smt.stage${i}Effect`)}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{t(`smt.stage${i}Body`)}</p>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{t("smt.stagesStatus")}</p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/signup" size="lg">{t("smt.midCta")}</ButtonLink>
-        {withBlueprintLink && <ButtonLink href="/social-media-team/blueprint" size="lg" variant="secondary">{t("smt.stagesFull")}</ButtonLink>}
-      </div>
-    </Section>
+    <>
+      <FlowScroller
+        title={t("smt.flowH2")} sub={t("smt.flowSub")} outputLabel={blueprint.labels.output}
+        steps={blueprint.nodes.map((n) => ({ id: n.id, icon: n.icon, name: n.name, summary: n.summary, output: n.output }))}
+        brain={{ title: t("smt.stage4"), effect: t("smt.stage4Effect"), body: t("smt.stage4Body") }}
+        loopBack={blueprint.loopBackLabel} loopNote={t("smt.flowLoop")}
+      />
+      {/* What already works and what is still being switched on: said once, right under the map of the whole team. */}
+      <p className="mx-auto w-full max-w-6xl px-4 pb-10 text-sm leading-relaxed text-muted sm:px-6">{t("smt.stagesStatus")}</p>
+    </>
   );
 }
 
