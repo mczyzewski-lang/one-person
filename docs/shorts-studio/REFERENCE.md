@@ -78,24 +78,28 @@ Odczytany z napisów wypalonych w obrazie. Zapisuję kolejność i funkcję zda�
 | 8 | Mózg | „it tracks the money, not just the likes”, poranne podsumowanie na jedną stronę |
 | 9 | Zamknięcie | „One person, zero employees, a full social media team.” + komentarz ze słowem-kluczem |
 
-## Nasz skrypt (wersja demo, EN)
+## Nasz skrypt (wersja 2, krótka)
 
-Ten sam szkielet, własne zdania i tylko to, co produkt faktycznie robi. Nie obiecujemy odpowiadania na DM-y, śledzenia przychodu ani porannego briefu, bo tego nie ma.
+Ten sam szkielet co wzorzec, jedno zdanie na moduł, od drugiego zdania mówi do widza („ty”). Tylko to, co produkt faktycznie robi.
 
-1. I built an AI social media team for a one-person business. With zero employees.
-2. It looks complicated. It isn't. Your part is three things: talk, record, approve.
-3. It handles everything: research, scripts, recording, editing and publishing.
-4. But nothing goes public until you approve it.
-5. Module one: Research. It starts with your website and your own voice notes. Then it finds what your audience keeps asking, and marks every finding as a fact with a source, or as a suggestion.
-6. No made-up numbers.
-7. Module two: Content. Those findings become scripts in your voice. You read them from a teleprompter that follows your voice, so you never memorize a line. Captions and titles are added automatically, and you can adjust anything in the editor.
-8. Module three: Publishing and community. You pick the platforms and the time. Paste a comment, and it drafts your reply, and turns a good question into your next video.
-9. And running the whole thing?
-10. One brain. It remembers your business, your notes and your results, so every post makes the next one better.
-11. One person, zero employees,
-12. a full social media team. Comment TEAM and I'll send you the link.
+| # | EN | PL |
+|---|---|---|
+| 1 | I built an AI social media team for a one-person business. With zero employees. | Zbudowałem zespół AI do social mediów dla jednoosobowej firmy. Bez żadnego pracownika. |
+| 2 | You get customers from posting, and your part takes about an hour a week. | Zdobywasz klientów z publikacji, a twoja część zajmuje około godziny w tygodniu. |
+| 3 | It looks complicated. It isn't. You talk, you record, you approve. | Wygląda na skomplikowane. Nie jest. Mówisz, nagrywasz, zatwierdzasz. |
+| 4 | Nothing goes public until you press approve. | Nic nie wychodzi do sieci, dopóki nie klikniesz „Akceptuj”. |
+| 5 | Module one: research. It finds what your audience keeps asking. Your first scripts are ready in about a minute. | Moduł pierwszy: research. Sprawdza, o co twoi odbiorcy pytają w kółko. Pierwsze scenariusze masz w około minutę. |
+| 6 | Module two: content. You read from a teleprompter that follows your voice. Captions and titles are added automatically. | Moduł drugi: treści. Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie. |
+| 7 | Module three: publishing. You pick the platforms and the time, and it posts when you approve. | Moduł trzeci: publikacja. Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz. |
+| 8 | One brain learns from your results, so every post makes the next one better. | Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną. |
+| 9 | One person, zero employees, | Jedna osoba, zero pracowników, |
+| 10 | a full social media team. Comment TEAM, and I'll send you the video walkthrough and 14 days free. | cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i 14 dni za darmo. |
 
-Czas każdego zdania pochodzi z długości nagrania lektora (`src/lib/shorts/film.json`); obraz jest do nich przypięty, nic nie jest ustawione ręcznie w sekundach.
+Twierdzenia do potwierdzenia przez właściciela przed publikacją: „około godziny w tygodniu” (niezmierzone), „klienci z publikacji” (obietnica wyniku), „instrukcja wideo” (musi istnieć, zanim film ją obieca). Słowo-klucz w komentarzu jest bez polskich znaków i wspólne dla wersji językowych: TEAM.
+
+Nie weszło do skryptu: automatyczne dodawanie infografik i wygenerowanych wideo przy montażu — edytor tego nie robi.
+
+Czas każdego zdania pochodzi z długości nagrania lektora (`src/lib/shorts/film.json`, `film.pl.json`); obraz jest do nich przypięty.
 
 ## Wymowa w wersjach językowych
 

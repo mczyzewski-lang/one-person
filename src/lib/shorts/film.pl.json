@@ -1,5 +1,5 @@
 {
- "end": 81.08,
+ "end": 56.6,
  "beats": [
   {
    "scene": "title",
@@ -8,70 +8,58 @@
    "dur": 5.71
   },
   {
-   "scene": "teaser",
-   "text": "Wygląda na skomplikowane. Nie jest. Twoja część to trzy rzeczy: mówisz, nagrywasz, zatwierdzasz.",
-   "start": 6.13,
-   "dur": 7.09
+   "scene": "promise",
+   "text": "Zdobywasz klientów z publikacji, a twoja część zajmuje około godziny w tygodniu.",
+   "start": 6.11,
+   "dur": 4.88
   },
   {
-   "scene": "overview",
-   "text": "Robi wszystko: research, scenariusze, nagrywanie, montaż i publikację.",
-   "start": 13.44,
-   "dur": 5.08
+   "scene": "teaser",
+   "text": "Wygląda na skomplikowane. Nie jest. Mówisz, nagrywasz, zatwierdzasz.",
+   "start": 11.19,
+   "dur": 4.75
   },
   {
    "scene": "approve",
-   "text": "Ale nic nie wychodzi do sieci, dopóki tego nie zatwierdzisz.",
-   "start": 18.74,
-   "dur": 3.11
+   "text": "Nic nie wychodzi do sieci, dopóki nie klikniesz „Akceptuj”.",
+   "start": 16.15,
+   "dur": 3.48
   },
   {
    "scene": "research",
-   "text": "Moduł pierwszy: research. Zaczyna od twojej strony i twoich notatek głosowych. Potem sprawdza, o co twoi odbiorcy pytają w kółko, i oznacza każdy wniosek jako fakt ze źródłem albo jako sugestię.",
-   "start": 22.07,
-   "dur": 13.26
-  },
-  {
-   "scene": "cut-point",
-   "text": "Żadnych zmyślonych liczb.",
-   "start": 35.55,
-   "dur": 1.55
+   "text": "Moduł pierwszy: research. Sprawdza, o co twoi odbiorcy pytają w kółko. Pierwsze scenariusze masz w około minutę.",
+   "start": 19.83,
+   "dur": 7.36
   },
   {
    "scene": "content",
-   "text": "Moduł drugi: treści. Z tych wniosków powstają scenariusze w twoim stylu. Czytasz je z promptera, który podąża za twoim głosem, więc niczego nie uczysz się na pamięć. Napisy i tytuły dodają się automatycznie, a w edytorze możesz wszystko poprawić.",
-   "start": 37.33,
-   "dur": 15.3
+   "text": "Moduł drugi: treści. Czytasz z promptera, który podąża za twoim głosem. Napisy i tytuły dodają się automatycznie.",
+   "start": 27.39,
+   "dur": 7.66
   },
   {
    "scene": "publishing",
-   "text": "Moduł trzeci: publikacja i społeczność. Wybierasz platformy i godzinę. Wklejasz komentarz, a system pisze szkic odpowiedzi i zamienia dobre pytanie w twój następny film.",
-   "start": 52.84,
-   "dur": 10.76
-  },
-  {
-   "scene": "cut-laptop",
-   "text": "A kto tym wszystkim kieruje?",
-   "start": 63.83,
-   "dur": 1.59
+   "text": "Moduł trzeci: publikacja. Wybierasz platformy i godzinę, a film wychodzi, gdy zatwierdzisz.",
+   "start": 35.25,
+   "dur": 5.89
   },
   {
    "scene": "brain",
-   "text": "Jeden mózg. Pamięta twoją firmę, twoje notatki i twoje wyniki, więc każda publikacja poprawia następną.",
-   "start": 65.64,
-   "dur": 7.19
+   "text": "Jeden mózg uczy się na twoich wynikach, więc każda publikacja poprawia następną.",
+   "start": 41.34,
+   "dur": 5.0
   },
   {
    "scene": "cut-typing",
    "text": "Jedna osoba, zero pracowników,",
-   "start": 73.04,
+   "start": 46.53,
    "dur": 2.27
   },
   {
    "scene": "outro",
-   "text": "cały zespół social media. Napisz w komentarzu ZESPÓŁ, a wyślę ci link.",
-   "start": 75.54,
-   "dur": 4.52
+   "text": "cały zespół social media. Napisz w komentarzu TEAM, a wyślę ci instrukcję wideo i 14 dni za darmo.",
+   "start": 49.0,
+   "dur": 6.5
   }
  ]
 }
